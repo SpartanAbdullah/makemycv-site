@@ -21,6 +21,12 @@ export const metadata = buildPageMetadata({
  *   copy of the working CV.
  * - AI features (ai-improve, jd-match, rewrite-bullet) call Anthropic's API
  *   server-side; request bodies are not logged or stored.
+ * - CV tailoring on JD Match (app route /api/tailor, 2026-12-05) sends the
+ *   excerpt built in the app's lib/tailor/payload.ts: headline, summary, up
+ *   to 8 roles (title, employer, dates, bullets), skill names, certification
+ *   names, visa status and availability, plus the pasted job ad. No name,
+ *   contact details, photo, education or languages. Not logged or stored.
+ *   If that excerpt widens, the paragraph below changes in the same release.
  * - ATS checker reports ARE stored server-side: Vercel KV, random id,
  *   24h TTL (lib/resumeChecker/storage.ts — TTL_SECONDS = 86400).
  * - Rate limiting keys on client IP in Vercel KV. TRANSIENT as of 2026-08-02:
@@ -39,7 +45,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "21 November 2026";
+const LAST_UPDATED = "5 December 2026";
 
 function Section({
   title,
@@ -160,7 +166,7 @@ export default function PrivacyPage() {
           <Section title="AI features">
             <p>
               When you use an AI feature — the bullet-point rewriter, JD Match,
-              the ATS checker, the cover letter writer or the LinkedIn message writer — the text you submit
+              the ATS checker, the cover letter writer, the LinkedIn message writer or the CV tailoring tool — the text you submit
               is sent to our server and on to Anthropic (the AI provider behind
               Claude) to generate the result. The cover letter writer sends an
               excerpt of your CV (your first name, headline, summary, your
@@ -169,9 +175,15 @@ export default function PrivacyPage() {
               surname, contact details or photo. The LinkedIn message writer sends a smaller excerpt
               (headline, your latest role with up to two bullets, three
               skills, and your visa and availability lines) with the job or
-              recruiter text you paste. Under Anthropic&apos;s commercial API terms, content sent
+              recruiter text you paste. The CV tailoring tool on JD Match
+              (&quot;Tailor my CV&quot;) sends a larger excerpt, and only when
+              you press its button: your headline, summary, job history (job
+              titles, employers, dates and bullet points), skills,
+              certification names, and your visa and availability lines,
+              together with the job ad you paste — never your name, contact
+              details or photo. Under Anthropic&apos;s commercial API terms, content sent
               this way is not used to train their models. We do not log or store
-              the text you submit to the rewriter, JD Match, the cover letter writer or the LinkedIn message writer.
+              the text you submit to the rewriter, JD Match, the cover letter writer, the LinkedIn message writer or the CV tailoring tool.
             </p>
             <p>
               To keep these features free, we rate-limit them by IP address.
