@@ -16,6 +16,17 @@ Format:
 
 ---
 
+## [2026-12-05 16:20] ATS answers aligned with the checklist in two more posts
+
+**Goal:** the L1 review found two posts still answering "do UAE/Dubai employers use ATS" by naming employers without a source, against the checklist's "Many do". The owner asked to align them ("align the other two posts' ATS answers too", 5 Dec).
+**Files:**
+- edited: content/blog/cv-format-uae-2026.mdx. FAQ answer (frontmatter and body, same text) now "Many do…" without ADNOC, Emirates Group, e&, ENOC, "most DIFC banks"; "ATS is everywhere" paragraph rewritten as "ATS screening is common" with a link to the checklist; opening answer says "many UAE employers" instead of "most large"; "hundreds of applications per role, and most CVs are filtered automatically" replaced with "Many CVs are screened by software". `dateModified: 2026-12-05`.
+- edited: content/blog/how-to-make-cv-for-job-in-dubai.mdx. FAQ answer (frontmatter and body) now "Many do…" without "banks, airlines, telcos, real-estate groups, and DIFC firms"; the file-section line no longer names them and links to the checklist; "heavier ATS screening" now "ATS screening". `dateModified: 2026-12-05`.
+**Source corrections (do not reintroduce):** named UAE employers as ATS users, "most large UAE employers", "hundreds of applications per role", and "heavier" ATS screening in Dubai: none has a source on file.
+**Review:** seo-reviewer pass on 5 Dec: no blockers. SHOULD FIX applied: the Dubai post's "Mainland corporates" line (named Emirates Group, Emaar, ENOC, Majid Al Futtaim, du and e& as screening with software) and "DIFC… ATS-screened" softened; the cv-format FAQ "How long should a UAE CV be?" no longer says recruiters "typically scan hundreds of applications per role" (frontmatter and body); the footer "Last updated: August 2026" now "December 2026" to match `dateModified`. NICE applied: "a mainland corporate's screening, often an ATS"; "routinely attracts hundreds of applications within days" softened and the heading "Volume is extreme" now "Volume is high"; two sentences reworded. Not applied: hotel names as "photo-friendly" (Jumeirah, Address, Atlantis; not an ATS claim), the "uae resume" tag, extra body links.
+**Notes / follow-up:** seen, not changed (outside the request): "Most large UAE employers filter CVs with software before a human reads them" in adapt-pakistani-cv-for-uae-jobs (l.196), cv-for-dubai-jobs-from-kenya-nigeria (l.129) and cv-for-dubai-jobs-from-nepal (l.220); "break ATS parsing at UAE banks and…" in can-chatgpt-write-cv (l.82).
+**Suggested commit:** fix(blog): align ATS answers in cv-format-uae-2026 and how-to-make-cv-for-job-in-dubai with the checklist
+
 ## [2026-12-05 15:44] Index clean-up (L1): ATS post merged into the checklist; MOHRE post given the nine levels
 
 **Goal:** both posts dropped out of Google's index in November ("Crawled, currently not indexed"). Triage in `docs/analytics-seo-review-2026-11/2026-12-05-l1-triage-ats-mohre.md` (parent folder); the owner approved making both changes ("Yes, make both", 5 Dec).
