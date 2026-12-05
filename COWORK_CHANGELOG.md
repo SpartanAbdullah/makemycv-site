@@ -16,6 +16,21 @@ Format:
 
 ---
 
+## [2026-12-05 17:30] can-chatgpt-write-cv: ATS line aligned, privacy line and three other claims corrected
+
+**Goal:** the owner asked to fix the last ATS line flagged in this post ("fix the can-chatgpt-write-cv ATS line too", 5 Dec). The seo-reviewer pass on that edit found four older SHOULD FIX problems in the same post; applied per this repo's rule.
+**Files:**
+- edited: content/blog/can-chatgpt-write-cv.mdx (`dateModified: 2026-12-05`; five corrections incl. an FAQ question):
+  - section "4. It outputs text, not a parseable document": "break ATS parsing at UAE banks and DIFC firms. The formatting layer is where most AI-written CVs actually die" → "break ATS parsing. Many UAE employers run CVs through an ATS first, so the formatting layer is where an AI-written CV can fail silently".
+  - **privacy:** "It's free, rate-limited, and your CV data never leaves your browser" (said right after describing the AI rewriter) → "Your CV draft stays in your browser; only the text you ask it to improve is sent to our server, and on to our AI provider". The privacy page says AI features send that text "to our server and on to Anthropic"; PLAN.md's honesty rule forbids the old wording.
+  - opening: "wording is maybe a third of what gets a CV through UAE screening. The other two-thirds…" → "only one of three things… The other two…".
+  - "In other words, the people reading your application are themselves using AI to read it. Regional employers are in no position to object…" (built on a Saudi figure about AI "across HR functions") → "in Saudi Arabia at least, most organisations already use AI somewhere in HR, which leaves them little ground to object…".
+  - FAQ "Do employers care if you use ChatGPT for your resume?" → "…for your CV?" (frontmatter and body, identical).
+**Source corrections (do not reintroduce):** UAE banks and DIFC firms named as ATS users; "most AI-written CVs" failing at formatting; "CV data never leaves your browser" next to the AI rewriter; "a third / two-thirds" split; the Saudi HR-AI figure presented as UAE/regional readers using AI to read applications.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; all four SHOULD FIX applied; one NICE applied (tighter line-82 sentence). Not applied (optional): FAQ "What do UAE employers use AI for in hiring?" opening "More than screening"; "Background verification is tightening across the Gulf" (trend unsourced); "a single Dubai posting draws hundreds of applicants" (l.68); tag "chatgpt resume".
+**Notes:** last one found on the site: content/blog/7-seconds-thats-it.mdx (l.36–38) names Emirates Group, ADNOC, Noon, Chalhoub Group and "most DIFC-based firms" as ATS users, unsourced. Not changed (not requested).
+**Suggested commit:** fix(blog): can-chatgpt-write-cv no longer names UAE banks and DIFC firms as ATS users
+
 ## [2026-12-05 17:10] Checker hero mock-up no longer suggests the checker flags nationality
 
 **Goal:** the hero mock-up on /resume-checker listed "Add nationality & visa status" as a suggested fix, which implies the checker flags missing nationality. It doesn't: `lib/checkerChecklist.ts` lists nationality among the things the site must not claim, and the page's own "What it doesn't do" note says so. The owner asked to fix it ("Yes, fix it", 5 Dec).
