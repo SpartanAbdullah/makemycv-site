@@ -16,6 +16,25 @@ Format:
 
 ---
 
+## [2026-12-05 17:10] 7-seconds-thats-it retired, 301 to uae-cv-mistakes
+
+**Goal:** the owner chose option A of `docs/analytics-seo-review-2026-11/2026-12-05-7-seconds-refresh-plan.md` in the parent repo ("Retire and redirect", 5 Dec). The post was built on the "7 seconds" figure, which CLAUDE.md allows only as hero brand copy, never in advice. Its useful content already lives in uae-cv-mistakes, why-cv-ignored-dubai and the ATS checklist.
+**Files:**
+- deleted: content/blog/7-seconds-thats-it.mdx, public/blog/covers/7-seconds-thats-it.png, public/blog/covers/uae-recruiter-7-seconds.png, public/blog/covers/uae-recruiter-7-seconds.svg (no other file used these covers).
+- edited: next.config.ts: 301 `/blog/7-seconds-thats-it` → `/blog/uae-cv-mistakes`, with a comment saying why.
+- edited: public/llms.txt: removed the post's line.
+- edited: five posts that linked to it now link to `/blog/why-cv-ignored-dubai#the-five-uae-specific-fields-recruiters-check-before-reading-anything-else`, and the unsourced claims around each link are gone:
+  - cv-vs-resume-uae: "scan for in the first seconds" → "look for first".
+  - dubai-cv-vs-abu-dhabi-cv: dropped "screening hundreds of applications per role" and "in seconds".
+  - how-to-get-a-job-in-dubai-2026: dropped "working through hundreds of applications" and "measured in seconds"; "you are out" → "it may not get a second look".
+  - how-to-make-cv-for-job-in-uae: dropped "gives your CV a few seconds".
+  - professional-summary-examples-uae-cv: dropped "just 7 seconds", "Recruiters scan summaries in under 5 seconds" (line ~129) and "Every recruiter in the UAE can process this in seconds" (line ~153).
+  - every link text names fields that the target section actually lists (visa status, notice period, current location, nationality, UAE driving licence). Languages are not among them, so cv-vs-resume-uae now says only "the first two" are.
+  - `dateModified` left alone on all five: link and sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** the "7 seconds" figure comes from Ladders' 2018 eye-tracking study (7.4 seconds average first scan; reported by HR Dive, 8 Nov 2018). It measured US recruiters, not UAE ones, so it stays out of advice copy, `faqs:` and link text. The "hundreds of applications per role" and "under 5 seconds" lines had no source at all. The only sourced application count on the site is the TERN Group quote in why-cv-ignored-dubai (Khaleej Times, 7 Aug 2026).
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items (link texts in cv-vs-resume-uae and how-to-make-cv-for-job-in-uae) and the three NICE items applied. Seen in passing, not fixed: how-to-get-a-job-in-dubai-2026 says "Over 90% of Dubai-based recruiters use [LinkedIn] as their primary sourcing tool", with no source.
+**Notes / risks / follow-up:** after the owner releases staging to main, check the 301 on production. Search Console will then list the old URL under "Page with redirect", which is expected.
+
 ## [2026-12-05 17:50] 7-seconds-thats-it: ATS claims aligned
 
 **Goal:** the owner asked to fix the ATS line in this post ("fix the 7-seconds-thats-it ATS line too", 5 Dec). It was the last post naming employers as ATS users.
