@@ -50,7 +50,7 @@ Never judge coverage from the rendered `/blog` index — it shows only ~6 cards 
 caused one duplicate-topic mistake. Compare by *search intent*, not title wording. If an existing
 post owns the same primary query, **refresh it** (`dateModified`, leave `date` alone) rather than
 adding a cannibalising slug. Known collision clusters:
-- ATS mechanics → `does-dubai-use-ats`, `ats-cv-checklist-uae`, `cv-format-uae-2026`
+- ATS mechanics → `ats-cv-checklist-uae` (owns "do UAE employers use ATS" since 2026-12-05, when `does-dubai-use-ats` was merged into it with a 301), `cv-format-uae-2026`
 - AI / ChatGPT CV → `can-chatgpt-write-cv` owns this intent outright
 - Dubai job search → `how-to-get-a-job-in-dubai-2026`, `why-cv-ignored-dubai`, `uae-hiring-season-september`
 - Making a CV → `how-to-make-cv-for-job-in-uae` vs `...-in-dubai` (already close; don't add a third)
