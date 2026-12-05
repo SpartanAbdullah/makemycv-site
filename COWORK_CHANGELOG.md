@@ -16,6 +16,18 @@ Format:
 
 ---
 
+## [2026-12-05 19:00] how-to-get-a-job-in-dubai-2026: annual-leave and gratuity lines aligned with the calculators
+
+**Goal:** the owner asked to fix the two Step 7 lines that were looser than the site's calculators ("Yes, fix them", 5 Dec).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 7.
+  - Annual leave: "30 calendar days per year after one year of service. During probation, leave accrues but may not be available to take." → 30 calendar days for each year of service (Article 29). Once past six months, 2 days for every month of service so far (16 days at eight months, the calculator's own example). No statutory entitlement before six months, so any leave then is the employer's call. Linked to /annual-leave-calculator (first link to it from this post).
+  - Gratuity: added the two-year basic-salary cap, and that in DIFC employers pay into a workplace savings scheme (usually DEWS) instead and ADGM has its own employment regulations. Same as the gratuity calculator's FAQ. Dropped the repeated "based on your basic salary only", since the Step 7 basic-salary line already says it.
+  - Basic-salary line (committed earlier today): "any payout for unused leave" → "the payout for any leave you have not taken by the time you leave". Under Cabinet Resolution No. 1 of 2022, Article 19, only end-of-service leave pay uses basic wage; leave cashed in during employment uses the full wage, as the annual-leave calculator says.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items (the leave-accrual wording could be read as months 7–12 only; the basic-salary line's leave payout was too broad) and the gratuity NICE wording applied.
+  - `dateModified` left alone, as with today's other corrections to this post (owner's call).
+**Source corrections (do not reintroduce):** annual leave does not "accrue during probation" in the statutory sense; nothing is due before six months. Gratuity has a two-year cap, and DIFC and ADGM fall outside the Decree-Law 33/2021 gratuity rules.
+
 ## [2026-12-05 18:40] how-to-get-a-job-in-dubai-2026: probation notice line corrected
 
 **Goal:** the owner asked to fix the wrong probation line ("Yes, fix it", 5 Dec). It contradicted the site's own notice-period calculator.
