@@ -126,7 +126,9 @@ export function HeroVisual() {
           <p className="font-semibold text-ink">3 fixes to get to 95+</p>
           <ul className="mt-2 space-y-1.5 text-[13px] text-muted">
             <li className="flex gap-2">
-              <span className="mt-0.5 text-amber-600">•</span>Add nationality &amp; visa status
+              {/* Only fixes the engine can flag: it checks visa status and notice
+                  period, not nationality (lib/checkerChecklist.ts). */}
+              <span className="mt-0.5 text-amber-600">•</span>Add visa status &amp; notice period
             </li>
             <li className="flex gap-2">
               <span className="mt-0.5 text-amber-600">•</span>Replace 2 passive verbs with action verbs

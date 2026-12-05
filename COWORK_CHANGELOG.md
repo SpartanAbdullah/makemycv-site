@@ -16,6 +16,14 @@ Format:
 
 ---
 
+## [2026-12-05 17:10] Checker hero mock-up no longer suggests the checker flags nationality
+
+**Goal:** the hero mock-up on /resume-checker listed "Add nationality & visa status" as a suggested fix, which implies the checker flags missing nationality. It doesn't: `lib/checkerChecklist.ts` lists nationality among the things the site must not claim, and the page's own "What it doesn't do" note says so. The owner asked to fix it ("Yes, fix it", 5 Dec).
+**Files:**
+- edited: components/resume-checker/HeroVisual.tsx. The first suggested fix is now "Add visa status & notice period", two checks the engine does run (ResumeCheckerFAQ: visa status, notice period, driving licence). Comment added beside it.
+**Notes:** still open, not requested: "break ATS parsing at UAE banks and…" in content/blog/can-chatgpt-write-cv.mdx (l.82).
+**Suggested commit:** fix(resume-checker): hero mock-up suggests only fixes the checker can flag
+
 ## [2026-12-05 16:50] Country guides: ATS claim and checker description corrected
 
 **Goal:** the owner asked to fix the same unsourced ATS claim in the three country guides ("fix the three country guides' ATS claims too", 5 Dec).
