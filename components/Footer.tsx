@@ -47,6 +47,7 @@ const toolLinks: { href: string; label: string; ctaId?: string }[] = [
   { href: "/annual-leave-calculator", label: "Annual Leave Calculator" },
   { href: "/resignation-letter-generator", label: "Resignation Letter Generator" },
   { href: "/cv-examples-uae", label: "UAE CV Examples" },
+  { href: "/uae-job-ads-study", label: "UAE Job Ads Study" },
 ];
 
 export const Footer = () => (

@@ -17,6 +17,7 @@ const staticPaths = [
   '/resignation-letter-generator',
   '/cv-examples-uae',
   ...ROLE_EXAMPLES.map((r) => rolePath(r.slug)),
+  '/uae-job-ads-study',
   '/free-cv-maker-dubai',
   '/blog',
   '/about',
