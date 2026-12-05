@@ -35,8 +35,7 @@ Each page has a direct answer to what the CV should include, five illustrative w
 - [CV Format UAE 2026](https://www.makemycv.ae/blog/cv-format-uae-2026): The complete format guide for Dubai and Gulf job seekers — structure, length, sections, file type.
 - [How to Make a CV for a Job in UAE](https://www.makemycv.ae/blog/how-to-make-cv-for-job-in-uae): Step-by-step build — sections, visa status, UAE fields, ATS rules.
 - [How to Make a CV for a Job in Dubai](https://www.makemycv.ae/blog/how-to-make-cv-for-job-in-dubai): Dubai-specific tuning — DIFC, free zones, mainland, WhatsApp recruiters.
-- [Do UAE Companies Use ATS?](https://www.makemycv.ae/blog/does-dubai-use-ats): Which Dubai and Abu Dhabi employers screen CVs with ATS software, and how to pass it.
-- [ATS CV Checklist for the UAE](https://www.makemycv.ae/blog/ats-cv-checklist-uae): 10-point checklist for passing UAE ATS filters.
+- [ATS CV Checklist for the UAE](https://www.makemycv.ae/blog/ats-cv-checklist-uae): Whether UAE employers use ATS software, what it does with your CV, and a 10-point checklist for passing it.
 - [15 UAE CV Mistakes That Get Applications Filtered Out](https://www.makemycv.ae/blog/uae-cv-mistakes): The mistakes that stop applications before a recruiter reads them — visa status, two-column templates, Emirates ID numbers, salary history — and the one-line fix for each.
 - [MOHRE CV Format](https://www.makemycv.ae/blog/mohre-cv-format-uae): What "MOHRE CV format" actually means in the UAE, and what MOHRE does and does not specify.
 - [CV vs Resume in the UAE](https://www.makemycv.ae/blog/cv-vs-resume-uae): Why both terms mean the same 1–2 page document in the UAE.
@@ -56,7 +55,6 @@ Each page has a direct answer to what the CV should include, five illustrative w
 - [LinkedIn for UAE Job Seekers](https://www.makemycv.ae/blog/linkedin-profile-uae-jobs): How Dubai and Abu Dhabi recruiters source candidates on LinkedIn.
 - [Can ChatGPT Write Your CV?](https://www.makemycv.ae/blog/can-chatgpt-write-cv): Where AI helps CV writing and where raw AI output fails UAE screening.
 - [Best CV Writers in UAE](https://www.makemycv.ae/blog/best-cv-writers-uae): Typing centres to executive services — costs, checks, and free alternatives.
-- [How UAE Recruiters Judge Your CV](https://www.makemycv.ae/blog/7-seconds-thats-it): What recruiters scan first and what gets a CV filtered instantly.
 
 ## Guides — applying from your country
 - [How to Adapt Your Indian CV for UAE Jobs](https://www.makemycv.ae/blog/adapt-indian-cv-for-uae-jobs): What to change moving from an Indian CV to a UAE one.

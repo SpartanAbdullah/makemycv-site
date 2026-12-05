@@ -88,6 +88,21 @@ const nextConfig: NextConfig = {
         destination: '/free-cv-maker-dubai',
         permanent: true,
       },
+      // Merged 2026-12-05: its answer and FAQ now live in the ATS checklist, which
+      // already covered its formatting rules; Google had dropped it from the index.
+      {
+        source: '/blog/does-dubai-use-ats',
+        destination: '/blog/ats-cv-checklist-uae',
+        permanent: true,
+      },
+      // Retired 2026-12-05: built on a US eye-tracking figure ("7 seconds") that
+      // CLAUDE.md allows only as hero brand copy; its content already lived in
+      // uae-cv-mistakes, why-cv-ignored-dubai and the ATS checklist.
+      {
+        source: '/blog/7-seconds-thats-it',
+        destination: '/blog/uae-cv-mistakes',
+        permanent: true,
+      },
     ];
   },
 };

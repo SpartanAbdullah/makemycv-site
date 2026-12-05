@@ -16,6 +16,213 @@ Format:
 
 ---
 
+## [2026-12-05 19:20] how-to-get-a-job-in-dubai-2026: dateModified set to 2026-12-05
+
+**Goal:** the owner asked for it ("update dateModified on that post", 5 Dec), after a day of corrections to this post: the 7-seconds link, the LinkedIn 90% line, the application-volume and referral figures, the salary-share line, and the probation, annual-leave and gratuity lines (legal advice).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx: `dateModified` "2026-08-11" → "2026-12-05", and the footer "Last updated: August 2026" → "December 2026" to match. `date` is unchanged.
+- edited: same file: removed the "how to get a job in dubai 2025" tag. Tags render as visible chips and feed the keywords meta and article:tag, so a 2025 chip under "Updated 5 December 2026" read as stale (seo-reviewer SHOULD FIX).
+**Notes:** the Article JSON-LD `dateModified`, the og:modified_time, the "Updated" line under the title and the sitemap `lastmod` (app/sitemap.ts) all read this field. Still open: the post has no FAQ section, and its "…for 2026" title will need a 2027 refresh in January.
+
+## [2026-12-05 19:00] how-to-get-a-job-in-dubai-2026: annual-leave and gratuity lines aligned with the calculators
+
+**Goal:** the owner asked to fix the two Step 7 lines that were looser than the site's calculators ("Yes, fix them", 5 Dec).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 7.
+  - Annual leave: "30 calendar days per year after one year of service. During probation, leave accrues but may not be available to take." → 30 calendar days for each year of service (Article 29). Once past six months, 2 days for every month of service so far (16 days at eight months, the calculator's own example). No statutory entitlement before six months, so any leave then is the employer's call. Linked to /annual-leave-calculator (first link to it from this post).
+  - Gratuity: added the two-year basic-salary cap, and that in DIFC employers pay into a workplace savings scheme (usually DEWS) instead and ADGM has its own employment regulations. Same as the gratuity calculator's FAQ. Dropped the repeated "based on your basic salary only", since the Step 7 basic-salary line already says it.
+  - Basic-salary line (committed earlier today): "any payout for unused leave" → "the payout for any leave you have not taken by the time you leave". Under Cabinet Resolution No. 1 of 2022, Article 19, only end-of-service leave pay uses basic wage; leave cashed in during employment uses the full wage, as the annual-leave calculator says.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items (the leave-accrual wording could be read as months 7–12 only; the basic-salary line's leave payout was too broad) and the gratuity NICE wording applied.
+  - `dateModified` left alone, as with today's other corrections to this post (owner's call).
+**Source corrections (do not reintroduce):** annual leave does not "accrue during probation" in the statutory sense; nothing is due before six months. Gratuity has a two-year cap, and DIFC and ADGM fall outside the Decree-Law 33/2021 gratuity rules.
+
+## [2026-12-05 18:40] how-to-get-a-job-in-dubai-2026: probation notice line corrected
+
+**Goal:** the owner asked to fix the wrong probation line ("Yes, fix it", 5 Dec). It contradicted the site's own notice-period calculator.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 7 "Probation period".
+  - Before: "is typically six months. During probation, either party can terminate the contract with a 14-day notice period."
+  - After: probation can last up to six months under Article 9 of Federal Decree-Law No. 33 of 2021, cited in the first sentence. The employer gives 14 days' written notice. An employee resigning gives one month's notice to join another UAE employer, or 14 days to leave the UAE. The notice-period calculator is linked.
+  - `dateModified` left alone: a one-line correction, not a refresh. The reviewer noted that bumping it would be defensible after today's corrections; that's the owner's call.
+**Review:** seo-reviewer pass on 5 Dec: accurate and consistent with the notice-period calculator, no blockers, no SHOULD FIX. Its wording suggestion was applied (law cited up front, paragraph trimmed).
+**Source corrections (do not reintroduce):** "either party… 14-day notice" during probation is wrong, and so is "typically six months" (six months is the maximum). Checked on 5 Dec against the law text on uaelegislation.gov.ae (legislation 1541) and u.ae's private-sector employment-contract page. The law says "one month" for a worker moving employer; the calculator's "30 days" is the same rule.
+**Still loose, not fixed (same post, Step 7):** "During probation, leave accrues but may not be available to take" (the annual-leave calculator: no statutory leave before six months, then two days a month); the gratuity paragraph has no two-year cap and no DIFC/ADGM note.
+
+## [2026-12-05 18:15] Salary-share, "200+ countries" and "200 nationalities" figures removed (three posts)
+
+**Goal:** the owner asked to fix the last two unsourced lines in how-to-get-a-job-in-dubai-2026 ("Yes, fix them", 5 Dec), then the "200 nationalities" lines in two other posts ("fix the 200 nationalities lines too").
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - intro: "a quality of life that draws talent from 200+ countries" → "…draws international talent".
+  - Step 7: "Basic salary is the foundation — but it is often only 60% of your total package. The rest comes from allowances." → no figure. Basic pay is "often well below the total", and readers are told to compare the basic figure across offers, because gratuity (linked to /gratuity-calculator) and any payout for unused leave are calculated on it (Federal Decree-Law No. 33 of 2021, as the calculators already say).
+- edited: content/blog/cv-format-uae-2026.mdx, "Volume is high": "Dubai alone has over 200 nationalities competing for roles… a single job post… can attract a large number of applications" → "Dubai draws job seekers from all over the world, and job portals such as Bayt and Naukrigulf make applying quick", plus the attributed TERN Group figure (Khaleej Times, Aug 2026: 200 applications now 2,000), linked to why-cv-ignored-dubai. That sentence now appears in three posts; don't add more copies.
+- edited: content/blog/dubai-cv-vs-abu-dhabi-cv.mdx: "Over 200 nationalities work across the emirate, concentrated in free zones like…" → "Many employers are based in free zones such as…". The old "concentrated in" suggested most workers are in free zones, which nothing supports.
+**Review:** seo-reviewer, two passes on 5 Dec: no blockers. Applied its SHOULD FIX (the gratuity sentence repeated the gratuity paragraph below it) and its NICE wording on all three posts.
+- `dateModified` left alone on all three: sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** "200+ countries", "over 200 nationalities" and "basic salary is often only 60% of your total package" had no source anywhere in the repo. The calculators' salary hint ("commonly 35–60% of gross") is the site's only wording on the basic share.
+**Seen, not fixed (how-to-get-a-job-in-dubai-2026, Step 7):** the probation line is WRONG. It says "either party can terminate the contract with a 14-day notice period". Under Article 9 of Decree-Law 33/2021, the 14 days apply when the employer ends the contract or the employee leaves the UAE. An employee who resigns to join another UAE employer must give 30 days. The site's notice-period calculator already says this, so the post contradicts it. "Typically six months" should be "up to six months" (the legal maximum). The annual-leave line ("during probation, leave accrues") and the gratuity line (no two-year cap, no DIFC/ADGM note) are looser than the calculators.
+
+## [2026-12-05 17:55] Unsourced application and LinkedIn claims removed (two posts)
+
+**Goal:** the owner asked to fix the other unsourced lines the seo-reviewer found ("Yes, fix them", 5 Dec).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - intro: "Thousands of candidates apply for the same roles daily. LinkedIn job posts in Dubai routinely receive 500 to 800 applications within the first 48 hours. Recruiters are overwhelmed, ATS systems filter aggressively" → the TERN Group figure that why-cv-ignored-dubai already quotes with attribution (Avinav Nigam, Khaleej Times, 7 Aug 2026: a role that used to get 200 applications now gets 2,000), linked to that section. Then: "Recruiters cannot read every application closely, many employers use an ATS to rank applicants".
+  - Step 4: "A significant percentage… In some industries, particularly at senior levels, the figure is as high as 60-70%… fighting for a fraction of available opportunities" → "Many jobs in Dubai are filled through referrals and direct outreach rather than portal applications", with no figure and no seniority claim.
+  - mistakes list: "leaving the majority of opportunities on the table" → "missing the roles that are filled without ever being advertised".
+- edited: content/blog/linkedin-profile-uae-jobs.mdx
+  - excerpt and short answer: "Most UAE recruiters source candidates on LinkedIn first" / "most recruiters find candidates on LinkedIn before they ever post a job" → "many UAE recruiters search LinkedIn (for candidates) before, or instead of, posting a job". The excerpt is also shorter (185 characters), so "Dubai and Abu Dhabi" sits nearer the search-result cut-off.
+  - "A large share of UAE hiring happens through direct recruiter outreach" → "Many UAE roles are filled through direct recruiter outreach rather than job ads".
+  - first FAQ, in frontmatter and body: dropped "it's a primary sourcing channel in the UAE".
+  - `dateModified` left alone on both posts: sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** "500 to 800 applications within the first 48 hours", "thousands of candidates… daily", "as high as 60-70%" (referral hires), "the majority of opportunities", and "most recruiters" source on LinkedIn first: none had a source. For application volume, use the attributed TERN Group figure.
+**Review:** seo-reviewer pass on 5 Dec: no blockers, no SHOULD FIX; all four NICE wording items applied. It confirmed the TERN Group line matches why-cv-ignored-dubai (who, where, when, figures) and the FAQ answer is identical in frontmatter and body.
+**Seen, not fixed (pre-existing, how-to-get-a-job-in-dubai-2026):** basic salary "is often only 60% of your total package" (Step 7: a pay-structure claim, unsourced); "draws talent from 200+ countries" (line 14; the usual framing is nationalities, unsourced); no FAQ section; a stale "2025" tag.
+
+## [2026-12-05 17:35] how-to-get-a-job-in-dubai-2026: unsourced LinkedIn 90% line removed
+
+**Goal:** the owner asked to fix the LinkedIn line ("fix the LinkedIn 90% line too", 5 Dec). The seo-reviewer had flagged it during the 7-seconds retirement.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 3 > LinkedIn.
+  - "Over 90% of Dubai-based recruiters use it as their primary sourcing tool" → "many recruiters search it by job title, skill, and city, and message candidates directly, sometimes before a role is advertised". This is the same claim, in the same hedged wording, as the FAQ in linkedin-profile-uae-jobs.
+  - added a link to `/blog/linkedin-profile-uae-jobs`, which this post did not link to before.
+  - `dateModified` left alone: a one-line fix, not a refresh.
+**Review:** seo-reviewer pass on 5 Dec: no blockers, no SHOULD FIX; its one NICE item (serial comma) applied. Seen, not fixed (pre-existing):
+  - in this post: "LinkedIn job posts in Dubai routinely receive 500 to 800 applications within the first 48 hours" (line 16, unsourced); "the majority of opportunities" (line 220); unverified LinkedIn group names (line 102); a stale "2025" tag; no FAQ section.
+  - in linkedin-profile-uae-jobs: "Most UAE recruiters source candidates on LinkedIn first" (excerpt) and "most recruiters find candidates on LinkedIn before they ever post a job" (line 24), both unsourced.
+**Source corrections (do not reintroduce):** "Over 90% of Dubai-based recruiters use LinkedIn as their primary sourcing tool": the post named no source, none was recorded anywhere in the repo, and no other page uses the figure. The LinkedIn figures that do name a source are in uae-sectors-hiring-2026 and ai-skills-on-cv-uae.
+
+## [2026-12-05 17:10] 7-seconds-thats-it retired, 301 to uae-cv-mistakes
+
+**Goal:** the owner chose option A of `docs/analytics-seo-review-2026-11/2026-12-05-7-seconds-refresh-plan.md` in the parent repo ("Retire and redirect", 5 Dec). The post was built on the "7 seconds" figure, which CLAUDE.md allows only as hero brand copy, never in advice. Its useful content already lives in uae-cv-mistakes, why-cv-ignored-dubai and the ATS checklist.
+**Files:**
+- deleted: content/blog/7-seconds-thats-it.mdx, public/blog/covers/7-seconds-thats-it.png, public/blog/covers/uae-recruiter-7-seconds.png, public/blog/covers/uae-recruiter-7-seconds.svg (no other file used these covers).
+- edited: next.config.ts: 301 `/blog/7-seconds-thats-it` → `/blog/uae-cv-mistakes`, with a comment saying why.
+- edited: public/llms.txt: removed the post's line.
+- edited: five posts that linked to it now link to `/blog/why-cv-ignored-dubai#the-five-uae-specific-fields-recruiters-check-before-reading-anything-else`, and the unsourced claims around each link are gone:
+  - cv-vs-resume-uae: "scan for in the first seconds" → "look for first".
+  - dubai-cv-vs-abu-dhabi-cv: dropped "screening hundreds of applications per role" and "in seconds".
+  - how-to-get-a-job-in-dubai-2026: dropped "working through hundreds of applications" and "measured in seconds"; "you are out" → "it may not get a second look".
+  - how-to-make-cv-for-job-in-uae: dropped "gives your CV a few seconds".
+  - professional-summary-examples-uae-cv: dropped "just 7 seconds", "Recruiters scan summaries in under 5 seconds" (line ~129) and "Every recruiter in the UAE can process this in seconds" (line ~153).
+  - every link text names fields that the target section actually lists (visa status, notice period, current location, nationality, UAE driving licence). Languages are not among them, so cv-vs-resume-uae now says only "the first two" are.
+  - `dateModified` left alone on all five: link and sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** the "7 seconds" figure comes from Ladders' 2018 eye-tracking study (7.4 seconds average first scan; reported by HR Dive, 8 Nov 2018). It measured US recruiters, not UAE ones, so it stays out of advice copy, `faqs:` and link text. The "hundreds of applications per role" and "under 5 seconds" lines had no source at all. The only sourced application count on the site is the TERN Group quote in why-cv-ignored-dubai (Khaleej Times, 7 Aug 2026).
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items (link texts in cv-vs-resume-uae and how-to-make-cv-for-job-in-uae) and the three NICE items applied. Seen in passing, not fixed: how-to-get-a-job-in-dubai-2026 says "Over 90% of Dubai-based recruiters use [LinkedIn] as their primary sourcing tool", with no source.
+**Notes / risks / follow-up:** after the owner releases staging to main, check the 301 on production. Search Console will then list the old URL under "Page with redirect", which is expected.
+
+## [2026-12-05 17:50] 7-seconds-thats-it: ATS claims aligned
+
+**Goal:** the owner asked to fix the ATS line in this post ("fix the 7-seconds-thats-it ATS line too", 5 Dec). It was the last post naming employers as ATS users.
+**Files:**
+- edited: content/blog/7-seconds-thats-it.mdx.
+  - "Companies like Emirates Group, ADNOC, Noon, Chalhoub Group, and most DIFC-based firms use ATS software to auto-filter applications" → "Many UAE employers, especially larger ones and recruitment agencies, use ATS software to filter applications before a person reads them", linked to the ATS checklist.
+  - same section: "the two-stage gauntlet every UAE job application goes through" → "the two stages a UAE job application often goes through".
+  - opening: "Most CVs don't even reach a recruiter. They're filtered out silently by an ATS" → "Many CVs never reach a recruiter. An ATS… can filter them out silently".
+  - after review, other ATS lines that contradicted the checklist: "you're out before anyone reads a word you wrote" → "it can rank so low that no one reads a word you wrote" (the checklist FAQ: an ATS ranks and filters, it doesn't usually reject on its own); ATS table "Layout: Single or clean two-column" → "Single column"; "Images: None in CV body" → "Photo only in a dedicated header slot" (matches the checklist and this post's own photo section); "fails ATS = zero interviews" → "can rank too low for a person ever to see it". The link now sits on "use ATS software" and points at the checklist's `#do-uae-employers-use-ats` section.
+  - `dateModified` left unchanged on purpose: sentence and table corrections, no schema text; the post's premise is undecided.
+**Source corrections (do not reintroduce):** Emirates Group, ADNOC, Noon, Chalhoub Group and "most DIFC-based firms" as ATS users; "every UAE job application" goes through an ATS; "Most CVs" filtered out; two-column layouts as ATS-safe; ATS failure as an automatic "zero interviews". No source for any, and the checklist says otherwise.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; the SHOULD FIX and two NICE items applied.
+**Owner decision needed (not changed):** the post's premise. The US "7 seconds" eye-tracking figure runs through the title, slug, excerpt ("exactly 7 seconds… with a UAE recruiter"), headings and the "7-second test" framing; `CLAUDE.md` allows it only as hero brand copy, never in advice content. Six posts link here. Retire-or-refresh is the decision. Also unsourced or outdated, single-sentence fixes listed by the reviewer and not applied: "300–800 applications" per LinkedIn post; "15+ open roles"; "F-shaped scan pattern"; "photo is generally expected" (contradicts should-cv-have-photo-uae); "approximately 4,000 times"; "Most won't bother"; HAAD (now DOH) and "legal requirement" for attestation; "licence number… won't pass the first filter"; "significantly increase shortlisting rates"; "matter more than job titles"; "Drop it in the comments below" (no comments feature). No FAQ section.
+
+## [2026-12-05 17:30] can-chatgpt-write-cv: ATS line aligned, privacy line and three other claims corrected
+
+**Goal:** the owner asked to fix the last ATS line flagged in this post ("fix the can-chatgpt-write-cv ATS line too", 5 Dec). The seo-reviewer pass on that edit found four older SHOULD FIX problems in the same post; applied per this repo's rule.
+**Files:**
+- edited: content/blog/can-chatgpt-write-cv.mdx (`dateModified: 2026-12-05`; five corrections incl. an FAQ question):
+  - section "4. It outputs text, not a parseable document": "break ATS parsing at UAE banks and DIFC firms. The formatting layer is where most AI-written CVs actually die" → "break ATS parsing. Many UAE employers run CVs through an ATS first, so the formatting layer is where an AI-written CV can fail silently".
+  - **privacy:** "It's free, rate-limited, and your CV data never leaves your browser" (said right after describing the AI rewriter) → "Your CV draft stays in your browser; only the text you ask it to improve is sent to our server, and on to our AI provider". The privacy page says AI features send that text "to our server and on to Anthropic"; PLAN.md's honesty rule forbids the old wording.
+  - opening: "wording is maybe a third of what gets a CV through UAE screening. The other two-thirds…" → "only one of three things… The other two…".
+  - "In other words, the people reading your application are themselves using AI to read it. Regional employers are in no position to object…" (built on a Saudi figure about AI "across HR functions") → "in Saudi Arabia at least, most organisations already use AI somewhere in HR, which leaves them little ground to object…".
+  - FAQ "Do employers care if you use ChatGPT for your resume?" → "…for your CV?" (frontmatter and body, identical).
+**Source corrections (do not reintroduce):** UAE banks and DIFC firms named as ATS users; "most AI-written CVs" failing at formatting; "CV data never leaves your browser" next to the AI rewriter; "a third / two-thirds" split; the Saudi HR-AI figure presented as UAE/regional readers using AI to read applications.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; all four SHOULD FIX applied; one NICE applied (tighter line-82 sentence). Not applied (optional): FAQ "What do UAE employers use AI for in hiring?" opening "More than screening"; "Background verification is tightening across the Gulf" (trend unsourced); "a single Dubai posting draws hundreds of applicants" (l.68); tag "chatgpt resume".
+**Notes:** last one found on the site: content/blog/7-seconds-thats-it.mdx (l.36–38) names Emirates Group, ADNOC, Noon, Chalhoub Group and "most DIFC-based firms" as ATS users, unsourced. Not changed (not requested).
+**Suggested commit:** fix(blog): can-chatgpt-write-cv no longer names UAE banks and DIFC firms as ATS users
+
+## [2026-12-05 17:10] Checker hero mock-up no longer suggests the checker flags nationality
+
+**Goal:** the hero mock-up on /resume-checker listed "Add nationality & visa status" as a suggested fix, which implies the checker flags missing nationality. It doesn't: `lib/checkerChecklist.ts` lists nationality among the things the site must not claim, and the page's own "What it doesn't do" note says so. The owner asked to fix it ("Yes, fix it", 5 Dec).
+**Files:**
+- edited: components/resume-checker/HeroVisual.tsx. The first suggested fix is now "Add visa status & notice period", two checks the engine does run (ResumeCheckerFAQ: visa status, notice period, driving licence). Comment added beside it.
+**Notes:** still open, not requested: "break ATS parsing at UAE banks and…" in content/blog/can-chatgpt-write-cv.mdx (l.82).
+**Suggested commit:** fix(resume-checker): hero mock-up suggests only fixes the checker can flag
+
+## [2026-12-05 16:50] Country guides: ATS claim and checker description corrected
+
+**Goal:** the owner asked to fix the same unsourced ATS claim in the three country guides ("fix the three country guides' ATS claims too", 5 Dec).
+**Files:**
+- edited: content/blog/adapt-pakistani-cv-for-uae-jobs.mdx, cv-for-dubai-jobs-from-kenya-nigeria.mdx, cv-for-dubai-jobs-from-nepal.mdx. "Most large UAE employers filter CVs with software before a human reads them" is now "Many UAE employers, especially larger ones, screen CVs with software before a person reads them", with a link to `/blog/ats-cv-checklist-uae`.
+- same Kenya/Nigeria and Nepal paragraphs: the checker's "40+ UAE-tuned checks including visa status and nationality" is now "…including visa status and notice period". The Pakistani guide's "Next step" made the same claim ("UAE-specific checks for visa status and nationality"); fixed the same way. Its builder line ("visa-status and nationality fields") is correct and unchanged.
+- Pakistani guide: the long ATS sentence split in two; it no longer says the parsing problems are "exactly the ones above" (two of them were not mentioned above).
+- `dateModified` left unchanged on purpose: one-sentence corrections, not refreshes. It drives the visible "Updated" line, the sitemap date and the Article schema.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; the SHOULD FIX (the Pakistani "Next step" nationality claim) and the sentence split applied. Not applied (optional): "recruiters and their ATS software" phrasing in all three intros and the Nepal excerpt; "40+ UAE-tuned checks" wording; link-text variety.
+**Seen, outside these posts:** the checker page's hero mock-up (components/resume-checker/HeroVisual.tsx l.129) shows the suggested fix "Add nationality & visa status", which implies the checker flags nationality; `lib/checkerChecklist.ts` says the site must not claim that.
+**Source corrections (do not reintroduce):**
+- "Most large UAE employers filter CVs with software": no source.
+- The checker does not check nationality: its own page says "it does not check for nationality, which stays your call to include" (components/resume-checker/WhatWeCheck.tsx); its UAE checks are visa status, notice period and driving licence (components/resume-checker/ResumeCheckerFAQ.tsx, app/resume-checker/page.tsx).
+**Notes:** after this change no post says "most" UAE employers use ATS. Still open, not requested: "break ATS parsing at UAE banks and…" in can-chatgpt-write-cv (l.82).
+**Suggested commit:** fix(blog): country guides drop the "most large UAE employers" ATS claim; checker described accurately
+
+## [2026-12-05 16:20] ATS answers aligned with the checklist in two more posts
+
+**Goal:** the L1 review found two posts still answering "do UAE/Dubai employers use ATS" by naming employers without a source, against the checklist's "Many do". The owner asked to align them ("align the other two posts' ATS answers too", 5 Dec).
+**Files:**
+- edited: content/blog/cv-format-uae-2026.mdx. FAQ answer (frontmatter and body, same text) now "Many do…" without ADNOC, Emirates Group, e&, ENOC, "most DIFC banks"; "ATS is everywhere" paragraph rewritten as "ATS screening is common" with a link to the checklist; opening answer says "many UAE employers" instead of "most large"; "hundreds of applications per role, and most CVs are filtered automatically" replaced with "Many CVs are screened by software". `dateModified: 2026-12-05`.
+- edited: content/blog/how-to-make-cv-for-job-in-dubai.mdx. FAQ answer (frontmatter and body) now "Many do…" without "banks, airlines, telcos, real-estate groups, and DIFC firms"; the file-section line no longer names them and links to the checklist; "heavier ATS screening" now "ATS screening". `dateModified: 2026-12-05`.
+**Source corrections (do not reintroduce):** named UAE employers as ATS users, "most large UAE employers", "hundreds of applications per role", and "heavier" ATS screening in Dubai: none has a source on file.
+**Review:** seo-reviewer pass on 5 Dec: no blockers. SHOULD FIX applied: the Dubai post's "Mainland corporates" line (named Emirates Group, Emaar, ENOC, Majid Al Futtaim, du and e& as screening with software) and "DIFC… ATS-screened" softened; the cv-format FAQ "How long should a UAE CV be?" no longer says recruiters "typically scan hundreds of applications per role" (frontmatter and body); the footer "Last updated: August 2026" now "December 2026" to match `dateModified`. NICE applied: "a mainland corporate's screening, often an ATS"; "routinely attracts hundreds of applications within days" softened and the heading "Volume is extreme" now "Volume is high"; two sentences reworded. Not applied: hotel names as "photo-friendly" (Jumeirah, Address, Atlantis; not an ATS claim), the "uae resume" tag, extra body links.
+**Notes / follow-up:** seen, not changed (outside the request): "Most large UAE employers filter CVs with software before a human reads them" in adapt-pakistani-cv-for-uae-jobs (l.196), cv-for-dubai-jobs-from-kenya-nigeria (l.129) and cv-for-dubai-jobs-from-nepal (l.220); "break ATS parsing at UAE banks and…" in can-chatgpt-write-cv (l.82).
+**Suggested commit:** fix(blog): align ATS answers in cv-format-uae-2026 and how-to-make-cv-for-job-in-dubai with the checklist
+
+## [2026-12-05 15:44] Index clean-up (L1): ATS post merged into the checklist; MOHRE post given the nine levels
+
+**Goal:** both posts dropped out of Google's index in November ("Crawled, currently not indexed"). Triage in `docs/analytics-seo-review-2026-11/2026-12-05-l1-triage-ats-mohre.md` (parent folder); the owner approved making both changes ("Yes, make both", 5 Dec).
+**Files:**
+- deleted: content/blog/does-dubai-use-ats.mdx, public/blog/covers/does-dubai-use-ats.svg and .png. 1 click and 183 impressions from 1 Aug to 3 Dec; its rules repeated the checklist and its question was already in the cv-format-uae-2026 FAQ.
+- edited: next.config.ts. 301 (308) `/blog/does-dubai-use-ats` → `/blog/ats-cv-checklist-uae`.
+- edited: content/blog/ats-cv-checklist-uae.mdx. New section "Do UAE employers use ATS?" (what an ATS does, three steps) and a five-entry FAQ section with matching `faqs:`, both from the deleted post; `dateModified: 2026-12-05`; tag "does dubai use ats".
+- edited: content/blog/mohre-cv-format-uae.mdx. Table of all nine MOHRE professional levels with u.ae's names and whether each can count as skilled work, with a dated source line; the section "What a UAE-ready CV needs instead" cut from a five-point list to two sentences pointing at cv-format-uae-2026; `dateModified: 2026-12-05`.
+- edited (links only): can-chatgpt-write-cv, career-change-cv-uae, cv-for-freshers-uae (2), nursing-cv-uae, uae-cv-mistakes, why-cv-ignored-dubai (2: one repointed, one duplicate removed from "Related reading"). All now point at the checklist.
+- edited: app/page.tsx and app/resume-checker/page.tsx "Read next" slugs; public/llms.txt (one line for the checklist instead of two); CLAUDE.md overlap list.
+**Sources:**
+- u.ae, "Professional levels of jobs in the UAE" (text provided by MOHRE; updated on u.ae 12 Aug 2026), read 5 Dec 2026: the nine level names and the four conditions for skilled work (levels 1–5, certificate higher than secondary, attested, AED 4,000 a month excluding commission). The post already stated the conditions correctly.
+**Source corrections (do not reintroduce):**
+- "ATS software is used by the majority of mid-to-large employers in the UAE" (checklist): no source; replaced with "Many do".
+- "Large corporates and banks (Emaar, Majid Al Futtaim, Emirates, DIFC firms and similar) almost always do" (deleted post): no source; not carried over. Same kind of named-employer ATS claim the 31 Oct AI-citation report flagged on /resume-checker.
+- "Most UAE employers of any size screen with software… That part is well established" (why-cv-ignored-dubai), "most established UAE employers" (cv-for-freshers-uae), "Most large UAE employers" (uae-cv-mistakes): no source; now "Many…", matching the checklist they link to.
+- "40+ UAE-tuned checks, including everything on this list" (checklist): the checker does not match a CV against a job ad or judge layout (its own "What it doesn't do" note in components/resume-checker/WhatWeCheck.tsx); now points item 2 at /jd-match.
+- "Newer platforms do basic semantic analysis — they score CVs higher when they contain measurable outcomes" (checklist): no source; softened.
+- u.ae's English name for level 4, "Writing professionals", is a translation of المهن الكتابية (clerical occupations) on the Arabic page of the same URL (read 5 Dec 2026); the post now says so.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items applied (checker overclaim, the three "most" claims); NICE items applied: level-4 note, u.ae link in the source line, both excerpts updated, semantic-analysis line softened.
+**Notes / risks / follow-up:**
+- Google's AI Overview for "do Dubai companies use ATS" cited MakeMyCV fifth of seven on 31 Oct; which page it cited is not recorded. It may lapse while Google follows the redirect.
+- Follow-up, not in this change: `cv-format-uae-2026` (FAQ and body) and `how-to-make-cv-for-job-in-dubai` (FAQ) still answer "do UAE/Dubai employers use ATS" by naming employers (ADNOC, Emirates Group, e&, ENOC, "most DIFC banks"; banks, airlines, telcos, DIFC firms) without a source. Align them with the checklist's "Many do".
+- After release to `main`, request indexing for both posts in Search Console.
+- Built on branch `l1-triage` in worktree `makemycv-site-wt-l1`, from `origin/staging` 0748b0e.
+**Suggested commit:** fix(blog): merge does-dubai-use-ats into the ATS checklist; MOHRE post gets the nine u.ae levels
+
+## [2026-11-28 14:32] Annual leave calculator: leave salary section (plan item P2)
+
+**Goal:** the 28 Nov 2026 Search Console read (`docs/analytics-seo-review-2026-11/2026-11-28-search-console.md` in the parent folder) found about 2,000 impressions a month on leave-salary searches ("leave salary calculation in uae", "how to calculate leave salary in uae" and 14 more) where this page ranks 5 to 10, for 15 clicks. The page explained only the end-of-service case. Google's AI answer for these searches gives both formulas and cites Payslip.ae and Yomly. The owner approved drafting it ("Yes, draft it", 28 Nov).
+**Files:**
+- edited: app/annual-leave-calculator/page.tsx. New section "How is leave salary calculated in the UAE?" under the wage-basis box: the three situations (leave you take, unused days at end of service, cash-in while employed), each with the pay basis, formula and source, and one worked employee across all three. Meta description names leave salary and both pay bases (139 characters). Quick answer gains one sentence on leave you take. FAQ answers corrected and sourced: basic or full salary; carry forward or encash; who decides leave dates (one month's notice replaces "many companies set notice rules"). The old "How ... annual leave and leave salary are calculated" heading is now "How UAE annual leave is calculated", and its worked examples say "Unused leave paid out" instead of "Leave salary". Legal-basis line re-dated.
+- edited: components/tools/CalculatorShared.tsx. The wage-basis box cited "Articles 51 & 29" for leave paid on basic wage; it now cites Cabinet Resolution 1/2022, Article 19 for leave. Shows on the gratuity, notice and leave pages.
+**Sources (all read 28 Nov 2026 on uaelegislation.gov.ae; the law page says it was last updated 29 Jul 2024):**
+- Federal Decree-Law No. 33 of 2021, Article 29(1): annual leave "with full pay"; 29(4): employer sets dates per work requirements in agreement with the worker and notifies at least one month in advance; 29(5): carrying forward needs the employer's approval; 29(6): "the wage for the period of his annual leave"; 29(8): employer may not prevent leave for more than two years unless the worker chooses to carry forward or take cash; 29(9): unused days are paid when service ends.
+- Same law, Article 1: "Basic Wage" excludes allowances and benefits in kind; "Wage" is the basic wage plus the cash allowances and benefits in kind in the contract. Article 67: a month is 30 days.
+- Cabinet Resolution No. 1 of 2022, Article 19(1): carry forward up to half of the annual leave, or agree a cash equivalent "according to his wage" when the leave is due (Arabic: وفقًا لأجره, the general word for wage); 19(2): the balance at end of service is paid according to the basic wage (Arabic: وفقًا للأجر الأساسي).
+**Source corrections (do not reintroduce):**
+- "By written agreement" for cashing in leave: the regulation says "agree", not "written".
+- "The carried-forward portion can be encashed": the regulation offers carrying forward up to half OR a cash equivalent; it does not limit the cash to the carried-forward part.
+- Leave paid on basic wage "(Article 29)": the basic-wage rule is Cabinet Resolution 1/2022, Article 19(2). Article 29 only says unused days are paid.
+- Not stated, because no text read says it: that leave salary must be paid before the leave starts (the old 1980 law's rule; Decree-Law 33/2021 sets no date).
+**Notes / risks / follow-up:**
+- Calculator logic unchanged: it still covers entitlement and end-of-service encashment only. A "leave you take" mode would be a separate change.
+- The HowTo schema still describes the end-of-service case only. The FAQ schema mirrors the visible FAQ as before.
+- Seen, not changed: the settlement box says unused leave has "no minimum service (Art. 29)"; Article 29 grants no statutory leave before six months of service, so the line may read as wider than the law. Worth a look.
+- Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Correction (5 Dec): merged into `staging` as `0748b0e` and pushed on 28 Nov on the owner's "Yes, push to staging"; not in production when corrected.
+**Suggested commit:** feat(annual-leave): leave salary section with both pay bases, sourced FAQ fixes
 ## [2026-12-05 21:20] Privacy policy: the CV tailoring tool on JD Match
 **Goal:** the app is about to switch on "Tailor my CV" on JD Match (the application pack, MakeMyCV Pro phase 2). It sends more of the CV to the AI service than any feature so far, so the policy has to say so before the feature is live. The owner approved the data flow on 5 Dec ("Yes, go ahead").
 **Files:**

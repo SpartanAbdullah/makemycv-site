@@ -1,0 +1,204 @@
+item,group,ads_with_item,ads_in_group,share_pct,ci95_low_pct,ci95_high_pct
+Shows a salary figure or band (text or board field),All,33,300,11.0,7.9,15.0
+Shows a salary figure or band (text or board field),Bayt,15,150,10.0,6.2,15.8
+Shows a salary figure or band (text or board field),GulfTalent,18,150,12.0,7.7,18.2
+Shows a salary figure or band (text or board field),Employer,14,213,6.6,4.0,10.7
+Shows a salary figure or band (text or board field),Agency,18,77,23.4,15.3,34.0
+Shows a salary figure or band (text or board field),Dubai,25,184,13.6,9.4,19.3
+Shows a salary figure or band (text or board field),Abu Dhabi,6,58,10.3,4.8,20.8
+Salary figure written in the ad text,All,26,300,8.7,6.0,12.4
+Salary figure written in the ad text,Bayt,8,150,5.3,2.7,10.2
+Salary figure written in the ad text,GulfTalent,18,150,12.0,7.7,18.2
+Salary figure written in the ad text,Employer,9,213,4.2,2.2,7.8
+Salary figure written in the ad text,Agency,16,77,20.8,13.2,31.1
+Salary figure written in the ad text,Dubai,19,184,10.3,6.7,15.6
+Salary figure written in the ad text,Abu Dhabi,5,58,8.6,3.7,18.6
+"Says only ""competitive"" or similar, no figure",All,51,300,17.0,13.2,21.7
+"Says only ""competitive"" or similar, no figure",Bayt,24,150,16.0,11.0,22.7
+"Says only ""competitive"" or similar, no figure",GulfTalent,27,150,18.0,12.7,24.9
+"Says only ""competitive"" or similar, no figure",Employer,30,213,14.1,10.0,19.4
+"Says only ""competitive"" or similar, no figure",Agency,21,77,27.3,18.6,38.1
+"Says only ""competitive"" or similar, no figure",Dubai,34,184,18.5,13.5,24.7
+"Says only ""competitive"" or similar, no figure",Abu Dhabi,9,58,15.5,8.4,26.9
+Says nothing about pay,All,216,300,72.0,66.7,76.8
+Says nothing about pay,Bayt,111,150,74.0,66.4,80.4
+Says nothing about pay,GulfTalent,105,150,70.0,62.2,76.8
+Says nothing about pay,Employer,169,213,79.3,73.4,84.2
+Says nothing about pay,Agency,38,77,49.4,38.5,60.3
+Says nothing about pay,Dubai,125,184,67.9,60.9,74.3
+Says nothing about pay,Abu Dhabi,43,58,74.1,61.6,83.7
+States years of experience,All,197,300,65.7,60.1,70.8
+States years of experience,Bayt,98,150,65.3,57.4,72.5
+States years of experience,GulfTalent,99,150,66.0,58.1,73.1
+States years of experience,Employer,140,213,65.7,59.1,71.8
+States years of experience,Agency,50,77,64.9,53.8,74.7
+States years of experience,Dubai,125,184,67.9,60.9,74.3
+States years of experience,Abu Dhabi,39,58,67.2,54.4,77.9
+Requires English,All,100,300,33.3,28.2,38.8
+Requires English,Bayt,49,150,32.7,25.7,40.5
+Requires English,GulfTalent,51,150,34.0,26.9,41.9
+Requires English,Employer,74,213,34.7,28.7,41.4
+Requires English,Agency,21,77,27.3,18.6,38.1
+Requires English,Dubai,63,184,34.2,27.8,41.4
+Requires English,Abu Dhabi,14,58,24.1,15.0,36.5
+Requires a bachelor's degree or higher,All,117,300,39.0,33.7,44.6
+Requires a bachelor's degree or higher,Bayt,54,150,36.0,28.8,43.9
+Requires a bachelor's degree or higher,GulfTalent,63,150,42.0,34.4,50.0
+Requires a bachelor's degree or higher,Employer,75,213,35.2,29.1,41.8
+Requires a bachelor's degree or higher,Agency,38,77,49.4,38.5,60.3
+Requires a bachelor's degree or higher,Dubai,62,184,33.7,27.3,40.8
+Requires a bachelor's degree or higher,Abu Dhabi,32,58,55.2,42.5,67.3
+Mentions any qualification (required or preferred),All,188,300,62.7,57.1,67.9
+Mentions any qualification (required or preferred),Bayt,91,150,60.7,52.7,68.1
+Mentions any qualification (required or preferred),GulfTalent,97,150,64.7,56.7,71.9
+Mentions any qualification (required or preferred),Employer,130,213,61.0,54.3,67.3
+Mentions any qualification (required or preferred),Agency,52,77,67.5,56.5,76.9
+Mentions any qualification (required or preferred),Dubai,109,184,59.2,52.0,66.1
+Mentions any qualification (required or preferred),Abu Dhabi,41,58,70.7,58.0,80.8
+Posted by a recruitment or staffing agency,All,77,300,25.7,21.1,30.9
+Posted by a recruitment or staffing agency,Bayt,35,150,23.3,17.3,30.7
+Posted by a recruitment or staffing agency,GulfTalent,42,150,28.0,21.4,35.7
+Posted by a recruitment or staffing agency,Employer,0,213,0.0,0.0,1.8
+Posted by a recruitment or staffing agency,Agency,77,77,100.0,95.2,100.0
+Posted by a recruitment or staffing agency,Dubai,42,184,22.8,17.4,29.4
+Posted by a recruitment or staffing agency,Abu Dhabi,23,58,39.7,28.1,52.5
+Asks for a professional licence or certificate (required or preferred),All,66,300,22.0,17.7,27.0
+Asks for a professional licence or certificate (required or preferred),Bayt,31,150,20.7,15.0,27.8
+Asks for a professional licence or certificate (required or preferred),GulfTalent,35,150,23.3,17.3,30.7
+Asks for a professional licence or certificate (required or preferred),Employer,36,213,16.9,12.5,22.5
+Asks for a professional licence or certificate (required or preferred),Agency,28,77,36.4,26.5,47.5
+Asks for a professional licence or certificate (required or preferred),Dubai,38,184,20.7,15.4,27.1
+Asks for a professional licence or certificate (required or preferred),Abu Dhabi,17,58,29.3,19.2,42.0
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",All,17,300,5.7,3.6,8.9
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",Bayt,9,150,6.0,3.2,11.0
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",GulfTalent,8,150,5.3,2.7,10.2
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",Employer,3,213,1.4,0.5,4.1
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",Agency,14,77,18.2,11.2,28.2
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",Dubai,9,184,4.9,2.6,9.0
+"Requires a licence from a UAE regulator (health authority, engineers, SIRA, RERA and similar)",Abu Dhabi,4,58,6.9,2.7,16.4
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",All,21,300,7.0,4.6,10.5
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",Bayt,12,150,8.0,4.6,13.5
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",GulfTalent,9,150,6.0,3.2,11.0
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",Employer,12,213,5.6,3.3,9.6
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",Agency,8,77,10.4,5.4,19.2
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",Dubai,14,184,7.6,4.6,12.4
+"Requires a professional certificate (PMP, ACCA, NEBOSH and similar)",Abu Dhabi,5,58,8.6,3.7,18.6
+"Asks for Arabic (required or preferred, text or board field)",All,35,300,11.7,8.5,15.8
+"Asks for Arabic (required or preferred, text or board field)",Bayt,14,150,9.3,5.6,15.1
+"Asks for Arabic (required or preferred, text or board field)",GulfTalent,21,150,14.0,9.3,20.5
+"Asks for Arabic (required or preferred, text or board field)",Employer,24,213,11.3,7.7,16.2
+"Asks for Arabic (required or preferred, text or board field)",Agency,10,77,13.0,7.2,22.3
+"Asks for Arabic (required or preferred, text or board field)",Dubai,19,184,10.3,6.7,15.6
+"Asks for Arabic (required or preferred, text or board field)",Abu Dhabi,7,58,12.1,6.0,22.9
+Requires Arabic,All,9,300,3.0,1.6,5.6
+Requires Arabic,Bayt,5,150,3.3,1.4,7.6
+Requires Arabic,GulfTalent,4,150,2.7,1.0,6.7
+Requires Arabic,Employer,6,213,2.8,1.3,6.0
+Requires Arabic,Agency,3,77,3.9,1.3,10.8
+Requires Arabic,Dubai,5,184,2.7,1.2,6.2
+Requires Arabic,Abu Dhabi,3,58,5.2,1.8,14.1
+Requires UAE or GCC experience,All,30,300,10.0,7.1,13.9
+Requires UAE or GCC experience,Bayt,11,150,7.3,4.1,12.7
+Requires UAE or GCC experience,GulfTalent,19,150,12.7,8.3,18.9
+Requires UAE or GCC experience,Employer,26,213,12.2,8.5,17.3
+Requires UAE or GCC experience,Agency,4,77,5.2,2.0,12.6
+Requires UAE or GCC experience,Dubai,22,184,12.0,8.0,17.4
+Requires UAE or GCC experience,Abu Dhabi,5,58,8.6,3.7,18.6
+Asks for UAE or GCC experience (required or preferred),All,58,300,19.3,15.3,24.2
+Asks for UAE or GCC experience (required or preferred),Bayt,23,150,15.3,10.4,22.0
+Asks for UAE or GCC experience (required or preferred),GulfTalent,35,150,23.3,17.3,30.7
+Asks for UAE or GCC experience (required or preferred),Employer,44,213,20.7,15.8,26.6
+Asks for UAE or GCC experience (required or preferred),Agency,14,77,18.2,11.2,28.2
+Asks for UAE or GCC experience (required or preferred),Dubai,39,184,21.2,15.9,27.7
+Asks for UAE or GCC experience (required or preferred),Abu Dhabi,10,58,17.2,9.6,28.9
+Includes an equal-opportunity statement,All,32,300,10.7,7.7,14.7
+Includes an equal-opportunity statement,Bayt,20,150,13.3,8.8,19.7
+Includes an equal-opportunity statement,GulfTalent,12,150,8.0,4.6,13.5
+Includes an equal-opportunity statement,Employer,31,213,14.6,10.4,19.9
+Includes an equal-opportunity statement,Agency,1,77,1.3,0.2,7.0
+Includes an equal-opportunity statement,Dubai,18,184,9.8,6.3,14.9
+Includes an equal-opportunity statement,Abu Dhabi,9,58,15.5,8.4,26.9
+Says the employer provides the visa,All,28,300,9.3,6.5,13.2
+Says the employer provides the visa,Bayt,11,150,7.3,4.1,12.7
+Says the employer provides the visa,GulfTalent,17,150,11.3,7.2,17.4
+Says the employer provides the visa,Employer,15,213,7.0,4.3,11.3
+Says the employer provides the visa,Agency,13,77,16.9,10.1,26.8
+Says the employer provides the visa,Dubai,20,184,10.9,7.1,16.2
+Says the employer provides the visa,Abu Dhabi,5,58,8.6,3.7,18.6
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),All,12,300,4.0,2.3,6.9
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),Bayt,8,150,5.3,2.7,10.2
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),GulfTalent,4,150,2.7,1.0,6.7
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),Employer,6,213,2.8,1.3,6.0
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),Agency,6,77,7.8,3.6,16.0
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),Dubai,8,184,4.3,2.2,8.3
+Asks for applicants who already hold a UAE visa or are in the UAE (required or preferred),Abu Dhabi,1,58,1.7,0.3,9.1
+Mentions visa status in any way,All,39,300,13.0,9.7,17.3
+Mentions visa status in any way,Bayt,19,150,12.7,8.3,18.9
+Mentions visa status in any way,GulfTalent,20,150,13.3,8.8,19.7
+Mentions visa status in any way,Employer,20,213,9.4,6.2,14.1
+Mentions visa status in any way,Agency,19,77,24.7,16.4,35.4
+Mentions visa status in any way,Dubai,27,184,14.7,10.3,20.5
+Mentions visa status in any way,Abu Dhabi,7,58,12.1,6.0,22.9
+Asks for a driving licence (required or preferred),All,17,300,5.7,3.6,8.9
+Asks for a driving licence (required or preferred),Bayt,8,150,5.3,2.7,10.2
+Asks for a driving licence (required or preferred),GulfTalent,9,150,6.0,3.2,11.0
+Asks for a driving licence (required or preferred),Employer,16,213,7.5,4.7,11.9
+Asks for a driving licence (required or preferred),Agency,1,77,1.3,0.2,7.0
+Asks for a driving licence (required or preferred),Dubai,13,184,7.1,4.2,11.7
+Asks for a driving licence (required or preferred),Abu Dhabi,3,58,5.2,1.8,14.1
+Requires a UAE driving licence,All,8,300,2.7,1.4,5.2
+Requires a UAE driving licence,Bayt,3,150,2.0,0.7,5.7
+Requires a UAE driving licence,GulfTalent,5,150,3.3,1.4,7.6
+Requires a UAE driving licence,Employer,8,213,3.8,1.9,7.2
+Requires a UAE driving licence,Agency,0,77,0.0,0.0,4.8
+Requires a UAE driving licence,Dubai,7,184,3.8,1.9,7.6
+Requires a UAE driving licence,Abu Dhabi,1,58,1.7,0.3,9.1
+Asks for an immediate joiner,All,10,300,3.3,1.8,6.0
+Asks for an immediate joiner,Bayt,2,150,1.3,0.4,4.7
+Asks for an immediate joiner,GulfTalent,8,150,5.3,2.7,10.2
+Asks for an immediate joiner,Employer,3,213,1.4,0.5,4.1
+Asks for an immediate joiner,Agency,7,77,9.1,4.5,17.6
+Asks for an immediate joiner,Dubai,5,184,2.7,1.2,6.2
+Asks for an immediate joiner,Abu Dhabi,3,58,5.2,1.8,14.1
+Open to UAE nationals only (Emiratisation roles),All,9,300,3.0,1.6,5.6
+Open to UAE nationals only (Emiratisation roles),Bayt,8,150,5.3,2.7,10.2
+Open to UAE nationals only (Emiratisation roles),GulfTalent,1,150,0.7,0.1,3.7
+Open to UAE nationals only (Emiratisation roles),Employer,7,213,3.3,1.6,6.6
+Open to UAE nationals only (Emiratisation roles),Agency,2,77,2.6,0.7,9.0
+Open to UAE nationals only (Emiratisation roles),Dubai,3,184,1.6,0.6,4.7
+Open to UAE nationals only (Emiratisation roles),Abu Dhabi,3,58,5.2,1.8,14.1
+"Mentions UAE nationals in any way (only, preferred or encouraged)",All,12,300,4.0,2.3,6.9
+"Mentions UAE nationals in any way (only, preferred or encouraged)",Bayt,9,150,6.0,3.2,11.0
+"Mentions UAE nationals in any way (only, preferred or encouraged)",GulfTalent,3,150,2.0,0.7,5.7
+"Mentions UAE nationals in any way (only, preferred or encouraged)",Employer,10,213,4.7,2.6,8.4
+"Mentions UAE nationals in any way (only, preferred or encouraged)",Agency,2,77,2.6,0.7,9.0
+"Mentions UAE nationals in any way (only, preferred or encouraged)",Dubai,4,184,2.2,0.8,5.5
+"Mentions UAE nationals in any way (only, preferred or encouraged)",Abu Dhabi,5,58,8.6,3.7,18.6
+Names another nationality (board field or text),All,7,300,2.3,1.1,4.7
+Names another nationality (board field or text),Bayt,4,150,2.7,1.0,6.7
+Names another nationality (board field or text),GulfTalent,3,150,2.0,0.7,5.7
+Names another nationality (board field or text),Employer,4,213,1.9,0.7,4.7
+Names another nationality (board field or text),Agency,3,77,3.9,1.3,10.8
+Names another nationality (board field or text),Dubai,5,184,2.7,1.2,6.2
+Names another nationality (board field or text),Abu Dhabi,2,58,3.4,1.0,11.7
+States a gender (board field or text),All,8,300,2.7,1.4,5.2
+States a gender (board field or text),Bayt,3,150,2.0,0.7,5.7
+States a gender (board field or text),GulfTalent,5,150,3.3,1.4,7.6
+States a gender (board field or text),Employer,6,213,2.8,1.3,6.0
+States a gender (board field or text),Agency,2,77,2.6,0.7,9.0
+States a gender (board field or text),Dubai,5,184,2.7,1.2,6.2
+States a gender (board field or text),Abu Dhabi,2,58,3.4,1.0,11.7
+States an age limit (board field or text),All,1,300,0.3,0.1,1.9
+States an age limit (board field or text),Bayt,0,150,0.0,0.0,2.5
+States an age limit (board field or text),GulfTalent,1,150,0.7,0.1,3.7
+States an age limit (board field or text),Employer,1,213,0.5,0.1,2.6
+States an age limit (board field or text),Agency,0,77,0.0,0.0,4.8
+States an age limit (board field or text),Dubai,1,184,0.5,0.1,3.0
+States an age limit (board field or text),Abu Dhabi,0,58,0.0,0.0,6.2
+Asks for a photo,All,1,300,0.3,0.1,1.9
+Asks for a photo,Bayt,1,150,0.7,0.1,3.7
+Asks for a photo,GulfTalent,0,150,0.0,0.0,2.5
+Asks for a photo,Employer,1,213,0.5,0.1,2.6
+Asks for a photo,Agency,0,77,0.0,0.0,4.8
+Asks for a photo,Dubai,1,184,0.5,0.1,3.0
+Asks for a photo,Abu Dhabi,0,58,0.0,0.0,6.2
