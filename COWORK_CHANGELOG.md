@@ -16,6 +16,14 @@ Format:
 
 ---
 
+## [2026-12-05 19:20] how-to-get-a-job-in-dubai-2026: dateModified set to 2026-12-05
+
+**Goal:** the owner asked for it ("update dateModified on that post", 5 Dec), after a day of corrections to this post: the 7-seconds link, the LinkedIn 90% line, the application-volume and referral figures, the salary-share line, and the probation, annual-leave and gratuity lines (legal advice).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx: `dateModified` "2026-08-11" → "2026-12-05", and the footer "Last updated: August 2026" → "December 2026" to match. `date` is unchanged.
+- edited: same file: removed the "how to get a job in dubai 2025" tag. Tags render as visible chips and feed the keywords meta and article:tag, so a 2025 chip under "Updated 5 December 2026" read as stale (seo-reviewer SHOULD FIX).
+**Notes:** the Article JSON-LD `dateModified`, the og:modified_time, the "Updated" line under the title and the sitemap `lastmod` (app/sitemap.ts) all read this field. Still open: the post has no FAQ section, and its "…for 2026" title will need a 2027 refresh in January.
+
 ## [2026-12-05 19:00] how-to-get-a-job-in-dubai-2026: annual-leave and gratuity lines aligned with the calculators
 
 **Goal:** the owner asked to fix the two Step 7 lines that were looser than the site's calculators ("Yes, fix them", 5 Dec).
