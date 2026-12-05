@@ -16,6 +16,20 @@ Format:
 
 ---
 
+## [2026-12-05 17:50] 7-seconds-thats-it: ATS claims aligned
+
+**Goal:** the owner asked to fix the ATS line in this post ("fix the 7-seconds-thats-it ATS line too", 5 Dec). It was the last post naming employers as ATS users.
+**Files:**
+- edited: content/blog/7-seconds-thats-it.mdx.
+  - "Companies like Emirates Group, ADNOC, Noon, Chalhoub Group, and most DIFC-based firms use ATS software to auto-filter applications" → "Many UAE employers, especially larger ones and recruitment agencies, use ATS software to filter applications before a person reads them", linked to the ATS checklist.
+  - same section: "the two-stage gauntlet every UAE job application goes through" → "the two stages a UAE job application often goes through".
+  - opening: "Most CVs don't even reach a recruiter. They're filtered out silently by an ATS" → "Many CVs never reach a recruiter. An ATS… can filter them out silently".
+  - after review, other ATS lines that contradicted the checklist: "you're out before anyone reads a word you wrote" → "it can rank so low that no one reads a word you wrote" (the checklist FAQ: an ATS ranks and filters, it doesn't usually reject on its own); ATS table "Layout: Single or clean two-column" → "Single column"; "Images: None in CV body" → "Photo only in a dedicated header slot" (matches the checklist and this post's own photo section); "fails ATS = zero interviews" → "can rank too low for a person ever to see it". The link now sits on "use ATS software" and points at the checklist's `#do-uae-employers-use-ats` section.
+  - `dateModified` left unchanged on purpose: sentence and table corrections, no schema text; the post's premise is undecided.
+**Source corrections (do not reintroduce):** Emirates Group, ADNOC, Noon, Chalhoub Group and "most DIFC-based firms" as ATS users; "every UAE job application" goes through an ATS; "Most CVs" filtered out; two-column layouts as ATS-safe; ATS failure as an automatic "zero interviews". No source for any, and the checklist says otherwise.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; the SHOULD FIX and two NICE items applied.
+**Owner decision needed (not changed):** the post's premise. The US "7 seconds" eye-tracking figure runs through the title, slug, excerpt ("exactly 7 seconds… with a UAE recruiter"), headings and the "7-second test" framing; `CLAUDE.md` allows it only as hero brand copy, never in advice content. Six posts link here. Retire-or-refresh is the decision. Also unsourced or outdated, single-sentence fixes listed by the reviewer and not applied: "300–800 applications" per LinkedIn post; "15+ open roles"; "F-shaped scan pattern"; "photo is generally expected" (contradicts should-cv-have-photo-uae); "approximately 4,000 times"; "Most won't bother"; HAAD (now DOH) and "legal requirement" for attestation; "licence number… won't pass the first filter"; "significantly increase shortlisting rates"; "matter more than job titles"; "Drop it in the comments below" (no comments feature). No FAQ section.
+
 ## [2026-12-05 17:30] can-chatgpt-write-cv: ATS line aligned, privacy line and three other claims corrected
 
 **Goal:** the owner asked to fix the last ATS line flagged in this post ("fix the can-chatgpt-write-cv ATS line too", 5 Dec). The seo-reviewer pass on that edit found four older SHOULD FIX problems in the same post; applied per this repo's rule.
