@@ -16,6 +16,23 @@ Format:
 
 ---
 
+## [2026-12-05 17:55] Unsourced application and LinkedIn claims removed (two posts)
+
+**Goal:** the owner asked to fix the other unsourced lines the seo-reviewer found ("Yes, fix them", 5 Dec).
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - intro: "Thousands of candidates apply for the same roles daily. LinkedIn job posts in Dubai routinely receive 500 to 800 applications within the first 48 hours. Recruiters are overwhelmed, ATS systems filter aggressively" → the TERN Group figure that why-cv-ignored-dubai already quotes with attribution (Avinav Nigam, Khaleej Times, 7 Aug 2026: a role that used to get 200 applications now gets 2,000), linked to that section. Then: "Recruiters cannot read every application closely, many employers use an ATS to rank applicants".
+  - Step 4: "A significant percentage… In some industries, particularly at senior levels, the figure is as high as 60-70%… fighting for a fraction of available opportunities" → "Many jobs in Dubai are filled through referrals and direct outreach rather than portal applications", with no figure and no seniority claim.
+  - mistakes list: "leaving the majority of opportunities on the table" → "missing the roles that are filled without ever being advertised".
+- edited: content/blog/linkedin-profile-uae-jobs.mdx
+  - excerpt and short answer: "Most UAE recruiters source candidates on LinkedIn first" / "most recruiters find candidates on LinkedIn before they ever post a job" → "many UAE recruiters search LinkedIn (for candidates) before, or instead of, posting a job". The excerpt is also shorter (185 characters), so "Dubai and Abu Dhabi" sits nearer the search-result cut-off.
+  - "A large share of UAE hiring happens through direct recruiter outreach" → "Many UAE roles are filled through direct recruiter outreach rather than job ads".
+  - first FAQ, in frontmatter and body: dropped "it's a primary sourcing channel in the UAE".
+  - `dateModified` left alone on both posts: sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** "500 to 800 applications within the first 48 hours", "thousands of candidates… daily", "as high as 60-70%" (referral hires), "the majority of opportunities", and "most recruiters" source on LinkedIn first: none had a source. For application volume, use the attributed TERN Group figure.
+**Review:** seo-reviewer pass on 5 Dec: no blockers, no SHOULD FIX; all four NICE wording items applied. It confirmed the TERN Group line matches why-cv-ignored-dubai (who, where, when, figures) and the FAQ answer is identical in frontmatter and body.
+**Seen, not fixed (pre-existing, how-to-get-a-job-in-dubai-2026):** basic salary "is often only 60% of your total package" (Step 7: a pay-structure claim, unsourced); "draws talent from 200+ countries" (line 14; the usual framing is nationalities, unsourced); no FAQ section; a stale "2025" tag.
+
 ## [2026-12-05 17:35] how-to-get-a-job-in-dubai-2026: unsourced LinkedIn 90% line removed
 
 **Goal:** the owner asked to fix the LinkedIn line ("fix the LinkedIn 90% line too", 5 Dec). The seo-reviewer had flagged it during the 7-seconds retirement.
