@@ -223,6 +223,12 @@ Format:
 - Seen, not changed: the settlement box says unused leave has "no minimum service (Art. 29)"; Article 29 grants no statutory leave before six months of service, so the line may read as wider than the law. Worth a look.
 - Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Correction (5 Dec): merged into `staging` as `0748b0e` and pushed on 28 Nov on the owner's "Yes, push to staging"; not in production when corrected.
 **Suggested commit:** feat(annual-leave): leave salary section with both pay bases, sourced FAQ fixes
+## [2026-12-05 21:20] Privacy policy: the CV tailoring tool on JD Match
+**Goal:** the app is about to switch on "Tailor my CV" on JD Match (the application pack, MakeMyCV Pro phase 2). It sends more of the CV to the AI service than any feature so far, so the policy has to say so before the feature is live. The owner approved the data flow on 5 Dec ("Yes, go ahead").
+**Files:**
+- edited: `app/privacy/page.tsx` — the "AI features" section names the CV tailoring tool and lists exactly what it sends (headline, summary, job history with titles, employers, dates and bullets, skills, certification names, visa and availability, plus the pasted job ad; never the name, contact details or photo), and adds it to the "we do not log or store" sentence. The verified-facts comment at the top gains the route and its source file. `LAST_UPDATED` is 5 December 2026.
+**Notes / risks / follow-up:** released from a branch off `main` (`privacy-application-pack`) because `staging` carries 28 unreleased commits that are waiting on other decisions; `main` is merged back into `staging` afterwards. The list mirrors the app's `lib/tailor/payload.ts`; if that excerpt changes, this paragraph changes in the same release.
+**Suggested commit:** docs(privacy): name the CV tailoring tool and what it sends
 
 ## [2026-11-22 01:44] Nurse page and nursing post: Sharjah Health Authority added
 
