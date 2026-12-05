@@ -16,6 +16,38 @@ Format:
 
 ---
 
+## [2026-12-06 00:40] how-to-get-a-job-in-dubai-2026: FAQ section added (6 entries)
+
+**Goal:** the owner asked for it ("add the FAQ section to the job-in-Dubai post", 6 Dec). CLAUDE.md step 4 requires an FAQ section on every post, and this featured guide had none.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - Added a `faqs:` frontmatter array and a matching "## Frequently Asked Questions" section, placed after "Common Mistakes" and before the closing section. The six questions: getting a job from abroad; which job sites; a visit visa; paying a recruitment agency; probation length; what to check in a job offer. The questions and answers are identical in the frontmatter and the body (FAQPage JSON-LD).
+  - `dateModified` "2026-12-05" → "2026-12-06". The footer already says December 2026.
+  - Step 5 warning and the "Paying agencies" mistake line narrowed so they agree with the new fees answer. The old wording called any request for money for "a job or visa" a scam. That caught visit and jobseeker visa fees, and it contradicted the Nepal post, where licensed agencies may legally charge the worker up to NPR 10,000.
+**Sources checked (6 Dec):**
+- Federal Decree-Law No. 33 of 2021 on uaelegislation.gov.ae:
+  - Art. 6(1): no work without a work permit.
+  - Art. 6(3): recruiters need a MOHRE licence.
+  - Art. 6(4): an employer may not charge the worker recruitment and employment fees and costs, directly or indirectly.
+  - Art. 9: probation (checked 5 Dec).
+  - Art. 51: gratuity (checked 5 Dec).
+- ICP and u.ae: the jobseeker visit visa is issued for 60, 90 or 120 days, with eligibility conditions.
+**Review:** seo-reviewer, two passes.
+- First pass: one BLOCKER and three SHOULD FIX items, all applied.
+  - BLOCKER: the fees answer stretched Art. 6(4), which binds employers, to every agency and every visa.
+  - SHOULD FIX: the gratuity question copied the lead FAQ question of /gratuity-calculator, so it became "What should I check in a Dubai job offer?"
+  - SHOULD FIX: "What do I need on my CV…" overlapped the CV-making posts, so it became "How can I get a job in Dubai from abroad?"
+  - SHOULD FIX: FAQ 3 now names the law in full.
+- Second pass: clean. Skipped NICE item: listing the jobseeker visa conditions. The u.ae and ICP pages differ, and the conditions change.
+**Source corrections (do not reintroduce):**
+- Do not write "any agency that asks for money is a scam", and do not include visas in general. The UAE rule binds the employer, and some home countries allow a capped agency fee.
+- Do not reuse a calculator page's FAQ question in a blog FAQ.
+**Seen, not fixed:**
+- "How Long Does It Take" still gives unsourced timelines ("2 to 6 months", "4 to 8 weeks", "Most candidates give up after 4 to 6 weeks"), so they were kept out of the FAQ.
+- Step 8's "single most common reason for delayed start dates" is unsourced.
+- Step 5's jobseeker visa paragraph leaves out the skill-level and top-500-graduate conditions.
+**Suggested commit:** content(blog): add FAQ section to how-to-get-a-job-in-dubai-2026
+
 ## [2026-12-05 19:20] how-to-get-a-job-in-dubai-2026: dateModified set to 2026-12-05
 
 **Goal:** the owner asked for it ("update dateModified on that post", 5 Dec), after a day of corrections to this post: the 7-seconds link, the LinkedIn 90% line, the application-volume and referral figures, the salary-share line, and the probation, annual-leave and gratuity lines (legal advice).
