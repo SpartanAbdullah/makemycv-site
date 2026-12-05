@@ -16,6 +16,33 @@ Format:
 
 ---
 
+## [2026-12-05 15:44] Index clean-up (L1): ATS post merged into the checklist; MOHRE post given the nine levels
+
+**Goal:** both posts dropped out of Google's index in November ("Crawled, currently not indexed"). Triage in `docs/analytics-seo-review-2026-11/2026-12-05-l1-triage-ats-mohre.md` (parent folder); the owner approved making both changes ("Yes, make both", 5 Dec).
+**Files:**
+- deleted: content/blog/does-dubai-use-ats.mdx, public/blog/covers/does-dubai-use-ats.svg and .png. 1 click and 183 impressions from 1 Aug to 3 Dec; its rules repeated the checklist and its question was already in the cv-format-uae-2026 FAQ.
+- edited: next.config.ts. 301 (308) `/blog/does-dubai-use-ats` → `/blog/ats-cv-checklist-uae`.
+- edited: content/blog/ats-cv-checklist-uae.mdx. New section "Do UAE employers use ATS?" (what an ATS does, three steps) and a five-entry FAQ section with matching `faqs:`, both from the deleted post; `dateModified: 2026-12-05`; tag "does dubai use ats".
+- edited: content/blog/mohre-cv-format-uae.mdx. Table of all nine MOHRE professional levels with u.ae's names and whether each can count as skilled work, with a dated source line; the section "What a UAE-ready CV needs instead" cut from a five-point list to two sentences pointing at cv-format-uae-2026; `dateModified: 2026-12-05`.
+- edited (links only): can-chatgpt-write-cv, career-change-cv-uae, cv-for-freshers-uae (2), nursing-cv-uae, uae-cv-mistakes, why-cv-ignored-dubai (2: one repointed, one duplicate removed from "Related reading"). All now point at the checklist.
+- edited: app/page.tsx and app/resume-checker/page.tsx "Read next" slugs; public/llms.txt (one line for the checklist instead of two); CLAUDE.md overlap list.
+**Sources:**
+- u.ae, "Professional levels of jobs in the UAE" (text provided by MOHRE; updated on u.ae 12 Aug 2026), read 5 Dec 2026: the nine level names and the four conditions for skilled work (levels 1–5, certificate higher than secondary, attested, AED 4,000 a month excluding commission). The post already stated the conditions correctly.
+**Source corrections (do not reintroduce):**
+- "ATS software is used by the majority of mid-to-large employers in the UAE" (checklist): no source; replaced with "Many do".
+- "Large corporates and banks (Emaar, Majid Al Futtaim, Emirates, DIFC firms and similar) almost always do" (deleted post): no source; not carried over. Same kind of named-employer ATS claim the 31 Oct AI-citation report flagged on /resume-checker.
+- "Most UAE employers of any size screen with software… That part is well established" (why-cv-ignored-dubai), "most established UAE employers" (cv-for-freshers-uae), "Most large UAE employers" (uae-cv-mistakes): no source; now "Many…", matching the checklist they link to.
+- "40+ UAE-tuned checks, including everything on this list" (checklist): the checker does not match a CV against a job ad or judge layout (its own "What it doesn't do" note in components/resume-checker/WhatWeCheck.tsx); now points item 2 at /jd-match.
+- "Newer platforms do basic semantic analysis — they score CVs higher when they contain measurable outcomes" (checklist): no source; softened.
+- u.ae's English name for level 4, "Writing professionals", is a translation of المهن الكتابية (clerical occupations) on the Arabic page of the same URL (read 5 Dec 2026); the post now says so.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; both SHOULD FIX items applied (checker overclaim, the three "most" claims); NICE items applied: level-4 note, u.ae link in the source line, both excerpts updated, semantic-analysis line softened.
+**Notes / risks / follow-up:**
+- Google's AI Overview for "do Dubai companies use ATS" cited MakeMyCV fifth of seven on 31 Oct; which page it cited is not recorded. It may lapse while Google follows the redirect.
+- Follow-up, not in this change: `cv-format-uae-2026` (FAQ and body) and `how-to-make-cv-for-job-in-dubai` (FAQ) still answer "do UAE/Dubai employers use ATS" by naming employers (ADNOC, Emirates Group, e&, ENOC, "most DIFC banks"; banks, airlines, telcos, DIFC firms) without a source. Align them with the checklist's "Many do".
+- After release to `main`, request indexing for both posts in Search Console.
+- Built on branch `l1-triage` in worktree `makemycv-site-wt-l1`, from `origin/staging` 0748b0e.
+**Suggested commit:** fix(blog): merge does-dubai-use-ats into the ATS checklist; MOHRE post gets the nine u.ae levels
+
 ## [2026-11-28 14:32] Annual leave calculator: leave salary section (plan item P2)
 
 **Goal:** the 28 Nov 2026 Search Console read (`docs/analytics-seo-review-2026-11/2026-11-28-search-console.md` in the parent folder) found about 2,000 impressions a month on leave-salary searches ("leave salary calculation in uae", "how to calculate leave salary in uae" and 14 more) where this page ranks 5 to 10, for 15 clicks. The page explained only the end-of-service case. Google's AI answer for these searches gives both formulas and cites Payslip.ae and Yomly. The owner approved drafting it ("Yes, draft it", 28 Nov).
@@ -35,7 +62,7 @@ Format:
 - Calculator logic unchanged: it still covers entitlement and end-of-service encashment only. A "leave you take" mode would be a separate change.
 - The HowTo schema still describes the end-of-service case only. The FAQ schema mirrors the visible FAQ as before.
 - Seen, not changed: the settlement box says unused leave has "no minimum service (Art. 29)"; Article 29 grants no statutory leave before six months of service, so the line may read as wider than the law. Worth a look.
-- Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Not merged into `staging`, not pushed.
+- Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Correction (5 Dec): merged into `staging` as `0748b0e` and pushed on 28 Nov on the owner's "Yes, push to staging"; not in production when corrected.
 **Suggested commit:** feat(annual-leave): leave salary section with both pay bases, sourced FAQ fixes
 
 ## [2026-11-22 01:44] Nurse page and nursing post: Sharjah Health Authority added

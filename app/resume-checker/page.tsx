@@ -262,11 +262,12 @@ export default function ResumeCheckerPage() {
       <PricingClarity />
       <ResumeCheckerFAQ />
       <CareerToolLinks currentPath="/resume-checker" ctaIdPrefix="checker" />
-      {/* B5 — the ATS-mechanics cluster (see CLAUDE.md collision clusters). */}
+      {/* B5 — the ATS-mechanics cluster (see CLAUDE.md collision clusters).
+          does-dubai-use-ats was merged into ats-cv-checklist-uae on 2026-12-05. */}
       <ReadNext
         slugs={[
-          "does-dubai-use-ats",
           "ats-cv-checklist-uae",
+          "cv-format-uae-2026",
           "uae-cv-mistakes",
         ]}
       />

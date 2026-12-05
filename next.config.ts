@@ -88,6 +88,13 @@ const nextConfig: NextConfig = {
         destination: '/free-cv-maker-dubai',
         permanent: true,
       },
+      // Merged 2026-12-05: its answer and FAQ now live in the ATS checklist, which
+      // already covered its formatting rules; Google had dropped it from the index.
+      {
+        source: '/blog/does-dubai-use-ats',
+        destination: '/blog/ats-cv-checklist-uae',
+        permanent: true,
+      },
     ];
   },
 };

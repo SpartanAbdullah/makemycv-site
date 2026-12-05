@@ -101,12 +101,13 @@ export default function HomePage() {
           the footer. Same component the tool pages use for cross-linking. */}
       <CareerToolLinks currentPath="/" ctaIdPrefix="home" />
       {/* B5 — three guides that answer the questions a first-time visitor
-          brings to a UAE CV builder: format, how-to, and whether ATS is real. */}
+          brings to a UAE CV builder: format, how-to, and whether ATS is real.
+          does-dubai-use-ats was merged into ats-cv-checklist-uae on 2026-12-05. */}
       <ReadNext
         slugs={[
           "cv-format-uae-2026",
           "how-to-make-cv-for-job-in-uae",
-          "does-dubai-use-ats",
+          "ats-cv-checklist-uae",
         ]}
       />
       <HomepageFAQ />
