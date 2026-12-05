@@ -16,6 +16,40 @@ Format:
 
 ---
 
+## [2026-12-06 01:20] how-to-get-a-job-in-dubai-2026: unsourced timelines removed, jobseeker visa paragraph corrected
+
+**Goal:** the owner asked for it ("Yes, fix them", 6 Dec): the three loose lines logged as "Seen, not fixed" in the FAQ entry below.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - **Step 5 visa heading and paragraph:** heading renamed "Jobseeker Visit Visa", the name u.ae uses; the text notes ICP calls it the job exploration visa. The paragraph now gives:
+    - entry without a sponsor or host, one trip, 60/90/120 days;
+    - eligibility: a bachelor's degree or equivalent, plus either MOHRE skill level 1–3 or a top-500 university graduate from the last two years;
+    - a refundable financial guarantee (claimed back by a refund request), and ICP's health-insurance condition;
+    - where to apply: ICP, or GDRFA Dubai.
+    The old text missed the skill-level and top-500 conditions.
+  - **Step 8:**
+    - "the administrative process moves relatively quickly by global standards" → "your employer starts the visa paperwork".
+    - The "2 to 4 weeks" timeline and the "significantly more efficient with recent digital transformation" line → "There is no fixed timeline", plus advice to ask the employer's PRO.
+    - "Delays in attestation are the single most common reason for delayed start dates" → "If your attestation is not ready when your employer needs it, your visa and your start date wait for it."
+  - **"How Long Does It Take":**
+    - Removed "2 to 6 months", "4 to 8 weeks", "3 to 6 months" and "Most candidates give up after 4 to 6 weeks". The section now says we have not found a reliable published figure and lists what speeds a search up.
+    - Hedged the hiring-season paragraph and linked it to /blog/uae-hiring-season-september#what-the-july-2026-data-showed.
+    - Summer narrowed to "especially July and August", to match that post.
+  - **Common Mistakes, visa status:** "This is the most common reason for immediate rejection in the UAE" → "It is one of the first things UAE recruiters look for."
+- edited: content/blog/uae-hiring-season-september.mdx, the FAQ "How long does it take to get hired in the UAE?" in both the frontmatter and the body. "Commonly four to ten weeks from application to offer…" was unsourced, and the Dubai guide now links here, so the answer was replaced: we have not found a reliable published figure for how long it takes to get hired in the UAE; it depends on the role, the employer and the visa steps after an offer. `dateModified` was left alone, as with the other small corrections on 5 Dec.
+**Sources checked (6 Dec):**
+- u.ae "Jobseeker visit visa", updated 28 Sep 2026: eligibility, one trip, 60/90/120 days, financial guarantee, GDRFAD and ICP services.
+- ICP "Issuance of a Job Exploration Visa – 60 Days": no host needed, UAE health insurance, guarantee refundable on request, AED 1,000 guarantee for the 60-day visa.
+**Review:** seo-reviewer, two passes.
+- First pass: one BLOCKER, the guarantee refund wording ("ICP refunds" overstated "can be refunded by submitting a refund request"), plus five SHOULD FIX and four NICE items. All were applied.
+- Second pass: one SHOULD FIX (say what the missing figure measures), applied.
+**Source corrections (do not reintroduce):**
+- No job-search or visa-processing durations without a source.
+- No "most common reason" superlatives.
+- The jobseeker visa has skill-level and top-500 conditions, not only a degree.
+**Seen, not fixed:** uae-hiring-season-september still says flatly "September and October are the strongest months, followed by January" (FAQ and body). Hedge it at its next refresh.
+**Suggested commit:** content(blog): remove unsourced timelines and correct the jobseeker visa paragraph
+
 ## [2026-12-06 00:40] how-to-get-a-job-in-dubai-2026: FAQ section added (6 entries)
 
 **Goal:** the owner asked for it ("add the FAQ section to the job-in-Dubai post", 6 Dec). CLAUDE.md step 4 requires an FAQ section on every post, and this featured guide had none.
