@@ -16,6 +16,22 @@ Format:
 
 ---
 
+## [2026-12-05 16:50] Country guides: ATS claim and checker description corrected
+
+**Goal:** the owner asked to fix the same unsourced ATS claim in the three country guides ("fix the three country guides' ATS claims too", 5 Dec).
+**Files:**
+- edited: content/blog/adapt-pakistani-cv-for-uae-jobs.mdx, cv-for-dubai-jobs-from-kenya-nigeria.mdx, cv-for-dubai-jobs-from-nepal.mdx. "Most large UAE employers filter CVs with software before a human reads them" is now "Many UAE employers, especially larger ones, screen CVs with software before a person reads them", with a link to `/blog/ats-cv-checklist-uae`.
+- same Kenya/Nigeria and Nepal paragraphs: the checker's "40+ UAE-tuned checks including visa status and nationality" is now "…including visa status and notice period". The Pakistani guide's "Next step" made the same claim ("UAE-specific checks for visa status and nationality"); fixed the same way. Its builder line ("visa-status and nationality fields") is correct and unchanged.
+- Pakistani guide: the long ATS sentence split in two; it no longer says the parsing problems are "exactly the ones above" (two of them were not mentioned above).
+- `dateModified` left unchanged on purpose: one-sentence corrections, not refreshes. It drives the visible "Updated" line, the sitemap date and the Article schema.
+**Review:** seo-reviewer pass on 5 Dec: no blockers; the SHOULD FIX (the Pakistani "Next step" nationality claim) and the sentence split applied. Not applied (optional): "recruiters and their ATS software" phrasing in all three intros and the Nepal excerpt; "40+ UAE-tuned checks" wording; link-text variety.
+**Seen, outside these posts:** the checker page's hero mock-up (components/resume-checker/HeroVisual.tsx l.129) shows the suggested fix "Add nationality & visa status", which implies the checker flags nationality; `lib/checkerChecklist.ts` says the site must not claim that.
+**Source corrections (do not reintroduce):**
+- "Most large UAE employers filter CVs with software": no source.
+- The checker does not check nationality: its own page says "it does not check for nationality, which stays your call to include" (components/resume-checker/WhatWeCheck.tsx); its UAE checks are visa status, notice period and driving licence (components/resume-checker/ResumeCheckerFAQ.tsx, app/resume-checker/page.tsx).
+**Notes:** after this change no post says "most" UAE employers use ATS. Still open, not requested: "break ATS parsing at UAE banks and…" in can-chatgpt-write-cv (l.82).
+**Suggested commit:** fix(blog): country guides drop the "most large UAE employers" ATS claim; checker described accurately
+
 ## [2026-12-05 16:20] ATS answers aligned with the checklist in two more posts
 
 **Goal:** the L1 review found two posts still answering "do UAE/Dubai employers use ATS" by naming employers without a source, against the checklist's "Many do". The owner asked to align them ("align the other two posts' ATS answers too", 5 Dec).
