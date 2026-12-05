@@ -16,6 +16,19 @@ Format:
 
 ---
 
+## [2026-12-05 17:35] how-to-get-a-job-in-dubai-2026: unsourced LinkedIn 90% line removed
+
+**Goal:** the owner asked to fix the LinkedIn line ("fix the LinkedIn 90% line too", 5 Dec). The seo-reviewer had flagged it during the 7-seconds retirement.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 3 > LinkedIn.
+  - "Over 90% of Dubai-based recruiters use it as their primary sourcing tool" → "many recruiters search it by job title, skill, and city, and message candidates directly, sometimes before a role is advertised". This is the same claim, in the same hedged wording, as the FAQ in linkedin-profile-uae-jobs.
+  - added a link to `/blog/linkedin-profile-uae-jobs`, which this post did not link to before.
+  - `dateModified` left alone: a one-line fix, not a refresh.
+**Review:** seo-reviewer pass on 5 Dec: no blockers, no SHOULD FIX; its one NICE item (serial comma) applied. Seen, not fixed (pre-existing):
+  - in this post: "LinkedIn job posts in Dubai routinely receive 500 to 800 applications within the first 48 hours" (line 16, unsourced); "the majority of opportunities" (line 220); unverified LinkedIn group names (line 102); a stale "2025" tag; no FAQ section.
+  - in linkedin-profile-uae-jobs: "Most UAE recruiters source candidates on LinkedIn first" (excerpt) and "most recruiters find candidates on LinkedIn before they ever post a job" (line 24), both unsourced.
+**Source corrections (do not reintroduce):** "Over 90% of Dubai-based recruiters use LinkedIn as their primary sourcing tool": the post named no source, none was recorded anywhere in the repo, and no other page uses the figure. The LinkedIn figures that do name a source are in uae-sectors-hiring-2026 and ai-skills-on-cv-uae.
+
 ## [2026-12-05 17:10] 7-seconds-thats-it retired, 301 to uae-cv-mistakes
 
 **Goal:** the owner chose option A of `docs/analytics-seo-review-2026-11/2026-12-05-7-seconds-refresh-plan.md` in the parent repo ("Retire and redirect", 5 Dec). The post was built on the "7 seconds" figure, which CLAUDE.md allows only as hero brand copy, never in advice. Its useful content already lives in uae-cv-mistakes, why-cv-ignored-dubai and the ATS checklist.
