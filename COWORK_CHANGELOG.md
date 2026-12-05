@@ -16,6 +16,18 @@ Format:
 
 ---
 
+## [2026-12-05 18:40] how-to-get-a-job-in-dubai-2026: probation notice line corrected
+
+**Goal:** the owner asked to fix the wrong probation line ("Yes, fix it", 5 Dec). It contradicted the site's own notice-period calculator.
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx, Step 7 "Probation period".
+  - Before: "is typically six months. During probation, either party can terminate the contract with a 14-day notice period."
+  - After: probation can last up to six months under Article 9 of Federal Decree-Law No. 33 of 2021, cited in the first sentence. The employer gives 14 days' written notice. An employee resigning gives one month's notice to join another UAE employer, or 14 days to leave the UAE. The notice-period calculator is linked.
+  - `dateModified` left alone: a one-line correction, not a refresh. The reviewer noted that bumping it would be defensible after today's corrections; that's the owner's call.
+**Review:** seo-reviewer pass on 5 Dec: accurate and consistent with the notice-period calculator, no blockers, no SHOULD FIX. Its wording suggestion was applied (law cited up front, paragraph trimmed).
+**Source corrections (do not reintroduce):** "either party… 14-day notice" during probation is wrong, and so is "typically six months" (six months is the maximum). Checked on 5 Dec against the law text on uaelegislation.gov.ae (legislation 1541) and u.ae's private-sector employment-contract page. The law says "one month" for a worker moving employer; the calculator's "30 days" is the same rule.
+**Still loose, not fixed (same post, Step 7):** "During probation, leave accrues but may not be available to take" (the annual-leave calculator: no statutory leave before six months, then two days a month); the gratuity paragraph has no two-year cap and no DIFC/ADGM note.
+
 ## [2026-12-05 18:15] Salary-share, "200+ countries" and "200 nationalities" figures removed (three posts)
 
 **Goal:** the owner asked to fix the last two unsourced lines in how-to-get-a-job-in-dubai-2026 ("Yes, fix them", 5 Dec), then the "200 nationalities" lines in two other posts ("fix the 200 nationalities lines too").
