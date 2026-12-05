@@ -16,6 +16,20 @@ Format:
 
 ---
 
+## [2026-12-05 18:15] Salary-share, "200+ countries" and "200 nationalities" figures removed (three posts)
+
+**Goal:** the owner asked to fix the last two unsourced lines in how-to-get-a-job-in-dubai-2026 ("Yes, fix them", 5 Dec), then the "200 nationalities" lines in two other posts ("fix the 200 nationalities lines too").
+**Files:**
+- edited: content/blog/how-to-get-a-job-in-dubai-2026.mdx
+  - intro: "a quality of life that draws talent from 200+ countries" → "…draws international talent".
+  - Step 7: "Basic salary is the foundation — but it is often only 60% of your total package. The rest comes from allowances." → no figure. Basic pay is "often well below the total", and readers are told to compare the basic figure across offers, because gratuity (linked to /gratuity-calculator) and any payout for unused leave are calculated on it (Federal Decree-Law No. 33 of 2021, as the calculators already say).
+- edited: content/blog/cv-format-uae-2026.mdx, "Volume is high": "Dubai alone has over 200 nationalities competing for roles… a single job post… can attract a large number of applications" → "Dubai draws job seekers from all over the world, and job portals such as Bayt and Naukrigulf make applying quick", plus the attributed TERN Group figure (Khaleej Times, Aug 2026: 200 applications now 2,000), linked to why-cv-ignored-dubai. That sentence now appears in three posts; don't add more copies.
+- edited: content/blog/dubai-cv-vs-abu-dhabi-cv.mdx: "Over 200 nationalities work across the emirate, concentrated in free zones like…" → "Many employers are based in free zones such as…". The old "concentrated in" suggested most workers are in free zones, which nothing supports.
+**Review:** seo-reviewer, two passes on 5 Dec: no blockers. Applied its SHOULD FIX (the gratuity sentence repeated the gratuity paragraph below it) and its NICE wording on all three posts.
+- `dateModified` left alone on all three: sentence fixes, not refreshes.
+**Source corrections (do not reintroduce):** "200+ countries", "over 200 nationalities" and "basic salary is often only 60% of your total package" had no source anywhere in the repo. The calculators' salary hint ("commonly 35–60% of gross") is the site's only wording on the basic share.
+**Seen, not fixed (how-to-get-a-job-in-dubai-2026, Step 7):** the probation line is WRONG. It says "either party can terminate the contract with a 14-day notice period". Under Article 9 of Decree-Law 33/2021, the 14 days apply when the employer ends the contract or the employee leaves the UAE. An employee who resigns to join another UAE employer must give 30 days. The site's notice-period calculator already says this, so the post contradicts it. "Typically six months" should be "up to six months" (the legal maximum). The annual-leave line ("during probation, leave accrues") and the gratuity line (no two-year cap, no DIFC/ADGM note) are looser than the calculators.
+
 ## [2026-12-05 17:55] Unsourced application and LinkedIn claims removed (two posts)
 
 **Goal:** the owner asked to fix the other unsourced lines the seo-reviewer found ("Yes, fix them", 5 Dec).
