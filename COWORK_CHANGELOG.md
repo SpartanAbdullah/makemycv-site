@@ -16,6 +16,28 @@ Format:
 
 ---
 
+## [2026-12-07 10:45] uae-hiring-season-september: "strongest months" ranking hedged, two more flat lines softened
+
+**Goal:** the owner asked for it ("Yes, hedge it", 7 Dec): the line logged as "Seen, not fixed" in the entry below.
+**Files:**
+- edited: content/blog/uae-hiring-season-september.mdx
+  - **FAQ "What is the best time to apply for jobs in Dubai?"** (frontmatter and body, identical): "September and October are the strongest months, followed by January" had no source. The answer now says hiring in Dubai and the wider UAE often picks up from September to November and again from January to March, that we have not found a published figure that ranks the months, that July and August are usually slower, and to have the CV finished before each window opens. The windows and reasons match how-to-get-a-job-in-dubai-2026 ("Timing matters").
+  - **FAQ "Is it worth applying for UAE jobs in August?"** (frontmatter and body, identical): "roles being scoped in August are the ones that get advertised and filled in September" → "roles scoped in August are often the ones advertised in September". "Filled in September" implied a hiring duration, which the 6 Dec entry rules out.
+  - **Week 4:** "Referrals remain the highest-conversion route into UAE hiring by a wide margin." → "Many UAE roles are filled through referrals." Unsourced superlative; the new wording matches the Dubai guide's FAQ.
+  - `dateModified` left unset on purpose. These are corrections that withdraw claims, not a refresh, and the field drives the visible "Updated" line above a body that still says "about four weeks left" before September. Set it at the August refresh.
+**Sources checked:** none new. No source for a month ranking was found, which is why the claim was withdrawn.
+**Review:** seo-reviewer, two passes. First pass: no BLOCKER; one SHOULD FIX on the changed answer (the closing advice fitted only the September window) and one NICE (name Dubai in the answer), both applied; two pre-existing SHOULD FIX items (the August FAQ and the referral line), also applied. Second pass: passes, no BLOCKER or SHOULD FIX. Two optional NICE items not applied: "often" appears twice in the August answer, and the Week 4 referral sentence could be joined to the one before it.
+**Source corrections (do not reintroduce):**
+- No ranking of hiring months without a source.
+- No "advertised and filled in September": it implies a hiring duration.
+- No "highest-conversion" or other superlative about referrals without a source.
+**Seen, not fixed (pre-existing, uae-hiring-season-september):**
+- Line 28 "July and August are slow." and the excerpt's "September shortlists get built in August" are flat beside the hedged FAQ.
+- Lines 40 and 42: the employment sentence is formatted as a quotation with no speaker; confirm it is verbatim from the S&P Global release or drop the quote mark. "June was the worst month for UAE headcount in almost six years" restates a survey reading as a headcount fact.
+- Line 61 link text "ATS Resume Checker": the tool page has been "ATS CV Checker" since 10 Aug, and 17 post links across the blog still say "resume checker". One site-wide item.
+- The time-bound lines ("about four weeks left", "before September") are for the August refresh.
+**Suggested commit:** content(blog): hedge the hiring-months ranking and two flat lines in the hiring-season post
+
 ## [2026-12-06 01:20] how-to-get-a-job-in-dubai-2026: unsourced timelines removed, jobseeker visa paragraph corrected
 
 **Goal:** the owner asked for it ("Yes, fix them", 6 Dec): the three loose lines logged as "Seen, not fixed" in the FAQ entry below.
