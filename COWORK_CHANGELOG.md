@@ -16,9 +16,9 @@ Format:
 
 ---
 
-## [2026-12-07 18:40] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
+## [2026-12-07 22:10] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
 
-**Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 17:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
+**Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 21:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
 **Files:**
 - edited: content/blog/why-cv-ignored-dubai.mdx
   - **Sector list, body:** "Nigam named the sectors still generating demand" → "Shahdadpuri named…". The article credits the list to Mahesh Shahdadpuri (TASC Outsourcing), not Avinav Nigam (TERN Group).
@@ -54,7 +54,7 @@ Format:
 **Seen, not fixed:**
 - Blockquotes render with doubled quote marks: the typography CSS adds its own marks and the posts type them too. A fix belongs in app/globals.css and needs a look in the browser. It affects every post with a quoted blockquote.
 
-## [2026-12-07 17:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
+## [2026-12-07 21:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
 
 **Goal:** the owner asked for it ("Yes, clean up", 7 Dec): the items logged as "Seen, not fixed" in the 10:45 entry below.
 **Files:**
