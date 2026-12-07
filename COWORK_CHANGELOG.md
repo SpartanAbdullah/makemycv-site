@@ -16,6 +16,22 @@ Format:
 
 ---
 
+## [2026-12-07 16:40] Home page: a way in to the application pack
+
+**Goal:** the owner asked for it ("Yes, add it", 7 Dec). The application pack (a CV reworded for a pasted job ad, then the cover letter and the recruiter message) lives on the app's JD Match and is the product he wants to sell. Its only ways in were the row after a download and JD Match itself, and nobody had prepared a pack from the first 50 people who downloaded a CV on 5 and 6 Dec. The home page is the most visited page and did not mention it.
+**Files:**
+- created: components/home/ApplyToJob.tsx — one card after "How it works": heading "Applying to a specific job? Tailor your CV to the ad.", what the tool does, the three things a person leaves with, one button ("Tailor my CV to a job ad" → `https://app.makemycv.ae/jd-match`), and a last line that says a CV is needed first and what tailoring sends, with a link to /privacy.
+- edited: app/page.tsx — renders `<ApplyToJob />` between `<HowItWorks />` and `<RatingsProof />`.
+- edited: components/home/FeatureGrid.tsx — the list of AI helpers in "Your CV stays on your device." now names CV tailoring. It read as a full list and left out the one that sends the most.
+**Notes / risks / follow-up:**
+- **Copy rules (also in the component's comment):** no price, no "free" and no "Pro" in this section, because the pack's price is a question the app is still asking. Every sentence describes what the app does today ("never adds a figure, tool, licence or employer" is the app's `lib/tailor/guards.ts`; "keep or skip each one" is the plan card). The disclosure line mirrors the app's `lib/tailor/disclosure.ts` and the "AI features" section of /privacy: change all three together.
+- **If the pack is switched off in the app (`NEXT_PUBLIC_APPLICATION_PACK`), remove `<ApplyToJob />` in the same release.** The site cannot see that switch.
+- A visitor with no CV in the browser lands on the app's "First, you'll need a CV to match" screen, which has the build and import buttons. The card says so ("You need a CV in the builder first").
+- Analytics: the button is `cta_click` with `cta_id=home_pack_tailor_cv`, `cta_location=apply_to_job`, through the existing [data-event] dispatcher. No new event name, so nothing to add in GTM. The dispatcher only renders with a GTM id, so the click can be checked on production only.
+- The home page's FAQ, title, description and structured data are unchanged.
+- Checked locally on a production build at desktop and 375px width: no sideways scroll, button 56px high. Not checked: a real phone, Safari, Firefox.
+**Suggested commit:** feat(home): a way in to the application pack after "How it works"
+
 ## [2026-12-07 10:45] uae-hiring-season-september: "strongest months" ranking hedged, two more flat lines softened
 
 **Goal:** the owner asked for it ("Yes, hedge it", 7 Dec): the line logged as "Seen, not fixed" in the entry below.
