@@ -16,6 +16,19 @@ Format:
 
 ---
 
+## [2026-12-07 23:14] Blog blockquotes: the template no longer adds its own quote marks
+
+**Goal:** the owner asked for it ("Yes, fix them", 7 Dec): quotations in posts showed doubled quote marks, logged as "Seen, not fixed" in the 22:10 entry below.
+**Files:**
+- edited: app/blog/[slug]/page.tsx — two classes added to the article's `prose` wrapper: `[&_blockquote_p]:before:content-none` and `[&_blockquote_p]:after:content-none`. The Tailwind typography plugin puts an opening mark before the first paragraph of every blockquote and a closing mark after the last one. Posts that quote someone type their own marks, so those showed two pairs.
+**Notes / risks / follow-up:**
+- **What changes on the page.** The blog has 41 blockquotes in 12 posts. 8 have typed marks (the three quotations in why-cv-ignored-dubai, and sample summaries in career-change-cv-uae, cv-for-freshers-uae, cv-format-uae-2026 and expat-cv-uae-guide): they now show one pair. The other 33 have no typed marks (CV entries, the cover letter template, the "Note:" / "Warning:" / "Critical tip:" callouts, the sample summaries in professional-summary-examples-uae-cv): the plugin used to wrap them in marks, and now they have none.
+- **Rule for new posts:** the template adds no quote marks. A blockquote that quotes a person needs its marks typed in the MDX, with the speaker named beside it.
+- The italic type, the green rule on the left and the tinted background are unchanged. No other page uses `prose`.
+- No content file changed, so no seo-reviewer run. Quote marks typed in the MDX are part of the page text; the plugin's marks were CSS only and never were.
+- Checked before the push: `npm run build` and `npm run lint` pass (the two existing warnings), and the built CSS carries the rule (`blockquote p:before`, `blockquote p:after` → `content: none`), which outranks the plugin's. The staging preview at 93f4c77 showed the fault (computed `::before` = `open-quote`). The look on the staging preview after this commit is recorded in the release PR.
+**Suggested commit:** fix(blog): stop the typography plugin adding quote marks to blockquotes
+
 ## [2026-12-07 22:10] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
 
 **Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 21:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
