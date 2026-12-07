@@ -31,7 +31,7 @@ const tools = [
   {
     href: "/resume-checker",
     icon: FileSearch,
-    title: "ATS Resume Checker",
+    title: "ATS CV Checker",
     blurb: "40+ UAE-tuned checks in about a minute.",
   },
   {
