@@ -16,6 +16,16 @@ Format:
 
 ---
 
+## [2026-12-07 23:25] Privacy: optional accounts and saved applications (goes live with the app's sign-in)
+
+**Goal:** the owner approved the privacy wording for Pro accounts on 7 Dec ("Yes, switch it on"). The app gains an optional sign-in by email code that keeps saved applications on the server (app repo, `NEXT_PUBLIC_PRO_ACCOUNTS`). This is the first time CV content is stored on our server for longer than a day, so the policy and every "no account" line on the site change in the same release as the switch.
+**Files:**
+- edited: `app/privacy/page.tsx` — the short version's first line; "Your CV in the builder" ("You do not need an account…" in place of "There are no accounts"); a new section "Accounts and saved applications" (what is stored, the 6-digit code, the `mmcv_session` cookie, delete account, backups replaced within 30 days, accounts unused for 24 months deleted); one paragraph on the cookie under "Analytics & cookies"; Supabase and Resend in the provider list; "Your rights"; the ATS checker is no longer called "the one feature that stores content server-side"; the comment block of verified facts; `LAST_UPDATED`.
+- edited: `app/about/page.tsx`, `components/home/FeatureGrid.tsx` — "no account, no CV database on our side" was about to become untrue for people who sign in. Now: no account needed, and if you sign in only the applications you save are kept in your account.
+- edited: `app/free-cv-maker-dubai/page.tsx`, `lib/seo-schema.ts`, `components/home/FinalCTA.tsx`, `components/home/HowItWorks.tsx` — "no account" becomes "no account needed".
+**Notes / risks / follow-up:** this site cannot see the app's switch. **Merge to `main` only together with the app's switch-on**; if accounts are ever switched off, the new section stays for as long as any account's data is still stored (switching off also removes "Delete account"), and says how to ask for deletion; it goes only once the tables are empty. "Within 30 days" for backups is the longest period any Supabase plan keeps them; the project is on the free plan (checked 7 Dec), which keeps none, so the sentence holds with room. The 24-month rule is `ACCOUNT_LIMITS.unusedDays` in the app's `lib/account/shared.ts`: change the two together. Blog posts that say "no account required" are still true and were left alone. tsc clean, lint 2/2, `npm run build` passes.
+**Suggested commit:** docs(privacy): optional accounts and saved applications; "no account" lines say "no account needed"
+
 ## [2026-12-07 23:14] Blog blockquotes: the template no longer adds its own quote marks
 
 **Goal:** the owner asked for it ("Yes, fix them", 7 Dec): quotations in posts showed doubled quote marks, logged as "Seen, not fixed" in the 22:10 entry below.

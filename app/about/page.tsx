@@ -16,7 +16,7 @@ const values = [
   {
     icon: "\uD83D\uDD12",
     title: "Privacy by Design",
-    desc: "Your CV is built and saved in your browser — no account, no CV database on our side. AI features and the ATS checker send only the text you submit, and the checker report deletes itself after 24 hours.",
+    desc: "Your CV is built and saved in your browser, with no account needed. If you choose to sign in, the applications you save are kept in your account, and nothing else. AI features and the ATS checker send only the text you submit, and the checker report deletes itself after 24 hours.",
   },
   {
     icon: "\uD83D\uDC9A",

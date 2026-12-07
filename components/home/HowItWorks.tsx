@@ -15,7 +15,7 @@ export function HowItWorks() {
           <span className="text-accent">About five minutes.</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
-          No account. No credit card. No &ldquo;upgrade to continue&rdquo;
+          No account needed. No credit card. No &ldquo;upgrade to continue&rdquo;
           popup at the last step.
         </p>
 

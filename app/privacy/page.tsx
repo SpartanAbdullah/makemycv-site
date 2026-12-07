@@ -17,8 +17,18 @@ export const metadata = buildPageMetadata({
  * same PR. A privacy policy that drifts from the code is worse than none.
  *
  * Verified facts this page states:
- * - Builder persistence is browser localStorage only; no accounts, no server
- *   copy of the working CV.
+ * - Builder persistence is browser localStorage only; no account is needed
+ *   and there is no server copy of the working CV.
+ * - Accounts (app routes /api/account/*, 2026-12, behind the app's
+ *   NEXT_PUBLIC_PRO_ACCOUNTS) are optional. Stored in Supabase (EU): email,
+ *   sign-in time, notice version, and saved applications (the tailored CV
+ *   without the photo, the pasted ad, a title; latest 30,
+ *   ACCOUNT_LIMITS.applications). Sign-in is a 6-digit code by Resend, 10
+ *   minutes, stored as a hash; the session cookie is mmcv_session (HttpOnly,
+ *   90 days). "Delete account" removes every row. An account with no sign-in
+ *   for 24 months is deleted (ACCOUNT_LIMITS.unusedDays = 730 in the app's
+ *   lib/account/shared.ts). This site cannot see the app's switch: if
+ *   accounts are switched off for good, the section below goes too.
  * - AI features (ai-improve, jd-match, rewrite-bullet) call Anthropic's API
  *   server-side; request bodies are not logged or stored.
  * - CV tailoring on JD Match (app route /api/tailor, 2026-12-05) sends the
@@ -45,7 +55,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "5 December 2026";
+const LAST_UPDATED = "7 December 2026";
 
 function Section({
   title,
@@ -99,8 +109,9 @@ export default function PrivacyPage() {
             </p>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-2">
               <li>
-                Your CV lives in your browser, not on our servers — no account,
-                no cloud copy.
+                The CV you build lives in your browser, not on our servers. An
+                account is optional, and it keeps only the applications you
+                choose to save.
               </li>
               <li>
                 AI features send only the text you ask us to work on, return the
@@ -157,9 +168,10 @@ export default function PrivacyPage() {
             <p>
               The builder runs in your browser. What you type is saved to your
               own device (browser local storage) so your draft survives a page
-              refresh. There are no accounts and we do not keep a copy of your
-              working CV on our servers — we couldn&apos;t read it if we wanted
-              to. Clearing your browser data deletes it.
+              refresh. You do not need an account to build or download a CV,
+              and we do not keep a copy of your working CV on our servers — we
+              couldn&apos;t read it if we wanted to. Clearing your browser data
+              deletes it.
             </p>
           </Section>
 
@@ -194,12 +206,42 @@ export default function PrivacyPage() {
 
           <Section title="ATS checker reports">
             <p>
-              The ATS checker is the one feature that stores content
-              server-side: your report (including the parsed CV content it is
+              The ATS checker stores content server-side for a short time:
+              your report (including the parsed CV content it is
               built from) is saved under a random, unguessable ID so the report
               page can load and you can reopen it. It is deleted automatically
               after 24 hours. If you want it gone sooner, email us the report
               link.
+            </p>
+          </Section>
+
+          <Section title="Accounts and saved applications">
+            <p>
+              An account is optional. If you sign in on the JD Match page, we
+              store your email address, when you signed in, which version of
+              the sign-in notice you agreed to, and the applications you save.
+              Each saved application is your CV as it was for that job, without
+              your photo, the job ad you pasted and the name you gave it. We
+              keep your latest 30. They are stored in the European Union so
+              that you can open them on any device. The CV you edit in the
+              builder is not part of your account and stays in your browser.
+            </p>
+            <p>
+              Signing in uses a 6-digit code that we email to you. There is no
+              password. The code works for 10 minutes and we store only a
+              scrambled form of it. While you are signed in, your browser holds
+              one cookie, <code>mmcv_session</code>, for up to 90 days. It is
+              needed to keep you signed in, cannot be read by scripts on the
+              page, and is not used for analytics or advertising. Signing out
+              removes it.
+            </p>
+            <p>
+              You can delete your account on the same page at any time. That
+              removes your email address, your saved applications and your
+              sign-ins from our database straight away; copies in our database
+              provider&apos;s routine backups are replaced within 30 days. An
+              account that has not been signed in to for 24 months is deleted
+              in the same way.
             </p>
           </Section>
 
@@ -241,6 +283,11 @@ export default function PrivacyPage() {
               <CookieSettingsLink className="font-semibold text-accent" />.
               Declining also removes the Google cookies already set.
             </p>
+            <p>
+              If you sign in to an account, one more cookie
+              (<code>mmcv_session</code>) keeps you signed in. It is strictly
+              necessary for that and is set only when you sign in.
+            </p>
           </Section>
 
           <Section title="Ratings and quotes">
@@ -280,9 +327,10 @@ export default function PrivacyPage() {
               Only the service providers needed to run the product, each for one
               job: Vercel (hosting and the short-lived storage described above),
               Google (analytics), Formspree (contact form delivery), Anthropic
-              (AI processing), Sentry (error monitoring), Supabase (ratings and
-              the email list, stored in the European Union), Resend (sending
-              the emails you asked for), and Ko-fi/PayPal (tips). Some of these
+              (AI processing), Sentry (error monitoring), Supabase (ratings, the
+              email list, and accounts with their saved applications, stored in
+              the European Union), Resend (sending the emails you asked for,
+              including sign-in codes), and Ko-fi/PayPal (tips). Some of these
               providers process data in the United States or Europe. We do not
               sell or rent personal data to anyone.
             </p>
@@ -312,14 +360,16 @@ export default function PrivacyPage() {
               be corrected, or ask for it to be deleted. For most of what this
               site does, the honest answer is that we hold nothing — your CV is
               on your device. For anything we do hold (a contact-form email, an
-              ATS report link, a rating quote, an email sign-up), email{" "}
+              ATS report link, a rating quote, an email sign-up, an account
+              and its saved applications), email{" "}
               <a
                 href="mailto:hello@makemycv.ae"
                 className="font-semibold text-accent underline underline-offset-2"
               >
                 hello@makemycv.ae
               </a>{" "}
-              and we&apos;ll sort it out.
+              and we&apos;ll sort it out. You can delete an account yourself on
+              the JD Match page.
             </p>
           </Section>
 

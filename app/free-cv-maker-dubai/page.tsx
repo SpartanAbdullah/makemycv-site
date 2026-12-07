@@ -312,7 +312,7 @@ const comparisonRows: { label: string; us: string; template: string; chatbot: st
   },
   {
     label: "Where the CV is stored",
-    us: "In your browser; no account",
+    us: "In your browser; no account needed",
     template: "In your files or the editor's cloud account",
     chatbot: "In the chat history of your account",
   },
