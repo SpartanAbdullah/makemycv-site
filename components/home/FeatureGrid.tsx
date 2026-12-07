@@ -17,7 +17,7 @@ const differentiators = [
   },
   {
     claim: "Your CV stays on your device.",
-    body: "No account, no CV database on our side — your CV is built and saved locally in your browser, and the PDF downloads straight from your device. The optional AI helpers — bullet rewriter, cover letter, CV tailoring, ATS checker — send only the text each one needs, listed on our privacy page, nothing else. The builder keeps no server copy of your CV to leak or sell.",
+    body: "No account needed — your CV is built and saved locally in your browser, and the PDF downloads straight from your device. The optional AI helpers — bullet rewriter, cover letter, CV tailoring, ATS checker — send only the text each one needs, listed on our privacy page, nothing else. The builder keeps no server copy of your CV to leak or sell. If you choose to sign in, only the applications you save are kept in your account.",
   },
 ];
 

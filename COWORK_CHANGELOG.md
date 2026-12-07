@@ -16,9 +16,32 @@ Format:
 
 ---
 
-## [2026-12-07 18:40] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
+## [2026-12-07 23:25] Privacy: optional accounts and saved applications (goes live with the app's sign-in)
 
-**Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 17:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
+**Goal:** the owner approved the privacy wording for Pro accounts on 7 Dec ("Yes, switch it on"). The app gains an optional sign-in by email code that keeps saved applications on the server (app repo, `NEXT_PUBLIC_PRO_ACCOUNTS`). This is the first time CV content is stored on our server for longer than a day, so the policy and every "no account" line on the site change in the same release as the switch.
+**Files:**
+- edited: `app/privacy/page.tsx` — the short version's first line; "Your CV in the builder" ("You do not need an account…" in place of "There are no accounts"); a new section "Accounts and saved applications" (what is stored, the 6-digit code, the `mmcv_session` cookie, delete account, backups replaced within 30 days, accounts unused for 24 months deleted); one paragraph on the cookie under "Analytics & cookies"; Supabase and Resend in the provider list; "Your rights"; the ATS checker is no longer called "the one feature that stores content server-side"; the comment block of verified facts; `LAST_UPDATED`.
+- edited: `app/about/page.tsx`, `components/home/FeatureGrid.tsx` — "no account, no CV database on our side" was about to become untrue for people who sign in. Now: no account needed, and if you sign in only the applications you save are kept in your account.
+- edited: `app/free-cv-maker-dubai/page.tsx`, `lib/seo-schema.ts`, `components/home/FinalCTA.tsx`, `components/home/HowItWorks.tsx` — "no account" becomes "no account needed".
+**Notes / risks / follow-up:** this site cannot see the app's switch. **Merge to `main` only together with the app's switch-on**; if accounts are ever switched off, the new section stays for as long as any account's data is still stored (switching off also removes "Delete account"), and says how to ask for deletion; it goes only once the tables are empty. "Within 30 days" for backups is the longest period any Supabase plan keeps them; the project is on the free plan (checked 7 Dec), which keeps none, so the sentence holds with room. The 24-month rule is `ACCOUNT_LIMITS.unusedDays` in the app's `lib/account/shared.ts`: change the two together. Blog posts that say "no account required" are still true and were left alone. tsc clean, lint 2/2, `npm run build` passes.
+**Suggested commit:** docs(privacy): optional accounts and saved applications; "no account" lines say "no account needed"
+
+## [2026-12-07 23:14] Blog blockquotes: the template no longer adds its own quote marks
+
+**Goal:** the owner asked for it ("Yes, fix them", 7 Dec): quotations in posts showed doubled quote marks, logged as "Seen, not fixed" in the 22:10 entry below.
+**Files:**
+- edited: app/blog/[slug]/page.tsx — two classes added to the article's `prose` wrapper: `[&_blockquote_p]:before:content-none` and `[&_blockquote_p]:after:content-none`. The Tailwind typography plugin puts an opening mark before the first paragraph of every blockquote and a closing mark after the last one. Posts that quote someone type their own marks, so those showed two pairs.
+**Notes / risks / follow-up:**
+- **What changes on the page.** The blog has 41 blockquotes in 12 posts. 8 have typed marks (the three quotations in why-cv-ignored-dubai, and sample summaries in career-change-cv-uae, cv-for-freshers-uae, cv-format-uae-2026 and expat-cv-uae-guide): they now show one pair. The other 33 have no typed marks (CV entries, the cover letter template, the "Note:" / "Warning:" / "Critical tip:" callouts, the sample summaries in professional-summary-examples-uae-cv): the plugin used to wrap them in marks, and now they have none.
+- **Rule for new posts:** the template adds no quote marks. A blockquote that quotes a person needs its marks typed in the MDX, with the speaker named beside it.
+- The italic type, the green rule on the left and the tinted background are unchanged. No other page uses `prose`.
+- No content file changed, so no seo-reviewer run. Quote marks typed in the MDX are part of the page text; the plugin's marks were CSS only and never were.
+- Checked before the push: `npm run build` and `npm run lint` pass (the two existing warnings), and the built CSS carries the rule (`blockquote p:before`, `blockquote p:after` → `content: none`), which outranks the plugin's. The staging preview at 93f4c77 showed the fault (computed `::before` = `open-quote`). The look on the staging preview after this commit is recorded in the release PR.
+**Suggested commit:** fix(blog): stop the typography plugin adding quote marks to blockquotes
+
+## [2026-12-07 22:10] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
+
+**Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 21:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
 **Files:**
 - edited: content/blog/why-cv-ignored-dubai.mdx
   - **Sector list, body:** "Nigam named the sectors still generating demand" → "Shahdadpuri named…". The article credits the list to Mahesh Shahdadpuri (TASC Outsourcing), not Avinav Nigam (TERN Group).
@@ -54,7 +77,7 @@ Format:
 **Seen, not fixed:**
 - Blockquotes render with doubled quote marks: the typography CSS adds its own marks and the posts type them too. A fix belongs in app/globals.css and needs a look in the browser. It affects every post with a quoted blockquote.
 
-## [2026-12-07 17:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
+## [2026-12-07 21:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
 
 **Goal:** the owner asked for it ("Yes, clean up", 7 Dec): the items logged as "Seen, not fixed" in the 10:45 entry below.
 **Files:**

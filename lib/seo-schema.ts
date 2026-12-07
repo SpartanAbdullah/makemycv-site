@@ -188,7 +188,7 @@ export function webApplicationSchema() {
       "Instant PDF/DOCX export",
       "Live preview",
       "AI bullet-point rewriter",
-      "Browser-local draft (no accounts)",
+      "Browser-local draft (no account needed)",
     ],
     publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": WEBSITE_ID },
