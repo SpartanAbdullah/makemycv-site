@@ -16,6 +16,44 @@ Format:
 
 ---
 
+## [2026-12-07 18:40] Khaleej Times recruiter article: sector list credited to the right person, two cut-off quotes fixed
+
+**Goal:** the owner asked for the check ("Yes, check it", 7 Dec): the sector list in uae-hiring-season-september credited to Khaleej Times, logged as not checked in the 17:00 entry below. The same article is the source of four quotes in why-cv-ignored-dubai, so those were checked too.
+**Files:**
+- edited: content/blog/why-cv-ignored-dubai.mdx
+  - **Sector list, body:** "Nigam named the sectors still generating demand" → "Shahdadpuri named…". The article credits the list to Mahesh Shahdadpuri (TASC Outsourcing), not Avinav Nigam (TERN Group).
+  - **FAQ "Which sectors are still hiring in the UAE?"** (frontmatter and body, identical): "Recruiters named…" → "Mahesh Shahdadpuri, group chairman of TASC Outsourcing, told Khaleej Times in August 2026 that…". One person said it.
+  - **"What Still Works":** "Two things recruiters consistently flagged as still effective" → "Two of the things Shahdadpuri recommended". "Referrals" → "Networking" (the article says networking; it does not mention referrals), and the referral sentence now reads as our own advice. "Quantified achievements" → "Measurable achievements" (his words). The lines "UAE hiring remains relationship-driven" and "skips the queue entirely" are gone.
+  - **Shahdadpuri's "same CV" quote:** our blockquote stopped at "because they are competing." and closed the quotation there. The article's sentence goes on. It is now a two-word quote ("often struggle") with the rest paraphrased. The lead-in "identified the behaviour that most reliably produces silence" → "described a behaviour that often ends in silence"; he ranked nothing.
+  - **Nigam's "algorithm" quote:** the article's sentence continues after "better at the job". The quote now ends with an ellipsis.
+  - "In an interview with *Khaleej Times*" → "in *Khaleej Times*". The article does not call itself an interview.
+  - **One person written as several** (found by the reviewer):
+    - Excerpt: "UAE recruiters went on the record" → "One UAE recruiter put it on the record".
+    - Intro: "several UAE recruiters" → "two UAE recruiters".
+    - H2 "The Filtering Problem UAE Recruiters Acknowledge" → "…One UAE Recruiter Acknowledged". The heading's anchor changes; nothing in the repo links to it.
+    - "A market already running at 2,000 per role" → "a market where one recruiter describes 2,000 applications for a role".
+    - FAQ "Why is my CV being ignored…" (frontmatter and body): "UAE recruiters reported… around 200… about 2,000… Most CVs are never opened by a human" → names Nigam and Khaleej Times; "Many CVs are filtered before a person reads them".
+    - FAQ "Should I apply to 100 jobs…" (frontmatter and body): "UAE recruiters specifically flagged the mass-send approach as a losing strategy… reliably outperform" → names Shahdadpuri; "a better use of the same time".
+    - FAQ "Do UAE recruiters admit…" (frontmatter and body): "Some do." → "At least one has, on the record."
+    - FAQ "Which sectors…": the unsourced "across a shrinking pool" is gone.
+  - "UAE hiring turned positive again in July 2026" → "Companies in S&P Global's UAE survey were hiring again in July 2026" (the rule from the 17:00 entry).
+  - **Sources line:** links the article; "recruiter interviews" → "recruiter comments".
+- edited: content/blog/ai-skills-on-cv-uae.mdx — link text "the reality of UAE hiring in 2026" (for the 2,000 figure) → "the figure one UAE recruiter gave in 2026".
+- edited: content/blog/cv-format-uae-2026.mdx, content/blog/how-to-get-a-job-in-dubai-2026.mdx — Nigam "told *Khaleej Times*" → "said in *Khaleej Times*". The article uses "told Khaleej Times" only for Shahdadpuri.
+- edited: content/blog/uae-hiring-season-september.mdx
+  - **"Where to Aim":** "The sectors UAE recruiters flagged as still generating demand in mid-2026 were…" → "In *Khaleej Times* on 7 August 2026, Mahesh Shahdadpuri, group chairman of TASC Outsourcing, named the sectors still generating demand:…".
+  - **Sources line:** links the article.
+- `dateModified` not set on either post: these are corrections.
+**Sources checked:** Khaleej Times, "UAE job search 2026: Recruiters explain why CVs are getting ignored", Hind Aldah, 7 Aug 2026 (https://www.khaleejtimes.com/business/uae-job-search-2026-recruiters-explain-why-cvs-are-getting-ignored; the /life-and-living/ address redirects there), read on 7 Dec. Confirmed: the date; the seven sectors (the article adds roles in consulting, compliance, cybersecurity and data analytics); Nigam's "200 applications… 2,000" quote and Shahdadpuri's "lack of alignment" quote, both exact. Only two people are quoted in the article.
+**Review:** seo-reviewer, one pass on the first set of fixes. No BLOCKER; nine SHOULD FIX, all the same fault (one recruiter written as several, or his figure written as a market fact), all applied. One replacement was shortened: the reviewer's "particularly in a market that runs on relationships" is not in the article, so it was left out. Optional items applied: the canonical article link, the ellipsis character, the H2, the networking and July lines, "said in" for Nigam. Not reviewed again after these edits.
+**Source corrections (do not reintroduce):**
+- The sector list is Shahdadpuri's, as paraphrased by the reporter. Not Nigam's, and not "recruiters" in the plural.
+- The article quotes two people. "200 applications… 2,000" is one recruiter's illustration, not measured data: name him, and do not write "UAE recruiters reported".
+- Do not close a quotation where the speaker's sentence carries on. Use an ellipsis or paraphrase the rest.
+- The article says networking, not referrals.
+**Seen, not fixed:**
+- Blockquotes render with doubled quote marks: the typography CSS adds its own marks and the posts type them too. A fix belongs in app/globals.css and needs a look in the browser. It affects every post with a quoted blockquote.
+
 ## [2026-12-07 17:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
 
 **Goal:** the owner asked for it ("Yes, clean up", 7 Dec): the items logged as "Seen, not fixed" in the 10:45 entry below.
