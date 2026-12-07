@@ -10,6 +10,7 @@ import { TemplateShowcase } from "@/components/home/TemplateShowcase";
 import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { ApplyToJob } from "@/components/home/ApplyToJob";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { SocialSection } from "@/components/home/SocialSection";
 import { RatingsProof } from "@/components/home/RatingsProof";
@@ -95,6 +96,11 @@ export default function HomePage() {
       <ProblemSolution />
       <FeatureGrid />
       <HowItWorks />
+      {/* The way in to the application pack (tailored CV, cover letter,
+          recruiter message) on the app's JD Match. It follows "How it works"
+          because it is the step after the CV exists. Copy rules are in the
+          component. */}
+      <ApplyToJob />
       <RatingsProof />
       {/* Free-tools discovery strip — the GEO landing pages (calculators,
           checker, examples) get a visible home from the homepage, not just
