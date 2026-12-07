@@ -16,6 +16,42 @@ Format:
 
 ---
 
+## [2026-12-07 17:00] Blog clean-up: "ATS CV checker" link text, hiring-season post's leftover lines
+
+**Goal:** the owner asked for it ("Yes, clean up", 7 Dec): the items logged as "Seen, not fixed" in the 10:45 entry below.
+**Files:**
+- edited: 20 posts in content/blog/ (21 links) — link text "ATS resume checker" / "ATS Resume Checker" → "ATS CV checker" / "ATS CV Checker". The tool page has been "Free ATS CV Checker" since 10 Aug (see the comment above `metadata` in app/resume-checker/page.tsx). No URL changed; the route is still /resume-checker. The 10:45 entry counted 17 links; a wider search found 21.
+- edited: components/seo/CareerToolLinks.tsx — the same label on the tool card ("ATS Resume Checker" → "ATS CV Checker"). It shows on the home page, /free-cv-maker-dubai and /jd-match.
+- edited: content/blog/uae-hiring-season-september.mdx
+  - **Excerpt:** now "Companies in S&P Global's UAE survey were hiring again in July 2026, after June showed the steepest fall in staffing in nearly six years. September shortlists are often built in August…". The old first sentence stated the survey reading as a national fact, and "get built" was flat.
+  - **"The Honest Caveat":** "Companies are hiring again because current orders demand it, not because they feel optimistic about 2027" → "The companies surveyed are hiring again because current demand calls for it, not because they feel optimistic about the year ahead".
+  - **FAQ "Are UAE employers confident about hiring for the rest of 2026?"** (frontmatter and body, identical): the answer now names S&P Global's UAE PMI survey for July 2026 as the source of the 7% figure, and says "companies in the survey were adding staff again" where it said "hiring resumed".
+  - **Intro:** "July and August are slow. Decision-makers travel… the postings appear all at once." → "July and August are usually slow. Decision-makers are often away… the postings pick up."
+  - **"What the July 2026 Data Showed":** the blockquote is gone. It had no speaker, and it was not S&P Global's sentence: it is word for word a sentence from Gulf News's report of 5 Aug 2026. The finding is now in our own words, attributed to S&P Global's UAE PMI release for July 2026. "June was the worst month for UAE headcount in almost six years" is gone too (a survey reading stated as a headcount fact). "A sharp reversal" → "a reversal" (the release gives no size for July's rise). "New orders hit a five-month high" → "new order growth reached a five-month high" (the release measures the rate). The staff-costs sentence was also Gulf News's wording and is reworded. "The first concrete evidence that the conditions producing that silence have started to lift" → "an early sign in the survey that conditions have started to lift".
+  - **"Where to Aim":** "a market that is expanding in some corners and still contracting in others" → "a market where demand is uneven". The release has no sector breakdown.
+  - **"The Bottom Line":** "UAE hiring turned positive in July 2026 after a genuinely difficult quarter, and September is when that shows up as advertised roles" → "Companies in S&P Global's UAE survey were adding staff again in July 2026, after a difficult second quarter, and September is when that is likely to show up…". "Are the ones whose CV was finished in August" → "are usually the ones".
+  - **FAQ "Did UAE hiring actually recover in 2026?"** (frontmatter and body, identical): the employment clause was a near-copy of the same Gulf News sentence; reworded.
+  - **Sources line:** now links the S&P Global release.
+  - `dateModified` still unset, for the reason in the 10:45 entry.
+- edited: content/blog/ats-cv-checklist-uae.mdx, content/blog/mohre-cv-format-uae.mdx — the checker runs "in about a minute", not "about 30 seconds". The tool page and the tool card both say about a minute.
+- edited: public/llms.txt — the same link text, "ATS CV Checker".
+- edited: content/blog/cv-for-freshers-uae.mdx — two `faqs:` answers did not match the visible FAQ (found by the reviewer, already so before this change):
+  - "How long should a fresh-graduate CV be in the UAE?": frontmatter and body now both read "One page. A two-page CV with little experience works against you: the extra page adds length, not evidence." Both had "Recruiters spend only seconds on a first-pass fresher scan", a seconds-per-CV claim without the number, inside `faqs:`.
+  - "Do I need a photo on a fresher CV?": the frontmatter now copies the body's wording.
+- edited: this file — the 28 Nov leave-salary entry's last note now says it is live.
+**Sources checked:** S&P Global UAE PMI news release, July 2026, embargoed until 5 August 2026 (https://www.pmi.spglobal.com/Public/Home/PressRelease/9d1c22fb87b548b293f676f03c72b890), read in full on 7 Dec. It supports every figure in the post: 52.7 from 50.8, highest in four months; new order growth at a five-month high; export work up for the first time since March; workforce levels up in July after June's steepest reduction in nearly six years, with firms citing stronger demand; confidence down for a third month to its lowest since March, 7% of firms expecting higher output; staff costs up at the fastest pace since February, only marginally; Dubai 51.7 from 50.7. Gulf News and Khaleej Times (both 5 Aug 2026) were read to trace the quoted sentence. Not checked: the sector list credited to Khaleej Times, 7 Aug 2026.
+**Review:** seo-reviewer, two passes. First pass: no BLOCKER from this change; six SHOULD FIX (the excerpt, "sharp reversal", the "second quarter" lines, the "contracting in others" line, the checker's "30 seconds", llms.txt), all applied. The "second quarter" wording was kept, because the release's comment section calls Q2 heavily disrupted. It also found the cv-for-freshers-uae FAQ mismatch, which was there before this change. Second pass: no BLOCKER; one SHOULD FIX (the confidence FAQ carried a figure with no source), applied with the reviewer's wording, and two optional lines of the same kind, also applied. Not reviewed a third time after those last edits. Optional items not applied: name the survey and year inside the bolded confidence extract in "The Honest Caveat"; say "modestly" for the export rise; credit *Khaleej Times* inside the sector sentence once that article is checked.
+**Source corrections (do not reintroduce):**
+- No blockquote without a named speaker or publication. Do not present a news outlet's sentence as S&P Global's.
+- A PMI reading is what surveyed companies reported. Do not write it as a fact about all UAE hiring or headcount, least of all in `faqs:`.
+- The checker takes "about a minute". Do not write "30 seconds".
+- No "recruiters spend only seconds", with or without a number.
+- "ATS CV checker" in link text and labels. "Resume" stays only in the /resume-checker URL and where a post is explaining the word.
+**Seen, not fixed:**
+- The time-bound lines in uae-hiring-season-september ("about four weeks left", "before September") are for the August refresh.
+- 19 posts have "2026" in the title. Plan the January title refresh across all of them, not only the two named earlier.
+**Suggested commit:** content(blog): "ATS CV checker" link text site-wide; hiring-season post's unattributed quote reworded from the S&P Global release
+
 ## [2026-12-07 16:40] Home page: a way in to the application pack
 
 **Goal:** the owner asked for it ("Yes, add it", 7 Dec). The application pack (a CV reworded for a pasted job ad, then the cover letter and the recruiter message) lives on the app's JD Match and is the product he wants to sell. Its only ways in were the row after a download and JD Match itself, and nobody had prepared a pack from the first 50 people who downloaded a CV on 5 and 6 Dec. The home page is the most visited page and did not mention it.
@@ -325,7 +361,7 @@ Format:
 - Calculator logic unchanged: it still covers entitlement and end-of-service encashment only. A "leave you take" mode would be a separate change.
 - The HowTo schema still describes the end-of-service case only. The FAQ schema mirrors the visible FAQ as before.
 - Seen, not changed: the settlement box says unused leave has "no minimum service (Art. 29)"; Article 29 grants no statutory leave before six months of service, so the line may read as wider than the law. Worth a look.
-- Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Correction (5 Dec): merged into `staging` as `0748b0e` and pushed on 28 Nov on the owner's "Yes, push to staging"; not in production when corrected.
+- Built on branch `leave-salary` in worktree `makemycv-site-wt-leave`, from `origin/staging` 775f1e7. Correction (5 Dec): merged into `staging` as `0748b0e` and pushed on 28 Nov on the owner's "Yes, push to staging"; not in production when corrected. Live in production since 6 Dec 2026 (site PR #47, main 1229ddc).
 **Suggested commit:** feat(annual-leave): leave salary section with both pay bases, sourced FAQ fixes
 ## [2026-12-05 21:20] Privacy policy: the CV tailoring tool on JD Match
 **Goal:** the app is about to switch on "Tailor my CV" on JD Match (the application pack, MakeMyCV Pro phase 2). It sends more of the CV to the AI service than any feature so far, so the policy has to say so before the feature is live. The owner approved the data flow on 5 Dec ("Yes, go ahead").
