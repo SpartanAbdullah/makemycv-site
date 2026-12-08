@@ -37,6 +37,15 @@ export const metadata = buildPageMetadata({
  *   names, visa status and availability, plus the pasted job ad. No name,
  *   contact details, photo, education or languages. Not logged or stored.
  *   If that excerpt widens, the paragraph below changes in the same release.
+ * - "Describe yourself in your own words" in the builder (app route
+ *   /api/describe, 2026-12-08, behind the app's NEXT_PUBLIC_DESCRIBE_CV)
+ *   sends the text the person types, and nothing from their CV. Email
+ *   addresses, phone numbers and links are removed in the browser
+ *   (stripContact in the app's lib/describe/shared.ts) and again on the
+ *   server before the model sees it.
+ *   Not logged or stored; the draft reaches browser storage only when the
+ *   person confirms it on the review screen. This site cannot see the app's
+ *   switch: if the feature is switched off for good, its paragraph goes too.
  * - ATS checker reports ARE stored server-side: Vercel KV, random id,
  *   24h TTL (lib/resumeChecker/storage.ts — TTL_SECONDS = 86400).
  * - Rate limiting keys on client IP in Vercel KV. TRANSIENT as of 2026-08-02:
@@ -55,7 +64,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "7 December 2026";
+const LAST_UPDATED = "8 December 2026";
 
 function Section({
   title,
@@ -196,6 +205,13 @@ export default function PrivacyPage() {
               details or photo. Under Anthropic&apos;s commercial API terms, content sent
               this way is not used to train their models. We do not log or store
               the text you submit to the rewriter, JD Match, the cover letter writer, the LinkedIn message writer or the CV tailoring tool.
+            </p>
+            <p>
+              If you use &quot;Describe yourself in your own words&quot;, the
+              text you type is sent to our AI provider to draft your CV. Email
+              addresses, phone numbers and links are removed in your browser
+              before it is sent. We do not store the text or the draft; the
+              draft is saved in your browser only when you add it to your CV.
             </p>
             <p>
               To keep these features free, we rate-limit them by IP address.

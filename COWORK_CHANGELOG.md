@@ -16,6 +16,14 @@ Format:
 
 ---
 
+## [2026-12-08 06:50] Privacy: "Describe yourself in your own words" (goes live with the app's switch)
+
+**Goal:** the owner approved this wording on 8 Dec ("Yes, switch it on"). The builder gains a way to start a CV from a few typed sentences (app repo, `/api/describe`, behind `NEXT_PUBLIC_DESCRIBE_CV`). It is a new feature that sends typed text to the AI provider, so the policy names it in the same release as the switch.
+**Files:**
+- edited: `app/privacy/page.tsx` — a new paragraph under "AI features", in the owner's approved words: the typed text goes to the AI provider to draft the CV; email addresses, phone numbers and links are removed in the browser first; neither the text nor the draft is stored; the draft is saved in the browser only when the person adds it to their CV. The comment block of verified facts gains the feature. `LAST_UPDATED` is 8 December 2026.
+**Notes / risks / follow-up:** this site cannot see the app's switch. **Merge to `main` only together with the app's release** (app PR #64); if the feature is switched off for good, the paragraph goes in the same release. Released from the branch `describe-privacy`, cut from `main`, because `staging` also holds the "what people liked most" change, which waits for a database change in the app. `staging` gets this by merging `main` back afterwards. tsc clean, lint within the limit, `npm run build` passes.
+**Suggested commit:** docs(privacy): name "Describe yourself in your own words" under AI features
+
 ## [2026-12-07 23:25] Privacy: optional accounts and saved applications (goes live with the app's sign-in)
 
 **Goal:** the owner approved the privacy wording for Pro accounts on 7 Dec ("Yes, switch it on"). The app gains an optional sign-in by email code that keeps saved applications on the server (app repo, `NEXT_PUBLIC_PRO_ACCOUNTS`). This is the first time CV content is stored on our server for longer than a day, so the policy and every "no account" line on the site change in the same release as the switch.
