@@ -16,6 +16,14 @@ Format:
 
 ---
 
+## [2026-12-08 06:40] Released: "What they liked most" and the privacy page for tapped reasons
+
+**Goal:** release the entry of 05:44 below together with the app.
+**Files:**
+- edited: this file only.
+**Notes / risks / follow-up:** PR #56 (`staging` to `main`, 4cb40f7) merged a few minutes before app PR #65, so the privacy page was live before the app stored a tapped reason. Checked on production: the privacy page says 8 December 2026 and describes the reasons; the home page still shows 30 ratings, 4.4, with its `aggregateRating`; "What they liked most" is not shown yet and appears by itself once 10 people who rated 4 or 5 have tapped a reason.
+**Suggested commit:** docs: the ratings release is live
+
 ## [2026-12-08 05:44] Home page: "What they liked most" under the rating; privacy page describes the tapped reasons
 
 **Goal:** the owner's request of 8 Dec to make reviews tap-only and to show them. The app now asks, after a rating of 4 or 5, what the person liked, as chips to tap (app repo, same date). This shows the answers on the home page and tells people what is stored.
