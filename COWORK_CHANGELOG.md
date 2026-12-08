@@ -16,6 +16,19 @@ Format:
 
 ---
 
+## [2026-12-08 09:33] One label: "ATS-safe", "ATS-clean" and "ATS-optimised" are now "ATS-Friendly"
+
+**Goal:** the owner said yes ("Yes, change them", 8 Dec) to the product labels the sweep below had left alone. The template badges say "ATS-Friendly"; posts, calls to action, the Dubai CV maker page and the site-wide schema still said "ATS-safe", "ATS-clean" or "ATS-optimised", which promise more than the badge does. **In the same pull request (site #55) as the five entries below; not merged.**
+**Files:**
+- edited: 17 posts in `content/blog/` - 44 word swaps to "ATS-friendly" (lower case in running prose; "ATS-Friendly templates" once in `best-cv-writers-uae`, where it names the template class). 13 of them sit in `faqs:` answers and were changed in the frontmatter and the body alike (11 posts). Posts: `ats-cv-checklist-uae`, `best-cv-writers-uae`, `can-chatgpt-write-cv`, `career-change-cv-uae`, `cover-letter-for-uae-jobs`, `cv-for-freshers-uae`, `cv-format-uae-2026`, `cv-vs-resume-uae`, `employment-gaps-uae-cv`, `expat-cv-uae-guide`, `first-time-ofw-cv-uae`, `how-to-get-a-job-in-dubai-2026`, `how-to-make-cv-for-job-in-dubai`, `how-to-make-cv-for-job-in-uae`, `nursing-cv-uae`, `uae-hiring-season-september`, `why-cv-ignored-dubai`.
+- edited: `content/templates/ats-clean.mdx`, `chronicle.mdx`, `classic.mdx`, `harvard.mdx`, `professional.mdx` - tag `ATS-safe` is now `ATS-Friendly`, the tag the three newer single-column templates already carry. `lib/template-structure.ts` accepts both, so the badges and the filter counts on /templates (8 / 6 / 5) do not change. The template named "ATS Clean" keeps its name.
+- edited: `app/free-cv-maker-dubai/page.tsx` (meta description) and `components/cv-maker-dubai/CvMakerHero.tsx` (hero chip) - "ATS-friendly formatting" (was "ATS-safe formatting").
+- edited: `components/home/CvPhotoCard.tsx` - aria-label of the sample CV: "ATS-friendly layout" (was "ATS-safe layout").
+- edited: `lib/seo-schema.ts` - site-wide WebApplication description: "Free ATS-friendly CV builder" (was "ATS-optimized").
+- edited: `app/about/page.tsx` - "both visually clean and ATS-friendly" (was "ATS-compliant": there is no standard to comply with).
+**Notes / risks / follow-up:** word swaps only; no title, excerpt, slug, tag or heading of a post changed, so no anchor moved. `dateModified` not touched. Not changed, because the owner's yes covered the three labels above: "ATS-ready" (blog and calculator calls to action, the Dubai CV maker title), "ATS-readable" (home AI answer, the sample CV's badge, two posts), "parser-safe"/"parse-safe" (the approved FAQ wording uses it), and the social share image, whose generator `scripts/generate-og-image.mjs` still prints "ATS-Optimized" (changing it means regenerating the PNG). seo-reviewer on the 17 posts and 5 template files: no findings; FAQ copies identical; lengths within the schema. tsc clean, lint 2/2, npm test passes, npm run build passes.
+**Suggested commit:** fix(content): one label, ATS-Friendly, in place of ATS-safe / ATS-clean / ATS-optimised
+
 ## [2026-12-08 08:49] Site-wide sweep: unsourced screening claims reworded in 28 posts and 8 page files
 
 **Goal:** the owner said yes ("Yes, sweep it", 8 Dec) to one pass over the whole site for the kind of claim the four entries below fixed page by page: how employers and ATS software screen CVs, stated as fact with no source. All 32 posts, the 14 template descriptions and the visible copy, metadata and JSON-LD in `app/`, `components/` and `lib/` were read in full by four read-only passes; the firm findings were reworded in the settled 6–7 Dec style. **In the same pull request (site #55) as the four entries below; not merged.**

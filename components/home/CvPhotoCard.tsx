@@ -16,7 +16,7 @@ export function CvPhotoCard() {
     <div
       className="relative"
       role="img"
-      aria-label="Sample UAE-format CV — photo, visa status, nationality and availability fields, ATS-safe layout"
+      aria-label="Sample UAE-format CV — photo, visa status, nationality and availability fields, ATS-friendly layout"
     >
       {/* Stacked sheets behind — document depth. */}
       <div

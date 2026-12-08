@@ -64,7 +64,7 @@ const faqItems = [
 export const metadata = buildPageMetadata({
   title: "Free CV Maker for Dubai Jobs — ATS-Ready Templates",
   description:
-    "Free online CV maker built for Dubai jobs. ATS-safe formatting, visa-status field, optional photo — download your PDF in five minutes. No sign-up, no paywall.",
+    "Free online CV maker built for Dubai jobs. ATS-friendly formatting, visa-status field, optional photo — download your PDF in five minutes. No sign-up, no paywall.",
   path: "/free-cv-maker-dubai",
   keywords: [
     "cv maker dubai",

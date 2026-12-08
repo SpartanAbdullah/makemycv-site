@@ -174,7 +174,7 @@ export function webApplicationSchema() {
     operatingSystem: "Web browser",
     browserRequirements: "Requires JavaScript",
     description:
-      "Free ATS-optimized CV builder with a dedicated UAE Essentials step (visa status, nationality, driving licence, notice period) and optional photo per template. No sign-up, no paywall — your CV draft is saved in your browser, not an account.",
+      "Free ATS-friendly CV builder with a dedicated UAE Essentials step (visa status, nationality, driving licence, notice period) and optional photo per template. No sign-up, no paywall — your CV draft is saved in your browser, not an account.",
     offers: {
       "@type": "Offer",
       price: "0",
