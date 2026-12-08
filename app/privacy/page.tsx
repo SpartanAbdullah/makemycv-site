@@ -55,7 +55,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "7 December 2026";
+const LAST_UPDATED = "8 December 2026";
 
 function Section({
   title,
@@ -126,8 +126,9 @@ export default function PrivacyPage() {
                 the EU or UK; elsewhere they are on with a one-tap opt-out.
               </li>
               <li>
-                Ratings are anonymous; a quote is shown only if you tick the
-                box. Email tips need a confirmed sign-up and leave with one click.
+                Ratings and the reasons you tap are anonymous; a line you type
+                is shown only if you tick the box. Email tips need a confirmed
+                sign-up and leave with one click.
               </li>
               <li>
                 We never sell your data, and we never see your card details.
@@ -292,14 +293,24 @@ export default function PrivacyPage() {
 
           <Section title="Ratings and quotes">
             <p>
-              After you export a CV or read an ATS report we may ask for a
-              one-tap star rating. A star alone is anonymous: we store the
-              score, which screen it came from, the date and a two-letter
-              country code. If you choose to add a line and tick &ldquo;you may
-              quote me&rdquo;, that line — with the first name and role you
-              typed, if any — may appear on makemycv.ae after we have read it.
-              Nothing is published automatically, and you can ask us to remove
-              a quote at any time.
+              After you export a CV or read an ATS report we may ask how it
+              went: one tap on a face, from &ldquo;Not good&rdquo; to
+              &ldquo;Loved it&rdquo;, and then, if you like, a tap on what you
+              liked or what went wrong. This is anonymous: we store the score
+              (1 to 5), the reasons you tapped, which screen it came from, the
+              date and a two-letter country code. The score counts towards the
+              average on our home page, and the reasons of people who rated 4
+              or 5 are shown there as totals (&ldquo;what people liked
+              most&rdquo;), never one person&apos;s answer.
+            </p>
+            <p>
+              You can also type a line. After a rating of 4 or 5, if you tick
+              &ldquo;you may show this on makemycv.ae&rdquo;, that line — with
+              the first name and role you typed, if any — may appear on
+              makemycv.ae after we have read it. Nothing is published
+              automatically, and you can ask us to remove a quote at any time.
+              A line typed without the tick, or after a lower rating, is read
+              only by our team and is never shown.
             </p>
           </Section>
 

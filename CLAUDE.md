@@ -100,6 +100,10 @@ reintroduced next week.
 - `components/home/RatingsProof.tsx` is the only permitted social proof: real first-party ratings from
   the app's summary endpoint, nothing below 25 ratings, quotes only after a human approved them. The
   `aggregateRating` node is emitted there and nowhere else.
+  Since 2026-12-08 it also shows "What they liked most": how often each reason was tapped by people who
+  rated 4 or 5 (`liked` / `likedFrom` in the summary), as percentages of real taps, not before 10 such
+  answers, and never written up as a sentence nobody typed. `RATINGS_SUMMARY_URL` only exists to point
+  a local build at a local app.
 - `app/privacy/page.tsx` describes the cookies, the ratings and the email list in detail — any change to
   those behaviours changes that page (and `LAST_UPDATED`) in the same commit.
 
