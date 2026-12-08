@@ -16,6 +16,22 @@ Format:
 
 ---
 
+## [2026-12-08 06:50] Privacy: "Describe yourself in your own words" (goes live with the app's switch)
+
+**Goal:** the owner approved this wording on 8 Dec ("Yes, switch it on"). The builder gains a way to start a CV from a few typed sentences (app repo, `/api/describe`, behind `NEXT_PUBLIC_DESCRIBE_CV`). It is a new feature that sends typed text to the AI provider, so the policy names it in the same release as the switch.
+**Files:**
+- edited: `app/privacy/page.tsx` — a new paragraph under "AI features", in the owner's approved words: the typed text goes to the AI provider to draft the CV; email addresses, phone numbers and links are removed in the browser first; neither the text nor the draft is stored; the draft is saved in the browser only when the person adds it to their CV. The comment block of verified facts gains the feature. `LAST_UPDATED` is 8 December 2026.
+**Notes / risks / follow-up:** this site cannot see the app's switch. **Merge to `main` only together with the app's release** (app PR #66); if the feature is switched off for good, the paragraph goes in the same release. First opened as PR #57 from its own branch while `staging` held the "what people liked most" change; that change was released meanwhile (PR #56), so #57 was closed unmerged and this goes from `staging` as usual. tsc clean, lint within the limit, `npm run build` passes.
+**Suggested commit:** docs(privacy): name "Describe yourself in your own words" under AI features
+
+## [2026-12-08 06:40] Released: "What they liked most" and the privacy page for tapped reasons
+
+**Goal:** release the entry of 05:44 below together with the app.
+**Files:**
+- edited: this file only.
+**Notes / risks / follow-up:** PR #56 (`staging` to `main`, 4cb40f7) merged a few minutes before app PR #65, so the privacy page was live before the app stored a tapped reason. Checked on production: the privacy page says 8 December 2026 and describes the reasons; the home page still shows 30 ratings, 4.4, with its `aggregateRating`; "What they liked most" is not shown yet and appears by itself once 10 people who rated 4 or 5 have tapped a reason.
+**Suggested commit:** docs: the ratings release is live
+
 ## [2026-12-08 05:44] Home page: "What they liked most" under the rating; privacy page describes the tapped reasons
 
 **Goal:** the owner's request of 8 Dec to make reviews tap-only and to show them. The app now asks, after a rating of 4 or 5, what the person liked, as chips to tap (app repo, same date). This shows the answers on the home page and tells people what is stored.
