@@ -29,7 +29,7 @@ export const faqItems = [
   },
   {
     q: "Should I upload my CV as a PDF or DOCX for UAE jobs?",
-    a: "Use a text-based PDF (one you exported from a document, not a scan or screenshot). Modern applicant tracking systems used by UAE employers parse text-based PDFs reliably, and a PDF keeps your layout intact for the recruiter who reads it afterwards. A scanned or image-based PDF has no readable text, so the ATS sees a blank CV. This checker accepts text-based PDF and Word (.docx) files.",
+    a: "Use a text-based PDF (one you exported from a document, not a scan or screenshot). Modern applicant tracking systems generally parse text-based PDFs reliably, and a PDF keeps your layout intact for the recruiter who reads it afterwards. A scanned or image-based PDF has no readable text, so the ATS sees a blank CV. This checker accepts text-based PDF and Word (.docx) files.",
   },
   {
     q: "Is passing the ATS enough to get the job?",
@@ -41,7 +41,7 @@ export const faqItems = [
   },
   {
     q: "Why do different ATS systems score the same CV differently?",
-    a: "Because there is no single universal ATS score. Systems like Workday, Greenhouse, Lever, Taleo and iCIMS each parse and rank CVs with their own logic, and every employer configures the keywords and knockout rules for their specific role. That's why we don't promise a fixed score or a guaranteed pass — we flag the concrete parsing and content issues that hurt you across all of them, so your CV is readable whichever system an employer uses.",
+    a: "Because there is no single universal ATS score. Systems like Workday, Greenhouse, Lever, Taleo and iCIMS each parse and rank CVs with their own logic, and each employer sets up its own keywords and screening questions for the role. That's why we don't promise a fixed score or a guaranteed pass — we flag the concrete parsing and content issues that tend to cause trouble across all of them.",
   },
 ];
 

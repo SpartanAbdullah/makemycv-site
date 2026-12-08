@@ -2,7 +2,7 @@ import { Check, X } from "lucide-react";
 
 /**
  * B1 — dense, always-visible, server-rendered "how the ATS checker works"
- * section. Names the real ATS platforms UAE employers use and how each tends
+ * section. Names widely sold ATS platforms and how each tends
  * to read a CV, then a DO / DON'T list. This is the JobXDubai-beating
  * substance: crawlable text an answer engine can quote, not an animation.
  *
@@ -45,7 +45,7 @@ const systems = [
     name: "Lever",
     used: "Technology and fast-growing companies",
     parses:
-      "Parses resume text into a profile for recruiters. Tables, text boxes and header/footer regions frequently break clean field extraction.",
+      "Parses CV text into a profile for recruiters. Tables, text boxes and header/footer regions frequently break clean field extraction.",
   },
 ];
 
@@ -78,7 +78,7 @@ export function AtsSystems() {
           <h2
             className="mt-4 font-display text-[36px] font-bold leading-[1.05] tracking-[-0.02em] text-ink md:text-[48px]"
           >
-            Which ATS systems UAE employers use — and how they read your CV.
+            Common ATS systems — and how they read your CV.
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-2">
             MakeMyCV&rsquo;s free checker extracts your PDF the way these

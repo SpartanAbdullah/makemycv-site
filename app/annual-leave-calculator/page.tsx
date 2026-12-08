@@ -487,7 +487,7 @@ export default function AnnualLeaveCalculatorPage() {
             <Calculator className="mt-0.5 shrink-0 text-accent" size={22} />
             <span>
               <span className="flex items-center gap-1 font-display font-bold text-ink">
-                Check your CV against UAE ATS{" "}
+                Check how your CV reads to an ATS{" "}
                 <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
               </span>
               <span className="mt-1 block text-sm text-muted">

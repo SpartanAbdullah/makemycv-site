@@ -102,9 +102,9 @@ const softwareSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to check if your CV passes UAE ATS filters",
+  name: "How to check how your CV reads to an ATS before you apply in the UAE",
   description:
-    "Use MakeMyCV's free ATS checker to see whether your CV passes the applicant tracking systems UAE employers use — upload a PDF, run 40+ UAE-tuned checks, and review every issue before you apply in Dubai, Abu Dhabi or across the GCC.",
+    "Use MakeMyCV's free ATS checker to see what an applicant tracking system reads from your CV — upload a PDF, run 40+ UAE-tuned checks, and review every issue before you apply in Dubai, Abu Dhabi or across the GCC.",
   totalTime: "PT1M",
   step: howItWorksSteps.map((s, i) => ({
     "@type": "HowToStep",
@@ -162,9 +162,9 @@ export default function ResumeCheckerPage() {
             </p>
 
             <h1 className="mt-6 max-w-[18ch] text-balance font-display text-[clamp(40px,4.6vw,60px)] font-bold leading-[1.04] tracking-tight-2 text-ink">
-              Is your CV going to pass the{" "}
-              <span className="text-accent">UAE ATS</span> — or get filtered
-              out?
+              See how your CV reads to an{" "}
+              <span className="text-accent">ATS</span> before you apply in
+              the UAE.
             </h1>
 
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted md:text-xl">

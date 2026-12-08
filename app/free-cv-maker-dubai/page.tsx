@@ -25,7 +25,7 @@ import { CvMakerHero } from "@/components/cv-maker-dubai/CvMakerHero";
 const cvMakerAiAnswer = {
   q: "How do I make a CV for a Dubai job?",
   lead: "MakeMyCV is a free online CV maker built for Dubai and UAE jobs.",
-  a: "MakeMyCV is a free online CV maker built for Dubai and UAE jobs. It formats your CV in the structure Dubai recruiters and ATS systems expect — visa status, nationality, notice period, optional photo — and exports a clean PDF in under five minutes. No sign-up, no paywall, no watermark. Your draft stays in your browser.",
+  a: "MakeMyCV is a free online CV maker built for Dubai and UAE jobs. It formats your CV in the structure Dubai recruiters expect — visa status, nationality, notice period, optional photo — and exports a clean PDF in under five minutes. No sign-up, no paywall, no watermark. Your draft stays in your browser.",
 };
 
 // Visible FAQ items — sourced here so the schema and the rendered <CvMakerFAQ />
@@ -118,7 +118,7 @@ function DubaiDifference() {
             MakeMyCV includes a dedicated &ldquo;UAE Essentials&rdquo; step that
             adds these fields cleanly &mdash; no awkward workarounds, no manual
             table hacks. The rest of the CV follows the 10-section order UAE
-            recruiters and ATS filters expect.
+            recruiters are used to.
           </p>
         </div>
 
@@ -437,9 +437,9 @@ function CvMakerFinalCTA() {
           Your next Dubai job starts with a CV that gets opened.
         </h2>
         <p className="mt-5 text-lg text-white/75">
-          Most CVs submitted in Dubai never reach a human. ATS filters, wrong
-          formatting, missing fields &mdash; the reasons are fixable. MakeMyCV
-          handles them for you.
+          Many UAE employers, especially larger ones, screen CVs with software
+          before a person reads them. Formatting a parser can&rsquo;t read and
+          missing UAE fields are fixable, and MakeMyCV is built around both.
         </p>
 
         <div className="mt-10">
