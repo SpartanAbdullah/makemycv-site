@@ -3,12 +3,14 @@ import { ArrowRight, Camera, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getAllTemplates } from "@/lib/templates";
+import { STRUCTURE_LABEL, templateStructure } from "@/lib/template-structure";
 
 /**
  * All fourteen templates in a CSS scroll-snap strip — the cvtoolspro-style
  * "abundance" shelf, but with zero client JS: the cut-off card at the
  * container edge is the scroll affordance. Badges are factual only
- * (ATS-safe / Photo / New from the content tags) — no invented
+ * (Photo / New from the content tags, and the column structure under the
+ * card: ATS-Friendly or Design-led on every template) — no invented
  * "most popular" claims.
  */
 export function TemplateShowcase() {
@@ -140,20 +142,17 @@ export function TemplateShowcase() {
                 <h3 className="font-display text-[15px] font-semibold text-ink md:text-base">
                   {t.name}
                 </h3>
-                {t.tags.includes("ATS-safe") ? (
+                {/* Column structure, the same on /templates and in the
+                    builder. The photo is the pill on the sheet, not a
+                    third class (lib/template-structure.ts). */}
+                {templateStructure(t.tags) === "ats" ? (
                   <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-accent">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
-                    ATS-Friendly
-                  </span>
-                ) : t.tags.includes("Photo") ? (
-                  // Photo layouts aren't "design-led" sidebars — same layout,
-                  // photo on top. The honest third class.
-                  <span className="shrink-0 text-[11px] font-medium text-muted">
-                    Photo-first
+                    {STRUCTURE_LABEL.ats}
                   </span>
                 ) : (
                   <span className="shrink-0 text-[11px] font-medium text-muted">
-                    Design-led
+                    {STRUCTURE_LABEL.design}
                   </span>
                 )}
               </div>
