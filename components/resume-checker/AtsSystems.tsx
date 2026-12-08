@@ -9,24 +9,29 @@ import { Check, X } from "lucide-react";
  * Honesty: parser behaviour is described as general tendencies ("tends to",
  * "sensitive to"), not exact guarantees — matched to the page's "deterministic,
  * no AI hallucination / no fixed score promised" framing.
+ *
+ * 2026-12-08: the second column describes the kind of organisation each
+ * product is generally sold to. It used to say which UAE employers use it
+ * ("Large UAE corporates, banks and telcos", "Government bodies ... across
+ * the Gulf"); we have no survey of UAE employers to say that from.
  */
 
 const systems = [
   {
     name: "Workday",
-    used: "Large UAE corporates, banks and telcos",
+    used: "Large corporates and multinationals",
     parses:
       "Reads your file into structured fields and asks you to confirm them. Rewards clean section headings and reverse-chronological dates; drops data trapped in tables or columns.",
   },
   {
     name: "Taleo (Oracle)",
-    used: "Government bodies and legacy enterprises across the Gulf",
+    used: "Large, long-established organisations",
     parses:
       "An older parser that is sensitive to non-standard section names and any graphics. Plain headings like Experience, Education and Skills survive; creative labels often don't.",
   },
   {
     name: "Greenhouse",
-    used: "Tech firms, scale-ups and startups in the UAE",
+    used: "Technology firms, scale-ups and startups",
     parses:
       "Extracts text and keywords into a candidate profile. Multi-column layouts and text stored inside images are the most common things it fails to read.",
   },
@@ -97,7 +102,7 @@ export function AtsSystems() {
                   ATS platform
                 </th>
                 <th className="py-3 pr-6 font-display text-sm font-bold text-ink">
-                  Common UAE users
+                  Typically used by
                 </th>
                 <th className="py-3 font-display text-sm font-bold text-ink">
                   How it tends to parse your CV
@@ -143,7 +148,7 @@ export function AtsSystems() {
           </div>
           <div className="rounded-[24px] border-2 border-red-100 bg-red-50/60 p-8">
             <h3 className="flex items-center gap-2 font-display text-2xl font-semibold text-red-600">
-              <X size={20} strokeWidth={2.5} /> Avoid this — it gets filtered
+              <X size={20} strokeWidth={2.5} /> Avoid this — an ATS can misread it
             </h3>
             <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ink-2">
               {donts.map((item) => (

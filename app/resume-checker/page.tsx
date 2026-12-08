@@ -168,9 +168,10 @@ export default function ResumeCheckerPage() {
             </h1>
 
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted md:text-xl">
-              Upload your PDF. In about a minute we&apos;ll show you exactly what
-              Dubai, Abu Dhabi and GCC applicant tracking systems do to your
-              CV — and every issue we&apos;d flag. Free. No sign-up.
+              Upload your PDF. In about a minute we&apos;ll show you what an
+              applicant tracking system reads from your CV, and every issue
+              we&apos;d flag before you apply in Dubai, Abu Dhabi or across the
+              GCC. Free. No sign-up.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
