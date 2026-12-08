@@ -222,24 +222,38 @@ export default function ResumeCheckerPage() {
           AI answer engines. Owner decision B02 (2026-10, Option A): no named
           employers and no "same parsing logic" claim — we have not tested
           against any employer's ATS, so the copy describes what the checker
-          genuinely does (plain-text extraction, top to bottom). */}
+          genuinely does (plain-text extraction, top to bottom).
+          2026-12-08: no count of employers or of rejected CVs either (we
+          have no source for one). The wording is the site's settled one:
+          "Many UAE employers, especially larger ones" (country guides,
+          5 Dec) and "doesn't usually reject on its own" (the ATS checklist
+          post's own FAQ). */}
       <section className="bg-paper py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
             What is an ATS?
           </p>
           <h2 className="mt-3 font-display text-[36px] font-bold leading-[1.05] tracking-tight-2 text-ink md:text-[48px]">
-            The software UAE employers use to filter your CV before a human sees it.
+            The software many UAE employers use to screen CVs before a person reads them.
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-2">
-            An <strong>Applicant Tracking System (ATS)</strong> is the software
-            most large UAE employers and recruitment agencies use to filter CVs
-            before a recruiter sees them. <strong>A large share of CVs are
-            rejected at this layer</strong>, almost always for formatting the
-            parser can&rsquo;t read (tables, columns, icons, image-based text).
-            This free checker extracts your PDF the way those parsers do
-            &mdash; plain text, top to bottom &mdash; and flags everything that
-            would be lost or misread.
+            An <strong>Applicant Tracking System (ATS)</strong> is software
+            that reads a CV as plain text, looks for the job&rsquo;s keywords
+            and standard section headers, and ranks or filters applications.
+            Many UAE employers, especially larger ones, screen CVs with it
+            before a person reads them (
+            <Link
+              href="/blog/ats-cv-checklist-uae"
+              className="font-semibold text-accent hover:underline"
+            >
+              how ATS screening works
+            </Link>
+            ). <strong>It doesn&rsquo;t usually reject a CV on its own</strong>,
+            but formatting the parser can&rsquo;t read (tables, columns, icons,
+            image-based text) can make a CV read badly, so it ranks low and
+            may never be seen by a person. This free checker extracts your PDF
+            the way those parsers do &mdash; plain text, top to bottom &mdash;
+            and flags everything that would be lost or misread.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
             Searched for a resume checker? In the UAE a resume and a CV are the
