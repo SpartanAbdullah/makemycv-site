@@ -16,6 +16,16 @@ Format:
 
 ---
 
+## [2026-12-08 05:44] Home page: "What they liked most" under the rating; privacy page describes the tapped reasons
+
+**Goal:** the owner's request of 8 Dec to make reviews tap-only and to show them. The app now asks, after a rating of 4 or 5, what the person liked, as chips to tap (app repo, same date). This shows the answers on the home page and tells people what is stored.
+**Files:**
+- edited: `components/home/RatingsProof.tsx` — five stars filled to the average above the heading; a card "What they liked most" with the four most tapped reasons as percentages of the people who rated 4 or 5 and said why, and a line saying exactly that. Not shown before 10 such answers (`LIKED_MIN`). `liked` / `likedFrom` are optional in the summary, so the block is simply absent until the app release that sends them. `RATINGS_SUMMARY_URL` lets a local build read a local app; it is set nowhere else.
+- edited: `app/privacy/page.tsx` — "Ratings and quotes" now says: one tap on a face, then optional taps on what you liked or what went wrong; stored are the score, the reasons, the screen, the date and a two-letter country code; reasons of happy ratings are shown as totals; a typed line is shown only with the tick, after we read it, and a line after a lower rating is read only by the team. The short version's line and `LAST_UPDATED` (8 December 2026).
+- edited: `CLAUDE.md`.
+**Notes / risks / follow-up:** **merge to `main` together with the app release** (the privacy text describes the app's new behaviour; the home page block is harmless on its own). The percentages are counts of real taps: nothing here turns a chip into a sentence nobody wrote, which the "no fabricated proof" rule would forbid. Checked on a production build against a local app with seeded sample ratings: stars, heading and the card render; with no `liked` in the summary the section is as it was. tsc clean, lint 2/2, `npm run build` passes.
+**Suggested commit:** feat(home): what people liked most, from tapped reasons; privacy page describes them
+
 ## [2026-12-07 23:25] Privacy: optional accounts and saved applications (goes live with the app's sign-in)
 
 **Goal:** the owner approved the privacy wording for Pro accounts on 7 Dec ("Yes, switch it on"). The app gains an optional sign-in by email code that keeps saved applications on the server (app repo, `NEXT_PUBLIC_PRO_ACCOUNTS`). This is the first time CV content is stored on our server for longer than a day, so the policy and every "no account" line on the site change in the same release as the switch.
