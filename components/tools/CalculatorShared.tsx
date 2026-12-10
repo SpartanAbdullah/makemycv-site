@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import { APP_URL } from "@/lib/seo";
-import { ctaAttrs } from "@/lib/inline-cta";
+import { freeToolCtaAttrs } from "@/lib/inline-cta";
 
 /**
  * Shared server-rendered blocks for the three calculators, built from the
@@ -32,7 +32,8 @@ export function TrustBadge() {
  * (96 landed). The only builder link was a card ~75 % down the page.
  * Someone working out gratuity, notice or leave is usually changing jobs,
  * so the CV offer goes next to the number.
- * Tracked as `cta_click` with `<tool>_result_build_cv` / `calculator_result`.
+ * Tracked as `cta_click` with `<tool>_result_build_cv` / `calculator_result`,
+ * and since 2026-12-11 also as `free_tool_cta_click { tool_name, cta: build }`.
  * The guide link is a plain internal link (blog links stay untracked).
  */
 export type CalculatorTool = "gratuity" | "notice" | "leave" | "resignation";
@@ -72,7 +73,10 @@ export function NextRoleCta({ tool }: { tool: CalculatorTool }) {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-px hover:shadow-cta-hover hover:brightness-[1.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          {...ctaAttrs(`${tool}_result_build_cv`, "calculator_result")}
+          {...freeToolCtaAttrs(tool, "build", {
+            id: `${tool}_result_build_cv`,
+            location: "calculator_result",
+          })}
         >
           Build my UAE CV &mdash; free
           <ArrowRight size={14} aria-hidden="true" />
