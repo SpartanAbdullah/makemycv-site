@@ -70,6 +70,12 @@ export const PARAM_KEYS = [
   // cta_click (2026-10-31, GA4 audit §8): stable per-CTA id, read by the
   // [data-event] dispatcher from data-cta-id. Needs `DLV - cta_id` in GTM.
   "cta_id",
+  // Funnel events of the analytics audit (2026-12-11). On this site only
+  // tool_name and cta are sent (free_tool_cta_click); the rest belong to the
+  // app's events and are listed so the two lists stay one list (the GTM
+  // container is shared, and a key that is not reset rides along).
+  "score_band", "match_band", "entry_path", "action", "field_group", "fix_type", "helper",
+  "export_count_bucket", "tool_name", "cta",
 ] as const;
 const PARAM_RESET: Record<(typeof PARAM_KEYS)[number], undefined> = Object.fromEntries(
   PARAM_KEYS.map((k) => [k, undefined]),

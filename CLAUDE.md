@@ -93,6 +93,15 @@ reintroduced next week.
   dataLayer as a real `arguments` object (`pushConsentCommand`): GTM ignores a plain Array, which is
   how "Opt out" did nothing until the next page load before 2026-11-21. The app repo's
   `lib/consent.test.ts` pins the shape.
+- **The address analytics is given (2026-12-11).** `lib/pageLocation.ts` (+ test), `components/analytics/RouteTracker.tsx`
+  and `CleanVercelAnalytics.tsx` are **byte-identical copies** of the app's — change both repos together. GA4 and
+  Vercel Analytics get the page's address with only campaign tags in the query and no fragment (in the app the same
+  file keeps checker report ids out). The inline `PAGE_LOCATION_SCRIPT` in `app/layout.tsx` must stay ahead of the GTM
+  script and `<RouteTracker />` ahead of the page; GTM sends a page view on `mmcv_route_change`, and GA4's own
+  "page changes based on browser history events" is off in the stream (on, every in-site navigation counts twice).
+  `data-event` may hold several event names separated by a space (a free tool's CV link is `cta_click` and
+  `free_tool_cta_click`, see `freeToolCtaAttrs` in `lib/inline-cta.ts`). Every event and its allowed values:
+  `docs/analytics-events.md` in the app repo.
 - `next.config.ts` ships a **Report-Only** CSP; violations reach Sentry via `instrumentation-client.ts`.
   Flip it to `Content-Security-Policy` only after a few quiet weeks in Sentry.
 - `components/EmailSignup.tsx` posts to the app's `/api/subscribe`; the list, the double opt-in and the

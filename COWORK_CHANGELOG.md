@@ -16,6 +16,17 @@ Format:
 
 ---
 
+## [2026-12-11 16:30] Analytics audit, Phase 2: a clean address for analytics, and `free_tool_cta_click`
+
+**Goal:** the owner's and Muse's approval of 11 Dec to the Phase 1 analytics audit. The site's share: the same clean-address mechanism as the app (row 6 and row 10), and the new event for the four free tools, which had 354 sessions and no export in the audit window. Branch `analytics-phase2`, cut from `main` (not `staging`, which holds other unreleased work).
+**Files:**
+- created: `lib/pageLocation.ts`, `lib/pageLocation.test.ts`, `components/analytics/RouteTracker.tsx`, `components/analytics/CleanVercelAnalytics.tsx` — byte-identical copies of the app's. The address analytics is given is the page's own with nothing in the query but campaign tags and no fragment; a page view is pushed on a change of path (`mmcv_route_change`).
+- edited: `app/layout.tsx` — the inline `PAGE_LOCATION_SCRIPT` ahead of the GTM script, `<RouteTracker />` ahead of the page, `<CleanVercelAnalytics />` in place of `<Analytics />`. The `[data-event]` dispatcher now takes several event names in one attribute, separated by a space, and pushes one event per name.
+- edited: `lib/inline-cta.ts` (`freeToolCtaAttrs`), `components/tools/CalculatorShared.tsx`, the four tool pages — `free_tool_cta_click { tool_name: gratuity | notice | leave | resignation, cta: build | check }` on the CV links under each tool and in "related tools" (which also keep their `cta_click` with the same `cta_id`, so that history is unbroken) and on the three "Check your CV" links (which fired nothing before; the resignation page has none).
+- edited: `lib/analytics.ts` — ten keys added to `PARAM_KEYS`, the same ten as the app. `package.json` — `test:analytics` (the page-address tests), added to `npm test`.
+**Notes / risks / follow-up:** nothing reaches GA4 until the Tag Manager version with the new trigger, tag and variables is published. When it is, GA4's "page changes based on browser history events" is switched off in the stream (otherwise each in-site navigation is counted twice, once with the raw address). The dictionary of events is `docs/analytics-events.md` in the app repo. Checked on a production build in a browser: the first push is the clean address (a made-up `name=` and `foo=` in the query and the fragment are gone, `utm_source` stays), a click on a tool's CV link pushes `cta_click` and `free_tool_cta_click`, and a navigation pushes `mmcv_route_change` with the previous clean address as referrer. tsc clean, lint at 2, `npm test` passes, `npm run build` passes.
+**Suggested commit:** feat(analytics): clean page address for analytics, free_tool_cta_click on the four free tools
+
 ## [2026-12-08 06:50] Privacy: "Describe yourself in your own words" (goes live with the app's switch)
 
 **Goal:** the owner approved this wording on 8 Dec ("Yes, switch it on"). The builder gains a way to start a CV from a few typed sentences (app repo, `/api/describe`, behind `NEXT_PUBLIC_DESCRIBE_CV`). It is a new feature that sends typed text to the AI provider, so the policy names it in the same release as the switch.

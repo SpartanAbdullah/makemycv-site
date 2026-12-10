@@ -107,6 +107,44 @@ export function ctaAttrs(id: string, location: string): CtaAttrs {
 }
 
 /**
+ * A CV or checker link on one of the four free tools (analytics audit
+ * 2026-12: 354 sessions landed on them in the audit window and none
+ * exported, and the tools' links could only be told apart by reading
+ * `cta_id` strings). `free_tool_cta_click { tool_name, cta }` says which tool
+ * and which of the two offers, as two fixed words.
+ *
+ * With an `id` the link ALSO keeps its `cta_click` (two names in data-event;
+ * the dispatcher in app/layout.tsx pushes one event per name), so the
+ * `cta_click` history of these links is not broken. Without one, only the
+ * new event is sent: those links fired nothing before.
+ */
+export type FreeTool = "gratuity" | "notice" | "leave" | "resignation";
+export type FreeToolCta = "build" | "check";
+export type FreeToolCtaAttrs = {
+  "data-event": "free_tool_cta_click" | "cta_click free_tool_cta_click";
+  "data-tool-name": FreeTool;
+  "data-cta": FreeToolCta;
+  "data-cta-id"?: string;
+  "data-cta-location"?: string;
+};
+
+export function freeToolCtaAttrs(
+  tool: FreeTool,
+  cta: FreeToolCta,
+  click?: { id: string; location: string },
+): FreeToolCtaAttrs {
+  return click
+    ? {
+        "data-event": "cta_click free_tool_cta_click",
+        "data-tool-name": tool,
+        "data-cta": cta,
+        "data-cta-id": click.id,
+        "data-cta-location": click.location,
+      }
+    : { "data-event": "free_tool_cta_click", "data-tool-name": tool, "data-cta": cta };
+}
+
+/**
  * The data-* attributes the [data-event] dispatcher reads, for a product href;
  * undefined for every other link so the caller can spread it unconditionally.
  */
