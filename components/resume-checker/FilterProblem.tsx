@@ -1,23 +1,30 @@
 import { Layers, MapPin, ScanLine } from "lucide-react";
 
+// Reworded 2026-12-08 to match the home page's cards (components/home/
+// ProblemSolution.tsx, owner-approved 2026-11): no absolutes about what an
+// ATS or a recruiter does, no "7-second" figure (a US eye-tracking study,
+// see CLAUDE.md), and nationality is not presented as a missing field (the
+// checker does not check it and the builder leaves it to the candidate).
+// The closing line says the checker catches all three, so each card names
+// only things the checker does look at.
 const modes = [
   {
     icon: Layers,
-    title: "The ATS can't parse fancy layouts",
+    title: "An ATS can misread fancy layouts",
     body:
-      "Two-column templates, text boxes and embedded tables read as scrambled text to an ATS. Your real experience never makes it into the recruiter's search results.",
+      "Two-column templates, text boxes and embedded tables can read as scrambled text to an ATS. When that happens, your experience may not come up when a recruiter searches.",
   },
   {
     icon: MapPin,
-    title: "Missing UAE-specific fields signal 'generic CV'",
+    title: "Missing UAE details make a CV look generic",
     body:
-      "No nationality, no visa status, no availability — and Gulf recruiters move to the next file. UAE hiring runs on context that US/UK CV templates don't cover.",
+      "A CV built on a US or UK template leaves out what UAE recruiters look for first: your visa status, your notice period and where you are based. When those are missing, a recruiter has to ask before they can shortlist you.",
   },
   {
     icon: ScanLine,
-    title: "Walls of text lose the 7-second recruiter scan",
+    title: "Walls of text lose the first skim",
     body:
-      "Unquantified bullets, passive verbs, and 3-line paragraphs are the top reason qualified candidates get skipped. Scannability is the gatekeeper.",
+      "Recruiters skim a CV before they read it. Unquantified bullets, passive verbs and three-line paragraphs hide your impact, and the strongest parts of your experience may never be read.",
   },
 ];
 
@@ -30,7 +37,7 @@ export function FilterProblem() {
             The hiring reality
           </p>
           <h2 className="mt-4 font-display text-[36px] font-bold leading-[1.05] tracking-[-0.02em] text-ink md:text-[48px]">
-            Why so many UAE CVs get filtered out before a human reads them.
+            Why a CV can be filtered out before a person reads it.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Many large UAE employers run applications through an applicant

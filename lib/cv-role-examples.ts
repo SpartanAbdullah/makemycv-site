@@ -1262,7 +1262,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
       ],
     },
     skillsNote:
-      "Write the property management system by its product name; an ATS matching \"Opera\" will not find \"hotel software\". Adverts use \"front desk agent\", \"front office agent\" and \"guest service agent\" for the same job, so take the title from the advert.",
+      "Write the property management system by its product name; an ATS matching \"Opera\" may not find \"hotel software\". Adverts use \"front desk agent\", \"front office agent\" and \"guest service agent\" for the same job, so take the title from the advert.",
     ctaLine: "Show your property, shift numbers and languages in a CV built for UAE hotel recruiters.",
     faqs: [
       {

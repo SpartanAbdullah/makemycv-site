@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Camera } from "lucide-react";
+import { STRUCTURE_LABEL, templateStructure } from "@/lib/template-structure";
 
 /**
  * The /templates grid with client-side filtering. A client component so the
@@ -21,21 +22,29 @@ export type TemplateCard = {
 
 type FilterId = "all" | "ats" | "photo" | "design";
 
-/* Classification mirrors the builder registry: ATS-safe single-column,
-   Photo-first (same layout, photo on top), Design-led (sidebar/two-column,
-   best for direct email). */
-const classify = (tags: string[]): Exclude<FilterId, "all"> =>
-  tags.includes("ATS-safe") ? "ats" : tags.includes("Photo") ? "photo" : "design";
+/* The filters mirror the builder registry. "ATS-Friendly" and "Design-led"
+   are the two column structures, and every template is one or the other.
+   "With photo" cuts across them: a photo template is listed there AND under
+   its structure, because the photo does not change how the page is built. */
+const matches = (tags: string[], filter: FilterId) =>
+  filter === "all" ||
+  (filter === "photo" ? tags.includes("Photo") : templateStructure(tags) === filter);
 
-/* Badges = the product's own honest signal — classification always shows,
-   New stacks as a second pill rather than replacing it. */
+/* Badges = the product's own honest signal. The structural badge shows on
+   every card; New stacks as a second pill rather than replacing it. Until
+   2026-12 photo templates showed "Photo-first" in place of the structural
+   badge (see lib/template-structure.ts). */
 function badgesFor(tags: string[]) {
-  const badges =
-    classify(tags) === "ats"
-      ? [{ label: "ATS-Friendly", cls: "bg-accent-soft text-accent-deep" }]
-      : classify(tags) === "photo"
-        ? [{ label: "Photo-first", cls: "bg-sheet/95 text-ink-2 ring-1 ring-line" }]
-        : [{ label: "Design-led", cls: "bg-ink/75 text-white" }];
+  const structure = templateStructure(tags);
+  const badges = [
+    {
+      label: STRUCTURE_LABEL[structure],
+      cls:
+        structure === "ats"
+          ? "bg-accent-soft text-accent-deep"
+          : "bg-ink/75 text-white",
+    },
+  ];
   if (tags.includes("New"))
     badges.push({ label: "New", cls: "bg-gold-soft text-gold-deep" });
   return badges;
@@ -45,9 +54,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
   const [filter, setFilter] = useState<FilterId>("all");
 
   const count = (id: FilterId) =>
-    id === "all"
-      ? templates.length
-      : templates.filter((t) => classify(t.tags) === id).length;
+    templates.filter((t) => matches(t.tags, id)).length;
 
   const filters: Array<{ id: FilterId; label: string }> = [
     { id: "all", label: "All" },
@@ -97,7 +104,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
       <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
         {templates.map((t) => {
           const badges = badgesFor(t.tags);
-          const shown = filter === "all" || classify(t.tags) === filter;
+          const shown = matches(t.tags, filter);
           return (
             <article
               key={t.slug}
@@ -157,7 +164,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                   )}
 
                   {/* Honest status badges (mirror the builder) — the
-                      classification always shows; New stacks under it. */}
+                      structural badge always shows; New stacks under it. */}
                   <span className="absolute right-2 top-2 flex flex-col items-end gap-1">
                     {badges.map((b) => (
                       <span

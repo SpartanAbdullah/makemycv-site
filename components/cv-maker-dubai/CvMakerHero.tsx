@@ -55,7 +55,7 @@ export function CvMakerHero() {
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {[
             "No sign-up, no watermark",
-            "ATS-safe formatting",
+            "ATS-friendly formatting",
             "Your CV stays on your device",
           ].map((item) => (
             <li

@@ -17,7 +17,7 @@ export const faqItems = [
   },
   {
     q: "Does this work for non-English CVs?",
-    a: "The checker is built for English-language CVs, which is what 95%+ of UAE corporate hiring requires. Arabic CVs aren't fully supported yet. If your CV is bilingual with English as the primary language, it will work.",
+    a: "The checker is built for English-language CVs. Arabic CVs aren't fully supported yet. If your CV is bilingual with English as the primary language, it will work.",
   },
   {
     q: "Is my CV shared with recruiters or employers?",
@@ -29,11 +29,11 @@ export const faqItems = [
   },
   {
     q: "Should I upload my CV as a PDF or DOCX for UAE jobs?",
-    a: "Use a text-based PDF (one you exported from a document, not a scan or screenshot). Modern applicant tracking systems used by UAE employers parse text-based PDFs reliably, and a PDF keeps your layout intact for the recruiter who reads it afterwards. A scanned or image-based PDF has no readable text, so the ATS sees a blank CV. This checker accepts text-based PDF and Word (.docx) files.",
+    a: "Use a text-based PDF (one you exported from a document, not a scan or screenshot). Modern applicant tracking systems generally parse text-based PDFs reliably, and a PDF keeps your layout intact for the recruiter who reads it afterwards. A scanned or image-based PDF has no readable text, so the ATS sees a blank CV. This checker accepts text-based PDF and Word (.docx) files.",
   },
   {
     q: "Is passing the ATS enough to get the job?",
-    a: "No. Passing the ATS only means a human recruiter actually sees your CV — it's the first gate, not the finish line. After that, your content, relevance to the role, and how clearly you show impact decide the outcome. This checker fixes the formatting and keyword issues that get CVs filtered out before a person reads them; it doesn't assess whether you're the right hire.",
+    a: "No. Getting through an ATS only means your CV can reach a recruiter — it's the first gate, not the finish line. After that, your content, relevance to the role, and how clearly you show impact decide the outcome. This checker flags the formatting and content issues that can make a CV read badly to an ATS, so it ranks low and may never be seen by a person; it doesn't assess whether you're the right hire.",
   },
   {
     q: "How do I add keywords without keyword-stuffing?",
@@ -41,7 +41,7 @@ export const faqItems = [
   },
   {
     q: "Why do different ATS systems score the same CV differently?",
-    a: "Because there is no single universal ATS score. Systems like Workday, Greenhouse, Lever, Taleo and iCIMS each parse and rank CVs with their own logic, and every employer configures the keywords and knockout rules for their specific role. That's why we don't promise a fixed score or a guaranteed pass — we flag the concrete parsing and content issues that hurt you across all of them, so your CV is readable whichever system an employer uses.",
+    a: "Because there is no single universal ATS score. Systems like Workday, Greenhouse, Lever, Taleo and iCIMS each parse and rank CVs with their own logic, and each employer sets up its own keywords and screening questions for the role. That's why we don't promise a fixed score or a guaranteed pass — we flag the concrete parsing and content issues that tend to cause trouble across all of them.",
   },
 ];
 

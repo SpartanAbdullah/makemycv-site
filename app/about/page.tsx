@@ -61,7 +61,7 @@ export default function AboutPage() {
             <p>
               The UAE job market is unique. Recruiters here see CVs from
               candidates worldwide. Standing out means having a CV that&apos;s
-              both visually clean and ATS-compliant — a combination that&apos;s
+              both visually clean and ATS-friendly — a combination that&apos;s
               surprisingly rare.
             </p>
             <p>

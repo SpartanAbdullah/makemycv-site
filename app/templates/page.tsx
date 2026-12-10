@@ -92,32 +92,48 @@ export default function TemplatesPage() {
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="ATS explained"
-            title="What ATS is — and why it decides UAE applications."
+            title="What ATS is — and why it matters for UAE applications."
           />
           <div className="mt-12 grid items-start gap-10 md:grid-cols-2">
             <div className="text-sm leading-relaxed text-ink-2">
+              {/* Reworded 2026-12: this paragraph named four employers and
+                  said flatly that they filter CVs with an ATS and that a
+                  badly formatted CV "gets rejected automatically". No
+                  employer is named here, and the wording now follows the
+                  ATS checklist post (many do; the software ranks and
+                  filters, it does not usually reject on its own). */}
               <p>
-                Most large UAE employers — ADNOC, Emirates, Emaar, DEWA, and
-                international banks in DIFC — use Applicant Tracking Systems
-                (ATS) to filter CVs before a human ever sees them.
+                Many UAE employers, especially larger ones, screen CVs with
+                software before a person reads them. That software is called
+                an Applicant Tracking System (ATS). The{" "}
+                <Link
+                  href="/blog/ats-cv-checklist-uae"
+                  className="font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  ATS CV checklist
+                </Link>{" "}
+                explains how the screening works.
               </p>
               <p className="mt-4">
-                An ATS scans for keywords, proper formatting, and standard
-                section headers. If your CV uses tables, graphics, or unusual
-                fonts, it gets rejected automatically.
+                An ATS reads your CV as plain text, looks for the job&apos;s
+                keywords and for standard section headers, and ranks or
+                filters applications. It doesn&apos;t usually reject a CV on
+                its own. But tables, graphics and unusual fonts can make a CV
+                read badly, so it ranks low and may never be seen by a person.
               </p>
               <p className="mt-4">
                 That&apos;s why the badge on each template above matters:
-                single-column layouts are engineered to parse cleanly through
-                online portals, while design-led layouts are best sent
-                straight to a recruiter&apos;s inbox, where a human reads
-                first. You can test your current CV against these rules with
-                the{" "}
+                single-column layouts use the structure ATS software
+                generally reads reliably, while design-led layouts are best
+                sent straight to a recruiter&apos;s inbox, where a human reads
+                first. No template can guarantee a result, because each
+                employer sets up its ATS differently. You can check how your
+                current CV reads with the{" "}
                 <Link
                   href="/resume-checker"
                   className="font-semibold text-accent underline-offset-4 hover:underline"
                 >
-                  free ATS checker
+                  free ATS CV checker
                 </Link>
                 .
               </p>
