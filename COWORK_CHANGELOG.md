@@ -6,7 +6,7 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [2026-12-11 17:10] About page: "Domain registered: March 2025" replaces "Founded 2026"; no founding date in the markup
+## [2026-12-11 16:56] About page: "Domain registered: March 2025" replaces "Founded 2026"; no founding date in the markup
 
 **Goal:** owner's instruction of 11 Dec, after the registrar's certificate showed the domain was registered on 16 Mar 2025. The page and the Organization node said "Founded 2026", which nothing on record supports.
 **Files:**
