@@ -96,7 +96,9 @@ export function organizationSchema() {
     },
     image: { "@id": LOGO_ID },
     description: ORG_DESCRIPTION,
-    foundingDate: "2026",
+    // No foundingDate (owner, 2026-12-11): the domain was registered in
+    // March 2025 and no founding date has been stated. Do not add one without
+    // the owner. The About page shows the registration month instead.
     email: CONTACT_EMAIL,
     address: {
       "@type": "PostalAddress",
