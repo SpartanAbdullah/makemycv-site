@@ -56,6 +56,15 @@ export const metadata = buildPageMetadata({
  * - Analytics: GA4 via GTM + Vercel Analytics on this site; Vercel Analytics
  *   added to app.makemycv.ae on 2026-08-02. Speed Insights removed from both
  *   on 2026-11-07.
+ * - Session recordings: Microsoft Clarity on BOTH repos (2026-12-11,
+ *   lib/clarity.ts, switched on by NEXT_PUBLIC_CLARITY_ID). Strict masking
+ *   in the project AND data-clarity-mask on <body>; loaded only with
+ *   analytics consent (EU/UK/CH: after Accept); never on an ATS report page
+ *   or an address with an id in it; cookies _clck (1 year) and _clsk (1 day)
+ *   only after consent; ad consent always denied. If any of those change,
+ *   the Clarity paragraph under "Analytics & cookies" becomes false. The
+ *   site cannot see whether the app has Clarity on: remove the variable in
+ *   both projects, and this paragraph, in one release.
  * - Error monitoring: Sentry on BOTH repos as of 2026-08-02, EU region
  *   (ingest host *.ingest.de.sentry.io). Configured with sendDefaultPii:false,
  *   request bodies stripped in beforeSend, and session replay hard-disabled
@@ -64,7 +73,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "8 December 2026";
+const LAST_UPDATED = "11 December 2026";
 
 function Section({
   title,
@@ -133,6 +142,10 @@ export default function PrivacyPage() {
               <li>
                 Analytics cookies are off until you accept them if you are in
                 the EU or UK; elsewhere they are on with a one-tap opt-out.
+              </li>
+              <li>
+                Session recordings (Microsoft Clarity) follow the same choice,
+                hide all text on the page, and are never made on an ATS report.
               </li>
               <li>
                 Ratings and the reasons you tap are anonymous; a line you type
@@ -301,6 +314,31 @@ export default function PrivacyPage() {
               Declining also removes the Google cookies already set.
             </p>
             <p>
+              We also use Microsoft Clarity to understand how visitors use our
+              pages, through clicks, scrolling and masked session recordings.
+              All text on the page, including anything you type, upload or
+              generate, is masked in your browser before anything is sent, so
+              Clarity does not receive your CV content, and images are left
+              out. Clarity is not loaded on an ATS report page. It follows the
+              same choice as Google Analytics: in the EU, UK and Switzerland
+              it is not loaded until you press Accept, and opting out stops
+              it and removes its cookies. With your consent Clarity sets two
+              cookies on makemycv.ae (<code>_clck</code>, one year, and{" "}
+              <code>_clsk</code>, one day) so that the pages of one visit
+              belong together. We do not use Clarity for advertising and we
+              do not let it link visits to an advertising profile.
+              Microsoft&apos;s{" "}
+              <a
+                href="https://www.microsoft.com/privacy/privacystatement"
+                className="font-semibold text-accent"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                privacy statement
+              </a>{" "}
+              applies to the data Clarity collects.
+            </p>
+            <p>
               If you sign in to an account, one more cookie
               (<code>mmcv_session</code>) keeps you signed in. It is strictly
               necessary for that and is set only when you sign in.
@@ -353,7 +391,8 @@ export default function PrivacyPage() {
             <p>
               Only the service providers needed to run the product, each for one
               job: Vercel (hosting and the short-lived storage described above),
-              Google (analytics), Formspree (contact form delivery), Anthropic
+              Google (analytics), Microsoft (Clarity: masked session
+              recordings), Formspree (contact form delivery), Anthropic
               (AI processing), Sentry (error monitoring), Supabase (ratings, the
               email list, and accounts with their saved applications, stored in
               the European Union), Resend (sending the emails you asked for,
@@ -375,8 +414,11 @@ export default function PrivacyPage() {
               identify you: no IP address, no cookies, no form contents, and no
               CV text. We do not use Sentry&apos;s session-replay feature, which
               would record your screen as you type — that is switched off in
-              both our applications and we do not intend to turn it on. Sentry
-              stores this data in the European Union.
+              both our applications and we do not intend to turn it on. (The
+              masked recordings described under &ldquo;Analytics &amp;
+              cookies&rdquo; are made by Microsoft Clarity, which never
+              receives what you type.) Sentry stores this data in the European
+              Union.
             </p>
           </Section>
 

@@ -25,6 +25,8 @@
  * a counterpart configured AND PUBLISHED in GTM.
  */
 
+import { clarityEvent } from "./clarity";
+
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
@@ -50,6 +52,9 @@ export function track(
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...PARAM_RESET, ...params });
+  // Microsoft Clarity gets the NAME only, to filter recordings by what
+  // happened in them. Never the parameters (lib/clarity.ts, rule 4).
+  clarityEvent(event);
 }
 
 /**

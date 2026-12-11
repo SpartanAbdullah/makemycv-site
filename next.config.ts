@@ -24,11 +24,16 @@ const securityHeaders = [
     key: "Content-Security-Policy-Report-Only",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      // *.clarity.ms (2026-12-11): Microsoft Clarity's tag (www.clarity.ms),
+      // its library (scripts.clarity.ms) and, in connect-src, where it
+      // uploads. c.bing.com is deliberately NOT listed: Clarity only calls it
+      // to sync an advertising id, which needs ad consent, and lib/clarity.ts
+      // always passes "denied".
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://formspree.io https://app.makemycv.ae https://*.ingest.de.sentry.io https://vitals.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.google.com https://www.google.ae https://stats.g.doubleclick.net https://*.doubleclick.net",
+      "connect-src 'self' https://formspree.io https://app.makemycv.ae https://*.clarity.ms https://*.ingest.de.sentry.io https://vitals.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.google.com https://www.google.ae https://stats.g.doubleclick.net https://*.doubleclick.net",
       "frame-src https://www.googletagmanager.com",
       "object-src 'none'",
       "base-uri 'self'",
