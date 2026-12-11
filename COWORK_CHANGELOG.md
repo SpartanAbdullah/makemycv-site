@@ -6,6 +6,20 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-11 05:05] Microsoft Clarity: masked session recordings, behind `NEXT_PUBLIC_CLARITY_ID`, and the privacy wording for it
+
+**Goal:** the last open row of the Phase 2 analytics approval (11 Dec). Same install as the app (see the app's changelog entry of the same time for the design and the test results). **The privacy page and banner wording in this change wait for the owner's final yes; do not merge before it.**
+**Files:**
+- new: `lib/clarity.ts` (+ test), `components/analytics/Clarity.tsx` — byte-identical copies of the app's.
+- edited: `app/layout.tsx` (`data-clarity-mask="true"` on `<body>`; `<Clarity />` only with a valid project id and the consent banner), `next.config.ts` (`https://*.clarity.ms` in the report-only policy's `script-src` and `connect-src`; no `c.bing.com`), `lib/analytics.ts` (`track()` passes the event's name to Clarity), `components/consent/ConsentBanner.tsx` (the sentence names Microsoft Clarity; same file in the app), `package.json` (`test:analytics` runs the Clarity tests too), `.env.example`, `CLAUDE.md`.
+- edited: `app/privacy/page.tsx` — a Clarity paragraph under "Analytics & cookies" (the approved wording plus what the install does: not loaded on an ATS report, follows the cookie choice, its two cookies, no advertising), one line in "The short version", Microsoft in the provider list, one sentence in "Error monitoring" so "we do not use session replay" stays true of Sentry without denying Clarity, the date, and the header comment.
+**Notes / risks / follow-up:**
+- Checked on a production build from localhost with the real project id: an EU visitor with no choice makes 0 requests to Clarity; after Accept it loads; on the gratuity calculator the typed figures were in no upload; the whole page is masked.
+- The banner's question is four lines on a 375px phone (170px tall).
+- The site cannot see whether the app has Clarity on. Switching it off means removing the variable in both Vercel projects and this paragraph in one release.
+- Checks: typecheck, `npm run test:analytics` (84 tests), lint at 2, `npm run build`.
+**Suggested commit:** feat(analytics): Microsoft Clarity behind NEXT_PUBLIC_CLARITY_ID, and the privacy policy and banner wording for it
+
 ## [YYYY-MM-DD HH:MM] Short title
 **Goal:** why — the task, and which business objective it serves
 **Files:**

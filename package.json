@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=2",
     "test": "npm run test:calculators && npm run test:resignation && npm run test:roles && npm run test:analytics",
-    "test:analytics": "tsx --test lib/pageLocation.test.ts",
+    "test:analytics": "tsx --test lib/pageLocation.test.ts lib/clarity.test.ts",
     "test:roles": "tsx scripts/check-role-examples.ts",
     "test:calculators": "tsx scripts/stress-test-calculators.ts",
     "test:resignation": "tsx scripts/test-resignation-letter.ts",

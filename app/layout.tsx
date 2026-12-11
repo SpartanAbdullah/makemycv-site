@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { outfit, jetbrainsMono } from "@/app/fonts/site";
 import { CleanVercelAnalytics } from "@/components/analytics/CleanVercelAnalytics";
+import { Clarity } from "@/components/analytics/Clarity";
 import { RouteTracker } from "@/components/analytics/RouteTracker";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -9,6 +10,7 @@ import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { ExitFollowCard } from "@/components/ExitFollowCard";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { PARAM_KEYS } from "@/lib/analytics";
+import { CLARITY_ID_PATTERN } from "@/lib/clarity";
 import { PAGE_LOCATION_SCRIPT } from "@/lib/pageLocation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -55,6 +57,16 @@ export const viewport = {
 const RAW_GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GTM_ID =
   RAW_GTM_ID && /^GTM-[A-Z0-9]+$/.test(RAW_GTM_ID) ? RAW_GTM_ID : null;
+
+/* Microsoft Clarity project id (2026-12-11, analytics audit row 11). Set ONLY
+   in Vercel's Production environment, like the GTM id, so localhost and
+   previews record nothing. The id is not a secret. Everything Clarity may and
+   may not see is decided in lib/clarity.ts: read its header before touching
+   this, the <body> attribute below or the security policy. Removing the
+   variable switches Clarity off at the next deploy. */
+const RAW_CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
+const CLARITY_ID =
+  RAW_CLARITY_ID && CLARITY_ID_PATTERN.test(RAW_CLARITY_ID) ? RAW_CLARITY_ID : null;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -185,8 +197,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </Script>
         )}
       </head>
+      {/* data-clarity-mask (2026-12-11): every text node and image under
+          <body> is replaced in the browser before Clarity sends anything,
+          whatever the Clarity project's masking mode is. The calculators, the
+          resignation letter and the forms here show what a visitor typed, so
+          the mask is on the whole page. To make a static heading readable in
+          a recording, put data-clarity-unmask="true" on that element only.
+          lib/clarity.test.ts fails without the mask. */}
       <body
         className={`${outfit.variable} ${jetbrainsMono.variable} antialiased bg-paper`}
+        data-clarity-mask="true"
       >
         {/* Both blocks are gated on GTM_ID: with no container there is no gtag for
             the dispatcher to call, so shipping them off-production is dead weight. */}
@@ -256,6 +276,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <main>{children}</main>
         <Footer />
         {GTM_ID && <ConsentBanner />}
+        {/* Microsoft Clarity. Under the same condition as the banner: with no
+            banner there is no way to say no, so there is no recording. */}
+        {GTM_ID && CLARITY_ID && <Clarity projectId={CLARITY_ID} />}
         <ExitFollowCard consentBanner={!!GTM_ID} />
         <CleanVercelAnalytics />
       </body>
