@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Calculator, FileCheck2, ArrowRight, Banknote, Timer } from "lucide-react";
 import { buildPageMetadata, canonicalUrl, APP_URL } from "@/lib/seo";
+import { freeToolCtaAttrs } from "@/lib/inline-cta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
 import { ReadNext } from "@/components/seo/ReadNext";
@@ -465,9 +466,10 @@ export default function AnnualLeaveCalculatorPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-start gap-3 rounded-2xl bg-paper-2 p-6 shadow-float transition-all duration-200 hover:-translate-y-0.5 hover:shadow-float-hover"
-            data-event="cta_click"
-            data-cta-id="leave_related_build_cv"
-            data-cta-location="related_tools"
+            {...freeToolCtaAttrs("leave", "build", {
+              id: "leave_related_build_cv",
+              location: "related_tools",
+            })}
           >
             <FileCheck2 className="mt-0.5 shrink-0 text-accent" size={22} />
             <span>
@@ -483,6 +485,7 @@ export default function AnnualLeaveCalculatorPage() {
           <Link
             href="/resume-checker"
             className="group flex items-start gap-3 rounded-2xl bg-paper-2 p-6 shadow-float transition-all duration-200 hover:-translate-y-0.5 hover:shadow-float-hover"
+            {...freeToolCtaAttrs("leave", "check")}
           >
             <Calculator className="mt-0.5 shrink-0 text-accent" size={22} />
             <span>

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { outfit, jetbrainsMono } from "@/app/fonts/site";
-import { Analytics } from "@vercel/analytics/next";
+import { CleanVercelAnalytics } from "@/components/analytics/CleanVercelAnalytics";
+import { RouteTracker } from "@/components/analytics/RouteTracker";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { ExitFollowCard } from "@/components/ExitFollowCard";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { PARAM_KEYS } from "@/lib/analytics";
+import { PAGE_LOCATION_SCRIPT } from "@/lib/pageLocation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   organizationSchema,
@@ -163,6 +165,16 @@ export default function RootLayout({
             {CONSENT_DEFAULT_SCRIPT}
           </Script>
         )}
+        {/* The address analytics is given for this page (2026-12-11): the
+            page's own, with nothing in the query string but campaign tags and
+            no fragment. Pushed before GTM loads, so the first page view
+            already carries it. Shared with the app, where it also keeps
+            checker report ids out of GA4. See lib/pageLocation.ts. */}
+        {GTM_ID && (
+          <Script id="page-location" strategy="beforeInteractive">
+            {PAGE_LOCATION_SCRIPT}
+          </Script>
+        )}
         {GTM_ID && (
           <Script id="google-tag-manager" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -210,34 +222,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             document.addEventListener('click', function(e) {
               var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
               if (!el) return;
-              var eventName = el.getAttribute('data-event');
-              if (!eventName) return;
+              // One or more event names, separated by a space (2026-12-11:
+              // a free tool's CV link is a cta_click AND a
+              // free_tool_cta_click). One push per name, same parameters.
+              var names = (el.getAttribute('data-event') || '').split(' ').filter(Boolean);
+              if (!names.length) return;
               // Same reset as track(): GTM keeps the last value of every Data
               // Layer Variable across pushes, so every known key is cleared
               // first and only allow-listed data-* attributes are forwarded.
               var keys = ${JSON.stringify(PARAM_KEYS)};
-              var payload = { event: eventName };
-              for (var k = 0; k < keys.length; k++) payload[keys[k]] = undefined;
-              for (var i = 0; i < el.attributes.length; i++) {
-                var attr = el.attributes[i];
-                if (attr.name.indexOf('data-') === 0 && attr.name !== 'data-event') {
-                  var key = attr.name.slice(5).replace(/-/g, '_');
-                  if (keys.indexOf(key) !== -1) payload[key] = attr.value;
-                }
-              }
               window.dataLayer = window.dataLayer || [];
-              window.dataLayer.push(payload);
+              for (var n = 0; n < names.length; n++) {
+                var payload = { event: names[n] };
+                for (var k = 0; k < keys.length; k++) payload[keys[k]] = undefined;
+                for (var i = 0; i < el.attributes.length; i++) {
+                  var attr = el.attributes[i];
+                  if (attr.name.indexOf('data-') === 0 && attr.name !== 'data-event') {
+                    var key = attr.name.slice(5).replace(/-/g, '_');
+                    if (keys.indexOf(key) !== -1) payload[key] = attr.value;
+                  }
+                }
+                window.dataLayer.push(payload);
+              }
             }, { passive: true });
           `}
             </Script>
           </>
         )}
+        {/* Before the page, so a page's own events come after the address
+            they belong to. See components/analytics/RouteTracker.tsx. */}
+        {GTM_ID && <RouteTracker />}
         <Navbar />
         <main>{children}</main>
         <Footer />
         {GTM_ID && <ConsentBanner />}
         <ExitFollowCard consentBanner={!!GTM_ID} />
-        <Analytics />
+        <CleanVercelAnalytics />
       </body>
     </html>
   );
