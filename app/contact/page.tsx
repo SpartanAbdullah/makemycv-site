@@ -1,4 +1,10 @@
-import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  buildPageMetadata,
+  canonicalUrl,
+} from "@/lib/seo";
 import { Mail, MapPin } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 
@@ -16,6 +22,21 @@ export const metadata = buildPageMetadata({
 export default function ContactPage() {
   return (
     <>
+      {/* ContactPage node (2026-12-11): points at the Organization in the
+          site-wide graph, which carries the email and the contact point. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${canonicalUrl("/contact")}#webpage`,
+          url: canonicalUrl("/contact"),
+          name: "Contact MakeMyCV.ae",
+          inLanguage: "en-AE",
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@id": ORGANIZATION_ID },
+          mainEntity: { "@id": ORGANIZATION_ID },
+        }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-paper py-16 md:py-24">
         <div
@@ -50,7 +71,14 @@ export default function ContactPage() {
               <Mail size={20} />
             </div>
             <p className="mt-2 text-sm font-semibold text-ink">Email</p>
-            <p className="text-sm text-muted">hello@makemycv.ae</p>
+            <p className="text-sm text-muted">
+              <a
+                href="mailto:hello@makemycv.ae"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                hello@makemycv.ae
+              </a>
+            </p>
           </div>
           <div className="rounded-2xl bg-sheet p-5 text-center shadow-float">
             <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
