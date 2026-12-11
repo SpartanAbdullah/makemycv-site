@@ -93,6 +93,14 @@ reintroduced next week.
   dataLayer as a real `arguments` object (`pushConsentCommand`): GTM ignores a plain Array, which is
   how "Opt out" did nothing until the next page load before 2026-11-21. The app repo's
   `lib/consent.test.ts` pins the shape.
+- **Microsoft Clarity (2026-12-11, behind `NEXT_PUBLIC_CLARITY_ID`).** `lib/clarity.ts` (+ test) and
+  `components/analytics/Clarity.tsx` are **byte-identical copies** of the app's — change both repos together. Masked
+  session recordings: loaded only with analytics consent (EU/UK/CH: not before Accept), never on an address with an
+  id in it, `<body>` carries `data-clarity-mask="true"` (the calculators and the resignation letter show what a
+  visitor typed), only event names are passed, and `c.bing.com` is left out of the security policy on purpose. The
+  rules are in the header of `lib/clarity.ts`; the app's CLAUDE.md ("Microsoft Clarity") lists what changes together.
+  The Clarity paragraph of `app/privacy/page.tsx` and the banner's sentence describe exactly this: a change to one is
+  a change to the others, and unmasking anything is the owner's call.
 - **The address analytics is given (2026-12-11).** `lib/pageLocation.ts` (+ test), `components/analytics/RouteTracker.tsx`
   and `CleanVercelAnalytics.tsx` are **byte-identical copies** of the app's — change both repos together. GA4 and
   Vercel Analytics get the page's address with only campaign tags in the query and no fragment (in the app the same
