@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-11 16:15] Brand trust: About page says who runs the site, how it is free and how to reach us; AboutPage and ContactPage markup
+
+**Goal:** owner's approval of 11 Dec to pull the brand-trust fix forward. A search for the brand shows a scam-detector.com page that calls the site suspicious (18.6/100, "domain age: less than a month"; its own page says "Domain Creation Date: Not Found"). The About and Contact pages, the footer links and the Organization / WebSite graph already existed; this adds the parts a reader checking the site looks for.
+**Files:**
+- edited: `app/about/page.tsx` — four sections under the facts list: "Who runs MakeMyCV" (solo developer in Dubai, independent, the two addresses we use), "How it is free" (no sign-up, no payment, no watermark; tips), "What happens to your CV" (the values card's own wording, link to the policy), "How to reach us" (email, contact form, the list of official profiles from `lib/social.ts`). An `AboutPage` node that points at the Organization.
+- edited: `app/contact/page.tsx` — a `ContactPage` node; the email address is a link.
+**Notes / risks / follow-up:**
+- Every sentence repeats something the site already says (footer, home page, support page, privacy policy). No person's name, street address, company registration or domain date was added: each is the owner's decision. The registry's WHOIS shows a registrant name but no creation date; the first certificate for the domain is dated 16 Mar 2025, while the page and the schema say "Founded 2026". Left as is until the owner confirms the registration date from the registrar account.
+- Title, description and H1 of both pages are unchanged, and nothing on the home page changed. No analytics change. Organization `sameAs` unchanged (six profiles; YouTube is not in `lib/social.ts` yet).
+- Checks: typecheck, lint at 2, `npm run build`; the page at 1280px and 375px (no sideways scroll); the JSON-LD read from the built page.
+**Suggested commit:** feat(about): who runs the site, how it is free, how to reach us; AboutPage and ContactPage markup
 ## [2026-12-11 05:10] Microsoft Clarity is ON in production (owner's "Yes, switch it on", 11 Dec)
 
 **Goal:** record the switch. The owner approved the banner and privacy wording on 11 Dec; both are live with site PR #60 (main 1cf0cf9), and Clarity records masked sessions since about 05:00 (+04).

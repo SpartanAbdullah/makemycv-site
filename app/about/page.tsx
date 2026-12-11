@@ -1,4 +1,12 @@
-import { buildPageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  buildPageMetadata,
+  canonicalUrl,
+} from "@/lib/seo";
+import { SOCIAL_PROFILES } from "@/lib/social";
 
 export const metadata = buildPageMetadata({
   title: "About Us — Built in Dubai",
@@ -28,6 +36,22 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      {/* AboutPage node (2026-12-11): says in machine-readable form that this
+          page is about the Organization in the site-wide graph. It adds no
+          fact of its own; every fact stays on the Organization node. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": `${canonicalUrl("/about")}#webpage`,
+          url: canonicalUrl("/about"),
+          name: "About MakeMyCV.ae",
+          inLanguage: "en-AE",
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@id": ORGANIZATION_ID },
+          mainEntity: { "@id": ORGANIZATION_ID },
+        }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-paper py-16 md:py-24">
         <div
@@ -112,6 +136,111 @@ export default function AboutPage() {
               </dd>
             </div>
           </dl>
+
+          {/* Trust section (2026-12-11). Every sentence here repeats something
+              the site already says elsewhere (footer, home page, privacy
+              policy, support page). Nothing new is claimed: no company
+              registration, no street address, no person's name. Adding any of
+              those is the owner's decision. */}
+          <h2 className="mt-14 font-display text-[28px] font-bold leading-[1.1] tracking-tight-2 text-ink md:text-[36px]">
+            Who runs MakeMyCV
+          </h2>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-2">
+            <p>
+              MakeMyCV.ae is built and run from Dubai by a solo developer. It
+              is an independent project: it is not a recruitment agency or a
+              job board, and it is not connected to the similarly named CV
+              sites in other countries.
+            </p>
+            <p>
+              The only addresses we use are{" "}
+              <strong className="font-semibold text-ink">makemycv.ae</strong>{" "}
+              for this site and{" "}
+              <strong className="font-semibold text-ink">
+                app.makemycv.ae
+              </strong>{" "}
+              for the CV builder and the tools.
+            </p>
+          </div>
+
+          <h2 className="mt-12 font-display text-[28px] font-bold leading-[1.1] tracking-tight-2 text-ink md:text-[36px]">
+            How it is free
+          </h2>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-2">
+            <p>
+              You can build a CV and download it without signing up and
+              without paying, and the file has no watermark. We never ask for
+              card details to build or download a CV.
+            </p>
+            <p>
+              Voluntary tips from people who found it useful help cover the
+              hosting and AI costs. You can read more on the{" "}
+              <Link
+                href="/support"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                support page
+              </Link>
+              .
+            </p>
+          </div>
+
+          <h2 className="mt-12 font-display text-[28px] font-bold leading-[1.1] tracking-tight-2 text-ink md:text-[36px]">
+            What happens to your CV
+          </h2>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-2">
+            <p>
+              Your CV is built and saved in your own browser, with no account
+              needed. The AI features and the ATS checker send only the text
+              you submit to them, and a checker report deletes itself after 24
+              hours. The{" "}
+              <Link
+                href="/privacy"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                privacy policy
+              </Link>{" "}
+              lists what is sent, what is stored and which providers we use.
+            </p>
+          </div>
+
+          <h2 className="mt-12 font-display text-[28px] font-bold leading-[1.1] tracking-tight-2 text-ink md:text-[36px]">
+            How to reach us
+          </h2>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-2">
+            <p>
+              Email{" "}
+              <a
+                href="mailto:hello@makemycv.ae"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                hello@makemycv.ae
+              </a>{" "}
+              or use the{" "}
+              <Link
+                href="/contact"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                contact form
+              </Link>
+              . We read every message.
+            </p>
+            <p>These are our only official profiles:</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {SOCIAL_PROFILES.map(({ id, label, url }) => (
+                <li key={id}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-ink"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
