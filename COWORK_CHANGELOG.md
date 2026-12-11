@@ -6,6 +6,16 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-11 05:10] Microsoft Clarity is ON in production (owner's "Yes, switch it on", 11 Dec)
+
+**Goal:** record the switch. The owner approved the banner and privacy wording on 11 Dec; both are live with site PR #60 (main 1cf0cf9), and Clarity records masked sessions since about 05:00 (+04).
+**Files:** `CLAUDE.md` (the Clarity note says it is on). No code.
+**Notes / risks / follow-up:**
+- `NEXT_PUBLIC_CLARITY_ID` is set in Vercel for Production only, in this project and the app's. `main` merged back into `staging`.
+- Checked on the live site at 05:02 (+04): the policy shows "Last updated 11 December 2026", the Clarity paragraph, the short-version line and Microsoft in the provider list; the banner shows the approved sentence; a browser with a stored opt-out made 0 requests to Clarity; after OK it loaded and set `_clck` and `_clsk`. The app's changelog entry of the same time has the upload check.
+- To switch off: remove the variable in both Vercel projects and the Clarity paragraph of `app/privacy/page.tsx` in one release.
+**Suggested commit:** docs: Microsoft Clarity is on in production since 11 Dec 2026
+
 ## [2026-12-11 05:05] Microsoft Clarity: masked session recordings, behind `NEXT_PUBLIC_CLARITY_ID`, and the privacy wording for it
 
 **Goal:** the last open row of the Phase 2 analytics approval (11 Dec). Same install as the app (see the app's changelog entry of the same time for the design and the test results). **The privacy page and banner wording in this change wait for the owner's final yes; do not merge before it.**

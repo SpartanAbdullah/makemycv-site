@@ -93,7 +93,7 @@ reintroduced next week.
   dataLayer as a real `arguments` object (`pushConsentCommand`): GTM ignores a plain Array, which is
   how "Opt out" did nothing until the next page load before 2026-11-21. The app repo's
   `lib/consent.test.ts` pins the shape.
-- **Microsoft Clarity (2026-12-11, behind `NEXT_PUBLIC_CLARITY_ID`).** `lib/clarity.ts` (+ test) and
+- **Microsoft Clarity (2026-12-11, behind `NEXT_PUBLIC_CLARITY_ID`, ON in production since the same day).** `lib/clarity.ts` (+ test) and
   `components/analytics/Clarity.tsx` are **byte-identical copies** of the app's — change both repos together. Masked
   session recordings: loaded only with analytics consent (EU/UK/CH: not before Accept), never on an address with an
   id in it, `<body>` carries `data-clarity-mask="true"` (the calculators and the resignation letter show what a
