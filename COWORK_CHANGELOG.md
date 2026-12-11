@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-11 17:10] About page: "Domain registered: March 2025" replaces "Founded 2026"; no founding date in the markup
+
+**Goal:** owner's instruction of 11 Dec, after the registrar's certificate showed the domain was registered on 16 Mar 2025. The page and the Organization node said "Founded 2026", which nothing on record supports.
+**Files:**
+- edited: `app/about/page.tsx` — the first row of the facts list reads "Domain registered" / "March 2025".
+- edited: `lib/seo-schema.ts` — `foundingDate` removed from the Organization node, with a note not to add one without the owner.
+**Notes / risks / follow-up:**
+- Nothing else changed. No founding date is claimed anywhere on the site now.
+- Checks: typecheck, lint at 2, `npm run build`; the Organization node read from the built page.
+**Suggested commit:** fix(about): show the domain registration month, drop the unsupported founding year
+
 ## [2026-12-11 16:15] Brand trust: About page says who runs the site, how it is free and how to reach us; AboutPage and ContactPage markup
 
 **Goal:** owner's approval of 11 Dec to pull the brand-trust fix forward. A search for the brand shows a scam-detector.com page that calls the site suspicious (18.6/100, "domain age: less than a month"; its own page says "Domain Creation Date: Not Found"). The About and Contact pages, the footer links and the Organization / WebSite graph already existed; this adds the parts a reader checking the site looks for.

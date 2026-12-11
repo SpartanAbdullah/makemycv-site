@@ -103,14 +103,14 @@ export default function AboutPage() {
           </div>
 
           {/* Visible counterpart to the Organization node in lib/seo-schema.ts
-              (foundingDate, address, areaServed, email). House rule: schema
+              (address, areaServed, email). House rule: schema
               mirrors on-page content — if you change one, change both. These
               facts also state, in plain text, that this is the Dubai-based
               MakeMyCV.ae and not a similarly-named operator elsewhere. */}
           <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-8 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-semibold text-ink">Founded</dt>
-              <dd className="mt-1 text-muted">2026</dd>
+              <dt className="font-semibold text-ink">Domain registered</dt>
+              <dd className="mt-1 text-muted">March 2025</dd>
             </div>
             <div>
               <dt className="font-semibold text-ink">Based in</dt>
