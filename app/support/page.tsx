@@ -153,8 +153,8 @@ export default function SupportPage() {
               className="h-[120px] w-[120px] rounded-3xl"
             />
             <div>
-              <p className="text-xl font-semibold text-ink">The MakeMyCV team</p>
-              <p className="mt-1 text-sm text-muted">Dubai, UAE</p>
+              <p className="text-xl font-semibold text-ink">MakeMyCV</p>
+              <p className="mt-1 text-sm text-muted">A solo developer · Dubai, UAE</p>
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -180,7 +180,7 @@ export default function SupportPage() {
               </p>
             </div>
             <p className="mt-7 font-mono text-[13px] font-medium text-gold-deep">
-              &mdash; The MakeMyCV team, Dubai
+              &mdash; The developer of MakeMyCV, Dubai
             </p>
           </div>
         </div>

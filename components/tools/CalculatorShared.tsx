@@ -18,7 +18,7 @@ export function TrustBadge() {
   return (
     <p className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-accent/20 bg-accent-soft px-4 py-1.5 text-[13px] font-medium text-accent-deep">
       <ShieldCheck size={14} className="shrink-0" />
-      No sign-up · No email · No ads · Nothing stored
+      No sign-up · No email · No ads · Your inputs aren&apos;t stored
     </p>
   );
 }
