@@ -120,7 +120,7 @@ const webAppSchema = {
     "Last working day computed from your notice start date",
     "Optional handover, gratitude and settlement-confirmation paragraphs",
     "Copy the finished letter or download it as an A4 PDF",
-    "Runs entirely in the browser — nothing stored",
+    "Runs entirely in the browser — your inputs aren't stored",
     "No sign-up",
   ],
 };

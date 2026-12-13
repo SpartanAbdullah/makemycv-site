@@ -364,7 +364,7 @@ export default function PrivacyPage() {
               makemycv.ae after we have read it. Nothing is published
               automatically, and you can ask us to remove a quote at any time.
               A line typed without the tick, or after a lower rating, is read
-              only by our team and is never shown.
+              only by us and is never shown.
             </p>
           </Section>
 

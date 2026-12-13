@@ -7,7 +7,7 @@ import { BlogIndexClient, type CardPost } from '@/components/blog/BlogIndexClien
 export const metadata = buildPageMetadata({
   title: 'UAE CV & Career Advice',
   description:
-    'Expert CV writing tips, ATS guides, and UAE job market advice from the team at MakeMyCV.ae. Free resources for Dubai and Gulf job seekers.',
+    'Expert CV writing tips, ATS guides, and UAE job market advice from MakeMyCV.ae. Free resources for Dubai and Gulf job seekers.',
   path: '/blog',
   keywords: ['cv tips uae', 'dubai cv format', 'ats cv guide', 'uae job market', 'cv writing advice dubai'],
 })
@@ -64,7 +64,7 @@ export default function BlogPage() {
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-[1.56] text-muted">
             Practical, ATS-focused advice for job seekers in Dubai, Abu Dhabi and
-            across the GCC — written by the MakeMyCV team. Free, no sign-up.
+            across the GCC — written by MakeMyCV. Free, no sign-up.
           </p>
         </div>
       </section>

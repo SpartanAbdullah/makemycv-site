@@ -6,6 +6,21 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-13 14:30] Wording honesty: sample CV, notice calculator line, "inputs aren't stored", solo developer
+
+**Goal:** owner's approval of 13 Dec to pull the wording-only fixes from the trust-bug report forward. Copy only: no title, description or H1 of the home page, no calculator logic, no URL parameter, no analytics change.
+**Files:**
+- edited: `components/home/CvPhotoCard.tsx` — the sample CV's employer is "NoorRide (sample company)" (was Careem), and the sheet carries the line "Sample CV · fictional person, company and figures"; the read-out label says the same.
+- edited: `app/notice-period-calculator/page.tsx` — the link to the letter generator no longer says "with this notice period built in" (nothing is carried over); it says the notice period is entered there.
+- edited: `components/tools/CalculatorShared.tsx`, `app/resignation-letter-generator/page.tsx` — "Your inputs aren't stored" (was "Nothing stored"): analytics record the visit by default outside the EU, UK and Switzerland, the typed figures are not kept.
+- edited: `app/support/page.tsx`, `app/thanks/page.tsx`, `components/KarakPicker.tsx`, `app/privacy/page.tsx`, `app/blog/page.tsx`, `app/contact/page.tsx` — "the MakeMyCV team" gives way to MakeMyCV / the developer, as the About page and the footer say.
+**Notes / risks / follow-up:**
+- Not changed, for the owner: the blog byline "MakeMyCV Team" (32 posts, the `/author/makemycv-team` page and its address, the author node in `lib/seo-schema.ts`, two "Written by the MakeMyCV Team" lines in posts). Renaming it changes an address and markup, which is more than wording.
+- Not changed: "American University of Sharjah" on the sample CV, and the real employers named in example text elsewhere (ADNOC, Emaar).
+- Checks: typecheck, lint at 2, `npm test`, `npm run build`, the home page card at 1280px and 375px.
+**Suggested commit:** fix(copy): fictional sample employer, honest calculator and badge wording, one identity
+
+
 ## [2026-12-11 17:10] About page: "Domain registered: March 2025" replaces "Founded 2026"; no founding date in the markup
 
 **Goal:** owner's instruction of 11 Dec, after the registrar's certificate showed the domain was registered on 16 Mar 2025. The page and the Organization node said "Founded 2026", which nothing on record supports.

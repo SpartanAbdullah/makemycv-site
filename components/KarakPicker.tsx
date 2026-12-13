@@ -265,7 +265,7 @@ export function KarakPicker({ context = "support-page" }: { context?: string }) 
 
       <p className="mt-5 border-t border-line pt-4 text-center text-xs leading-relaxed text-muted">
         Ko-fi accepts cards without a PayPal account; tips go directly to
-        the team. No pressure either way &mdash; the tool stays free.
+        the developer. No pressure either way &mdash; the tool stays free.
       </p>
     </div>
   );
