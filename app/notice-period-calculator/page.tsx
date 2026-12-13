@@ -201,8 +201,8 @@ export default function NoticePeriodCalculatorPage() {
           >
             <span className="text-sm leading-relaxed text-ink-2">
               <strong className="text-ink">Resigning?</strong> Generate a
-              labour-law-compliant resignation letter with this notice period
-              built in — free, in your browser.
+              labour-law-compliant resignation letter next — free, in your
+              browser. You enter the notice period there.
             </span>
             <ArrowRight
               size={18}

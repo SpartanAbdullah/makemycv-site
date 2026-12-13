@@ -15,7 +15,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata = buildPageMetadata({
   title: "Contact Us",
   description:
-    "Get in touch with the MakeMyCV team for questions, feedback, or partnership inquiries.",
+    "Get in touch with MakeMyCV for questions, feedback, or partnership inquiries.",
   path: "/contact",
 });
 

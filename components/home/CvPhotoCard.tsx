@@ -16,7 +16,7 @@ export function CvPhotoCard() {
     <div
       className="relative"
       role="img"
-      aria-label="Sample UAE-format CV — photo, visa status, nationality and availability fields, ATS-friendly layout"
+      aria-label="Sample UAE-format CV with a fictional person, company and figures — photo, visa status, nationality and availability fields, ATS-friendly layout"
     >
       {/* Stacked sheets behind — document depth. */}
       <div
@@ -30,6 +30,10 @@ export function CvPhotoCard() {
 
       {/* The document itself. */}
       <div className="relative rounded-md border border-line bg-sheet p-6 shadow-sheet md:p-8">
+        {/* The person, the employer and every figure below are made up. */}
+        <p className="mb-3 text-center text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted">
+          Sample CV · fictional person, company and figures
+        </p>
         {/* Header — centered, photo-first: the UAE format. */}
         <div className="flex flex-col items-center border-b border-line pb-5 text-center">
           <div className="h-20 w-20 overflow-hidden rounded-full ring-2 ring-accent/25 ring-offset-2 ring-offset-sheet md:h-24 md:w-24">
@@ -89,7 +93,7 @@ export function CvPhotoCard() {
                 2021 – Present
               </p>
             </div>
-            <p className="text-xs text-muted md:text-[13px]">Careem · Dubai, UAE</p>
+            <p className="text-xs text-muted md:text-[13px]">NoorRide (sample company) · Dubai, UAE</p>
             <ul className="mt-2 space-y-1 text-xs leading-snug text-ink-2 md:text-[13px]">
               <li>
                 · Scaled GCC campaigns to{" "}
