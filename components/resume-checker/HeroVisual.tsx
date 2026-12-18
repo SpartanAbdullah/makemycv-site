@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-// Animated score preview. Counter ticks from 0 → 87 each mount,
+// Animated score preview. Counter ticks from 0 → 82 each mount,
 // and the arc / number colour shifts red → amber → green to make
 // the diagnostic feel live and authentic.
 export function HeroVisual() {
-  const targetScore = 87;
+  // The one sample score: the app's example report shows the same number
+  // and word (lib/resumeChecker/sample.ts in makemycv-app). Change both.
+  const targetScore = 82;
   const [score, setScore] = useState(0);
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export function HeroVisual() {
     //
     // It also has to stay inside the effect rather than becoming a lazy
     // useState initialiser: this component is server-rendered, matchMedia does
-    // not exist there, and seeding 87 on the client while the server emitted 0
+    // not exist there, and seeding 82 on the client while the server emitted 0
     // would be a hydration mismatch.
     const duration = prefersReduced ? 0 : 1800;
     const start = Date.now();
@@ -38,13 +40,15 @@ export function HeroVisual() {
   const circumference = 2 * Math.PI * 80;
   const dash = (score / 100) * circumference;
 
-  // Colour tiers — red (low), amber (medium), green (high).
+  // Colour tiers — red (low), amber (medium), green (high). The words and
+  // cut points are the app's (GRADE_CHIP_LABELS, 40 / 65 / 85): a real 82
+  // reads "Strong" in the report and in the builder, so it does here.
   const tier =
-    score < 50
-      ? { stroke: "#DC2626", text: "#B91C1C", chipBg: "bg-rose-50", chipText: "text-rose-700", chipDot: "bg-rose-500", label: "Needs work" }
-      : score < 75
+    score < 40
+      ? { stroke: "#DC2626", text: "#B91C1C", chipBg: "bg-rose-50", chipText: "text-rose-700", chipDot: "bg-rose-500", label: "Getting started" }
+      : score < 65
         ? { stroke: "#D97706", text: "#B45309", chipBg: "bg-amber-50", chipText: "text-amber-700", chipDot: "bg-amber-500", label: "Almost there" }
-        : { stroke: "#059669", text: "#047857", chipBg: "bg-emerald-50", chipText: "text-emerald-700", chipDot: "bg-emerald-500", label: "Good" };
+        : { stroke: "#059669", text: "#047857", chipBg: "bg-emerald-50", chipText: "text-emerald-700", chipDot: "bg-emerald-500", label: score < 85 ? "Strong" : "Excellent" };
 
   const categories = [
     { label: "Content", value: 92, tone: "#059669" },

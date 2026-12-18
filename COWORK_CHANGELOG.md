@@ -6,6 +6,18 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-18 19:45] Checker page: buttons go to the upload box; the sample score matches the app (DRAFT, held with app checker 3A)
+
+**Goal:** owner + Muse brief of 18 Dec (checker 3A): one sample score, and no second landing page between this page's button and the upload. Released together with the app's `checker-3a` branch, after the owner's approval; not before.
+**Files:**
+- edited: `app/resume-checker/page.tsx`, `components/resume-checker/FilterProblem.tsx`, `FinalCTA.tsx`, `PricingClarity.tsx`, `WhatWeCheck.tsx` — the five "check my CV" buttons link to `https://app.makemycv.ae/resume-checker#resume-checker-dropzone`. The structured data keeps the plain address.
+- edited: `components/resume-checker/HeroVisual.tsx` — the sample counts to 82 and reads "Strong" (was 87 "Good"); the words and cut points while it counts are the app's (Getting started below 40, Almost there below 65, Strong below 85, Excellent).
+**Notes / risks / follow-up:**
+- The fragment works on the app today (the box has that id); the app branch adds a small top margin for it. Analytics drop fragments, so no report changes.
+- The four category bars in the hero card (92 / 88 / 79 / 90) are unchanged: decorative, and the report's new groups are a wording decision for this page.
+- The page still says "44 checks" where it reads the app's checklist; the new report groups them into 23 rows. Copy for the owner.
+**Suggested commit:** fix(checker): link straight to the upload box; one sample score
+
 ## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
 
 **Goal:** the app's Step 1 experiment 1B (app PR #82, 18 Dec) adds `email_present` (`yes` / `no`) to `cv_export`. The key list in `lib/analytics.ts` is kept the same in both repos, so the key is added here too.
