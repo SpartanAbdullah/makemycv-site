@@ -6,6 +6,15 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
+
+**Goal:** the app's Step 1 experiment 1B (app PR #82, 18 Dec) adds `email_present` (`yes` / `no`) to `cv_export`. The key list in `lib/analytics.ts` is kept the same in both repos, so the key is added here too.
+**Files:**
+- edited: `lib/analytics.ts` (`PARAM_KEYS` gains `email_present`).
+**Notes / risks / follow-up:**
+- This site never sends the key. The only effect is that `track()` resets it, like the other app-only keys on the list. No page, copy or tag changes.
+**Suggested commit:** chore(analytics): add email_present to the shared key list
+
 ## [2026-12-13 14:30] Wording honesty: sample CV, notice calculator line, "inputs aren't stored", solo developer
 
 **Goal:** owner's approval of 13 Dec to pull the wording-only fixes from the trust-bug report forward. Copy only: no title, description or H1 of the home page, no calculator logic, no URL parameter, no analytics change.
