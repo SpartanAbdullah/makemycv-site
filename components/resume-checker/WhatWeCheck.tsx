@@ -133,7 +133,7 @@ export function WhatWeCheck() {
             </p>
           </div>
           <Button
-            href="https://app.makemycv.ae/resume-checker"
+            href="https://app.makemycv.ae/resume-checker#resume-checker-dropzone"
             size="lg"
             withArrow
             data-event="cta_click"
