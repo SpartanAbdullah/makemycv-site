@@ -1,4 +1,6 @@
-import Link from "next/link";
+import Link from "next/link";
+import { BuildOrCheck } from "@/components/seo/BuildOrCheck";
+import { CopyLineButton } from "@/components/ui/CopyLineButton";
 import { ArrowRight, FileCheck2, ScanSearch, X, Check } from "lucide-react";
 import { buildPageMetadata, APP_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -207,6 +209,7 @@ export default function CvExamplesUaePage() {
                     <p className="mt-3 text-[15px] leading-relaxed text-ink">
                       &ldquo;{s.strong}&rdquo;
                     </p>
+                    <CopyLineButton text={s.strong} />
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -216,6 +219,13 @@ export default function CvExamplesUaePage() {
               </article>
             ))}
           </div>
+
+          {/* Mid-page, after the six rewrites (6A): build and check at the
+              same weight. The two cards at the foot of the page stay. */}
+          <BuildOrCheck
+            idPrefix="cv_examples_mid"
+            heading="Write yours, or check the CV you have."
+          />
         </div>
       </section>
 

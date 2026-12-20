@@ -6,6 +6,23 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-20 21:00] Free tools 6A: one tool list, build and check at the same weight, copy buttons on example bullets
+
+**Goal:** owner + Muse brief of 20 Dec (Part A, www only). 354 sessions landed on the free tools in the audit window and none exported. No builder, analytics-event or title change.
+**Files:**
+- new: `lib/tools.ts` (the ten free tools, once), `components/seo/BuildOrCheck.tsx` (the build and check buttons as one pair, and the pair in a card), `components/ui/CopyLineButton.tsx`, `scripts/check-tool-inventory.ts` (`npm run test:tools`, part of `npm test`).
+- edited: `components/Footer.tsx` and `components/seo/CareerToolLinks.tsx` read `lib/tools.ts`: the footer gains JD Match, the strip gains Cover Letter and UAE Job Ads Study, and "ATS Checker" in the footer is "ATS CV Checker" like everywhere else.
+- edited: `components/tools/CalculatorShared.tsx` — under each calculator's result and the resignation letter, "Build my CV" and "Check my CV" are the same button side by side (the checker was not offered there before); the guide link stays under them.
+- edited: `app/cv-examples-uae/page.tsx` (mid-page card after the six rewrites; a copy button on each strong bullet), `app/cv-examples-uae/[role]/page.tsx` (copy buttons), `app/uae-job-ads-study/page.tsx` (the pair in place of "Build your CV free" + JD Match; JD Match is the link under it), `lib/mdx.tsx` + `content/blog/ats-cv-checklist-uae.mdx` (`<BuildOrCheck />` after item 5).
+**Notes / risks / follow-up:**
+- **Cover letter (item 2 of the brief) is not in this release.** The cover letter page is in the app, and it already shows "Your CV is empty on this device … Build my CV" when the CV is empty. Making that clearer is an app change, so it is on the held 6B branch, not here.
+- **Copy buttons.** The strong bullets are illustrations with figures that belong to nobody, so the button answers "Copied" with "Now replace the figures with your own." every time. The text is not sent anywhere.
+- **Tracking uses what exists.** No new event or parameter. New `cta_id` values on `cta_click`: `<tool>_result_check_cv`, `study_check_cv`, `cv_examples_mid_build_cv` / `_check_cv`, `ats_checklist_mid_build_cv` / `_check_cv`, and `<page>_tools_cover_letter` on the strip. The calculators' check button also sends `free_tool_cta_click` with `cta: check`, a value that was already on the list. Existing ids are kept (`<tool>_result_build_cv`, `study_build_cv`).
+- The calculators' build button reads "Build my CV" (was "Build my UAE CV — free"); "Free, no sign-up" is still in the sentence above it.
+- `content/blog/ats-cv-checklist-uae.mdx` gained one component line and no wording, so `dateModified` is not set. The `seo-reviewer` subagent was not available in this session and was not run on it.
+- "40+ UAE-tuned checks" in the strip's checker line is unchanged (see the 3A draft PR's note).
+**Suggested commit:** feat(tools): one tool list for footer and strip; build and check at equal weight; copy buttons on example bullets
+
 ## [2026-12-20 15:30] Home page: title and description lead with the search and the free download
 
 **Goal:** owner + Muse brief of 20 Dec. In the UAE the home page is shown as often and in the same place for its "format" searches and is clicked half as much. Home page only; every other page's title waits 2 to 4 weeks so each change can be read by itself.
