@@ -61,7 +61,11 @@ export const metadata = buildPageMetadata({
  *   in the project AND data-clarity-mask on <body>; loaded only with
  *   analytics consent (EU/UK/CH: after Accept); never on an ATS report page
  *   or an address with an id in it; cookies _clck (1 year) and _clsk (1 day)
- *   only after consent; ad consent always denied. If any of those change,
+ *   are set whenever Clarity runs: after Accept in the EU/UK/CH, and from the
+ *   first page elsewhere (seen on production, 20 Dec 2026: _clck on
+ *   .makemycv.ae before any choice from a UAE address; opting out removed
+ *   it). The paragraph said "with your consent" until then, which was only
+ *   true of the EU/UK/CH. Ad consent always denied. If any of those change,
  *   the Clarity paragraph under "Analytics & cookies" becomes false. The
  *   site cannot see whether the app has Clarity on: remove the variable in
  *   both projects, and this paragraph, in one release.
@@ -70,10 +74,16 @@ export const metadata = buildPageMetadata({
  *   request bodies stripped in beforeSend, and session replay hard-disabled
  *   (replaysSessionSampleRate / replaysOnErrorSampleRate both 0). If any of
  *   those change, the "Error monitoring" section below becomes false.
+ * - AI cost log (app lib/server/aiUsage.ts, table ai_usage in Supabase EU,
+ *   live since 2026-12-11): one row per request to the AI provider with the
+ *   feature's label, the model, token counts, outcome, a duration band and an
+ *   estimated cost. No text, no IP address, no user/session/request id. Rows
+ *   older than 12 months are deleted by the app. A new column there changes
+ *   the paragraph under "AI features".
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "11 December 2026";
+const LAST_UPDATED = "20 December 2026";
 
 function Section({
   title,
@@ -232,6 +242,15 @@ export default function PrivacyPage() {
               Your IP is held briefly in short-lived storage for that counting
               and is not used to build any profile of you.
             </p>
+            <p>
+              To know what the AI features cost us, we keep one anonymous
+              line for each request to the AI provider: which feature it was,
+              which AI model, how much text went in and came out (as a count,
+              not the text), whether it worked, roughly how long it took and
+              an estimated cost. That line holds none of your text, no IP
+              address and nothing that identifies you or your visit, so it
+              cannot be linked to you. Each line is deleted after 12 months.
+            </p>
           </Section>
 
           <Section title="ATS checker reports">
@@ -321,9 +340,10 @@ export default function PrivacyPage() {
               Clarity does not receive your CV content, and images are left
               out. Clarity is not loaded on an ATS report page. It follows the
               same choice as Google Analytics: in the EU, UK and Switzerland
-              it is not loaded until you press Accept, and opting out stops
-              it and removes its cookies. With your consent Clarity sets two
-              cookies on makemycv.ae (<code>_clck</code>, one year, and{" "}
+              it is not loaded until you press Accept; elsewhere it runs from
+              your first page until you opt out. Opting out stops it and
+              removes its cookies. While it runs, Clarity sets two cookies on
+              makemycv.ae (<code>_clck</code>, one year, and{" "}
               <code>_clsk</code>, one day) so that the pages of one visit
               belong together. We do not use Clarity for advertising and we
               do not let it link visits to an advertising profile.
@@ -394,8 +414,8 @@ export default function PrivacyPage() {
               Google (analytics), Microsoft (Clarity: masked session
               recordings), Formspree (contact form delivery), Anthropic
               (AI processing), Sentry (error monitoring), Supabase (ratings, the
-              email list, and accounts with their saved applications, stored in
-              the European Union), Resend (sending the emails you asked for,
+              email list, the anonymous AI cost lines, and accounts with their
+              saved applications, stored in the European Union), Resend (sending the emails you asked for,
               including sign-in codes), and Ko-fi/PayPal (tips). Some of these
               providers process data in the United States or Europe. We do not
               sell or rent personal data to anyone.
