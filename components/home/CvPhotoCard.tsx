@@ -16,7 +16,7 @@ export function CvPhotoCard() {
     <div
       className="relative"
       role="img"
-      aria-label="Sample UAE-format CV with a fictional person, company and figures — photo, visa status, nationality and availability fields, ATS-safe layout"
+      aria-label="Sample UAE-format CV with a fictional person, company, university and figures — photo, visa status, nationality and availability fields, ATS-safe layout"
     >
       {/* Stacked sheets behind — document depth. */}
       <div
@@ -32,7 +32,7 @@ export function CvPhotoCard() {
       <div className="relative rounded-md border border-line bg-sheet p-6 shadow-sheet md:p-8">
         {/* The person, the employer and every figure below are made up. */}
         <p className="mb-3 text-center text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted">
-          Sample CV · fictional person, company and figures
+          Sample CV · fictional person, company, university and figures
         </p>
         {/* Header — centered, photo-first: the UAE format. */}
         <div className="flex flex-col items-center border-b border-line pb-5 text-center">
@@ -93,7 +93,7 @@ export function CvPhotoCard() {
                 2021 – Present
               </p>
             </div>
-            <p className="text-xs text-muted md:text-[13px]">NoorRide (sample company) · Dubai, UAE</p>
+            <p className="text-xs text-muted md:text-[13px]">NasimRide (sample company) · Dubai, UAE</p>
             <ul className="mt-2 space-y-1 text-xs leading-snug text-ink-2 md:text-[13px]">
               <li>
                 · Scaled GCC campaigns to{" "}
@@ -121,7 +121,7 @@ export function CvPhotoCard() {
             <p className="shrink-0 text-[11px] text-muted md:text-xs">2016</p>
           </div>
           <p className="text-xs text-muted md:text-[13px]">
-            American University of Sharjah
+            Sidra Valley University (sample)
           </p>
         </div>
 

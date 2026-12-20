@@ -63,8 +63,8 @@ const sectors = [
     role: "Maintenance Planner",
     weak: "Involved in maintenance activities at the plant.",
     strong:
-      "Planned shutdown maintenance for three gas-processing trains on an ADNOC-contracted site, delivering the turnaround four days early with zero LTI.",
-    why: "Scope (three trains), client context (ADNOC), schedule performance and the safety metric the industry actually uses (LTI).",
+      "Planned shutdown maintenance for three gas-processing trains on a national oil company's contracted site, delivering the turnaround four days early with zero LTI.",
+    why: "Scope (three trains), client context (said without naming the client here), schedule performance and the safety metric the industry actually uses (LTI).",
   },
   {
     name: "Sales & Retail",

@@ -227,6 +227,11 @@ export function TemplateShowcase() {
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
+      {/* Sample labelling (2026-12-21), as on /templates. */}
+      <p className="mt-6 text-center text-xs text-muted" data-testid="sample-note">
+        The CVs in these previews are samples. The people, employers,
+        universities and figures in them are made up.
+      </p>
     </section>
   );
 }
