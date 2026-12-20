@@ -81,6 +81,10 @@ export const PARAM_KEYS = [
   // container is shared, and a key that is not reset rides along).
   "score_band", "match_band", "entry_path", "action", "field_group", "fix_type", "helper",
   "export_count_bucket", "tool_name", "cta",
+  // cv_export in the app (Step 1 experiment 1B, 2026-12-18): yes | no,
+  // whether the exported CV has a usable email. Never the address. Not sent
+  // from this site; listed so the two lists stay one list.
+  "email_present",
 ] as const;
 const PARAM_RESET: Record<(typeof PARAM_KEYS)[number], undefined> = Object.fromEntries(
   PARAM_KEYS.map((k) => [k, undefined]),

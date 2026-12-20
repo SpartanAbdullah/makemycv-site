@@ -108,6 +108,40 @@ const nextConfig: NextConfig = {
         destination: '/blog/uae-cv-mistakes',
         permanent: true,
       },
+      // App paths guessed on the marketing host (2026-12-20). The builder and
+      // its tools live on app.makemycv.ae; the same path on www was a 404, and
+      // /builder is the address a person or an AI assistant naturally guesses.
+      // Only paths that 404 here are listed: /resume-checker, /jd-match and
+      // /templates serve their own pages on www and must stay as they are.
+      // Next keeps the query string on a redirect, so utm parameters survive.
+      {
+        source: '/builder',
+        destination: 'https://app.makemycv.ae/builder',
+        permanent: true,
+      },
+      {
+        source: '/preview/:templateId',
+        destination: 'https://app.makemycv.ae/preview/:templateId',
+        permanent: true,
+      },
+      {
+        source: '/resume-checker/report/:reportId',
+        destination: 'https://app.makemycv.ae/resume-checker/report/:reportId',
+        permanent: true,
+      },
+      // Temporary on purpose: a marketing page could one day live at either
+      // address, and a browser must not have cached a permanent redirect away
+      // from it.
+      {
+        source: '/cover-letter',
+        destination: 'https://app.makemycv.ae/cover-letter',
+        permanent: false,
+      },
+      {
+        source: '/linkedin-message',
+        destination: 'https://app.makemycv.ae/linkedin-message',
+        permanent: false,
+      },
     ];
   },
 };

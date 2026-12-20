@@ -6,7 +6,28 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [2026-12-13 13:05] Wording honesty: sample CV, notice calculator line, "inputs aren't stored", solo developer
+## [2026-12-20 13:00] Redirects: app paths guessed on www go to the app
+
+**Goal:** owner's brief of 20 Dec. `www.makemycv.ae/builder` (and `makemycv.ae/builder`, which lands on www first) showed "Page not found". The builder lives on `app.makemycv.ae`, and `/builder` is the address a person or an AI assistant guesses or shares.
+**Files:**
+- edited: `next.config.ts` — five entries in `redirects()`: `/builder`, `/preview/:templateId` and `/resume-checker/report/:reportId` permanently (308) to the same path on `app.makemycv.ae`; `/cover-letter` and `/linkedin-message` temporarily (307), so a marketing page can still be built at either address later.
+**Notes / risks / follow-up:**
+- Checked on production before the change (20 Dec): those five returned 404 on www and 200 on the app. `/resume-checker`, `/jd-match` and `/templates` serve their own pages on www and are untouched. `/account`, `/pack` and `/tailor` are 404 on both hosts and are left alone.
+- The query string is kept (Next does this for redirects), so `?utm_source=…` reaches the app.
+- Not changed: `/resume-checker/report` with no id (Google logged `/resume-checker/report/` as a 404 on 11 Dec). It is a 404 on the app too, so it is not a guessed app path; its source link is still to be found.
+- No page, copy, analytics or consent change. Annotate the deploy time: visits that used to dead-end now reach the builder.
+**Suggested commit:** fix(redirects): send guessed app paths on www to app.makemycv.ae
+
+## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
+
+**Goal:** the app's Step 1 experiment 1B (app PR #82, 18 Dec) adds `email_present` (`yes` / `no`) to `cv_export`. The key list in `lib/analytics.ts` is kept the same in both repos, so the key is added here too.
+**Files:**
+- edited: `lib/analytics.ts` (`PARAM_KEYS` gains `email_present`).
+**Notes / risks / follow-up:**
+- This site never sends the key. The only effect is that `track()` resets it, like the other app-only keys on the list. No page, copy or tag changes.
+**Suggested commit:** chore(analytics): add email_present to the shared key list
+
+## [2026-12-13 14:30] Wording honesty: sample CV, notice calculator line, "inputs aren't stored", solo developer
 
 **Goal:** owner's approval of 13 Dec to pull the wording-only fixes from the trust-bug report forward. Copy only: no title, description or H1 of the home page, no calculator logic, no URL parameter, no analytics change.
 **Files:**
