@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";
+import { CopyLineButton } from "@/components/ui/CopyLineButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight, ScanSearch, X } from "lucide-react";
@@ -171,6 +172,7 @@ export default async function RoleCvExamplePage({ params }: Props) {
                     <p className="mt-2 text-[15px] leading-relaxed text-ink">
                       &ldquo;{b.strong}&rdquo;
                     </p>
+                    <CopyLineButton text={b.strong} />
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">

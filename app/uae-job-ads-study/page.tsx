@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, Download, FileCheck2, SearchCheck } from "lucide-react";
+import Link from "next/link";
+import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
+import { ArrowRight, Download, SearchCheck } from "lucide-react";
 import {
-  APP_URL,
   ORGANIZATION_ID,
   SITE_NAME,
   SITE_URL,
@@ -322,24 +322,17 @@ export default function UaeJobAdsStudyPage() {
               no ad in our sample asked for them.
             </li>
           </ul>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-white shadow-float transition hover:bg-accent-deep"
-              data-event="cta_click"
-              data-cta-id="study_build_cv"
-              data-cta-location="study_cv_tips"
-            >
-              <FileCheck2 size={18} /> Build your CV free
-            </a>
-            <Link
-              href="/jd-match"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-sheet px-6 py-3 font-semibold text-ink transition hover:border-accent"
-            >
-              Check your CV against a job ad <ArrowRight size={16} />
-            </Link>
+          {/* Build and check at the same weight (6A, 2026-12-20). The build
+              button keeps its id (`study_build_cv`); JD Match, which was the
+              second button, is the link under the pair. */}
+          <div className="mt-10">
+            <BuildOrCheckButtons idPrefix="study" location="study_cv_tips" />
+            <p className="mt-4 text-[15px] text-ink-2">
+              Applying to one job in particular?{" "}
+              <Link href="/jd-match" className="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+                Check your CV against the job ad <ArrowRight size={15} />
+              </Link>
+            </p>
           </div>
         </div>
       </section>
