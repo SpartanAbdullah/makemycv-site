@@ -5,6 +5,7 @@ import * as runtime from "react/jsx-runtime";
 import { useMemo, type ComponentPropsWithoutRef } from "react";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
 import { inlineCtaAttrs } from "@/lib/inline-cta";
+import { BuildOrCheck } from "@/components/seo/BuildOrCheck";
 
 function useMDXComponent(code: string) {
   return useMemo(() => {
@@ -50,7 +51,10 @@ export function HumanReviewNote() {
   );
 }
 
-const components = { a: TrackedLink, HumanReviewNote };
+/* `<BuildOrCheck />` in an article: the build and check buttons at the same
+   weight, mid-content (6A, 2026-12-20). The words are fixed in the component;
+   a post only says where the card goes. */
+const components = { a: TrackedLink, HumanReviewNote, BuildOrCheck };
 
 export function MDXContent({ code }: { code: string }) {
   const Component = useMDXComponent(code);
