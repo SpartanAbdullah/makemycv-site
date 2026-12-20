@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
-import { APP_URL } from "@/lib/seo";
-import { freeToolCtaAttrs } from "@/lib/inline-cta";
+import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
 
 /**
  * Shared server-rendered blocks for the three calculators, built from the
@@ -67,20 +66,14 @@ export function NextRoleCta({ tool }: { tool: CalculatorTool }) {
     <div className="mt-6 rounded-2xl border border-accent/20 bg-accent-soft p-5 md:p-6">
       <p className="font-display text-lg font-bold text-ink">{copy.heading}</p>
       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{copy.body}</p>
+      {/* Build and check at the same weight (6A, 2026-12-20): the checker
+          was not offered here at all, and someone who already has a CV has
+          no use for "build". The build button keeps its cta id
+          (`<tool>_result_build_cv`); the check button is `<tool>_result_check_cv`. */}
+      <div className="mt-4">
+        <BuildOrCheckButtons idPrefix={`${tool}_result`} location="calculator_result" tool={tool} />
+      </div>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a
-          href={APP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-px hover:shadow-cta-hover hover:brightness-[1.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          {...freeToolCtaAttrs(tool, "build", {
-            id: `${tool}_result_build_cv`,
-            location: "calculator_result",
-          })}
-        >
-          Build my UAE CV &mdash; free
-          <ArrowRight size={14} aria-hidden="true" />
-        </a>
         <Link
           href="/blog/uae-cv-mistakes"
           className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"

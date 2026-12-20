@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FREE_TOOLS } from "@/lib/tools";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { Heart, MapPin } from "lucide-react";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
@@ -38,17 +39,13 @@ const pageLinks = [
 /* `ctaId` marks the tool links the GA4 `cta_click` report follows; the
    delegated [data-event] dispatcher in app/layout.tsx reads the data-*
    attributes (GA4 audit §8, 2026-10-31). */
-const toolLinks: { href: string; label: string; ctaId?: string }[] = [
-  { href: "/free-cv-maker-dubai", label: "Free CV Maker Dubai" },
-  { href: "/resume-checker", label: "ATS Checker", ctaId: "footer_ats_checker" },
-  { href: "https://app.makemycv.ae/cover-letter", label: "Cover Letter", ctaId: "footer_cover_letter" },
-  { href: "/gratuity-calculator", label: "Gratuity Calculator" },
-  { href: "/notice-period-calculator", label: "Notice Period Calculator" },
-  { href: "/annual-leave-calculator", label: "Annual Leave Calculator" },
-  { href: "/resignation-letter-generator", label: "Resignation Letter Generator" },
-  { href: "/cv-examples-uae", label: "UAE CV Examples" },
-  { href: "/uae-job-ads-study", label: "UAE Job Ads Study" },
-];
+/* The same ten tools, under the same names, as the "More free UAE career
+   tools" strip: both read lib/tools.ts (6A, 2026-12-20). */
+const toolLinks: { href: string; label: string; ctaId?: string }[] = FREE_TOOLS.map((t) => ({
+  href: t.href,
+  label: t.title,
+  ctaId: t.footerCtaId,
+}));
 
 export const Footer = () => (
   <footer className="border-t border-white/10 bg-ink text-white">

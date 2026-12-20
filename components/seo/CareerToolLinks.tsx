@@ -11,7 +11,11 @@ import {
   FileSignature,
   FileText,
   Highlighter,
+  Mail,
+  BarChart3,
+  type LucideIcon,
 } from "lucide-react";
+import { FREE_TOOLS, type FreeToolEntry } from "@/lib/tools";
 
 /**
  * E3/B2 — compact internal-linking strip: the free UAE career tools,
@@ -21,56 +25,23 @@ import {
  * itself — /resume-checker promotes JD Match and vice-versa (B2: two focused
  * URLs, tightly hub-linked, instead of surrendering one to a canonical).
  */
-const tools = [
-  {
-    href: "/free-cv-maker-dubai",
-    icon: FileText,
-    title: "Free CV Maker for Dubai",
-    blurb: "UAE-format CV, 14 templates, no sign-up.",
-  },
-  {
-    href: "/resume-checker",
-    icon: FileSearch,
-    title: "ATS CV Checker",
-    blurb: "40+ UAE-tuned checks in about a minute.",
-  },
-  {
-    href: "/jd-match",
-    icon: Highlighter,
-    title: "JD Match",
-    blurb: "Match your CV to any UAE job ad.",
-  },
-  {
-    href: "/cv-examples-uae",
-    icon: ScanSearch,
-    title: "UAE CV Examples",
-    blurb: "Weak vs strong bullets, six sectors.",
-  },
-  {
-    href: "/gratuity-calculator",
-    icon: Banknote,
-    title: "Gratuity Calculator",
-    blurb: "Your end-of-service benefit.",
-  },
-  {
-    href: "/notice-period-calculator",
-    icon: Timer,
-    title: "Notice Period Calculator",
-    blurb: "Notice days and pay in lieu.",
-  },
-  {
-    href: "/annual-leave-calculator",
-    icon: CalendarDays,
-    title: "Annual Leave Calculator",
-    blurb: "Entitlement and unused-leave payout.",
-  },
-  {
-    href: "/resignation-letter-generator",
-    icon: FileSignature,
-    title: "Resignation Letter Generator",
-    blurb: "A compliant letter in under a minute.",
-  },
-];
+/* The list itself is lib/tools.ts, shared with the footer so the two can
+   never show different tools again (6A, 2026-12-20). Only the icons live
+   here. */
+const ICONS: Record<FreeToolEntry["id"], LucideIcon> = {
+  cv_maker_dubai: FileText,
+  checker: FileSearch,
+  jd_match: Highlighter,
+  cover_letter: Mail,
+  examples: ScanSearch,
+  study: BarChart3,
+  gratuity: Banknote,
+  notice: Timer,
+  leave: CalendarDays,
+  resignation: FileSignature,
+};
+
+const tools = FREE_TOOLS.map((t) => ({ ...t, icon: ICONS[t.id] }));
 
 /**
  * `ctaIdPrefix` opts a page into `cta_click` tracking on the cards (the
@@ -99,9 +70,9 @@ export function CareerToolLinks({
         }
       : {};
   };
-  // On tool pages 6 cards render (3/3 at lg); the homepage shows all 7,
-  // where 4 columns give 4/3 instead of an orphaned 3/3/1.
-  const lgCols = visible.length >= 7 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  // Nine cards on a tool page (3/3/3 at lg); the home page shows all ten,
+  // where four columns give 4/4/2.
+  const lgCols = visible.length >= 10 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   return (
     <section id="free-tools" className="scroll-mt-24 bg-paper-2 py-14 md:py-16">
       <div className="mx-auto max-w-6xl px-6">
