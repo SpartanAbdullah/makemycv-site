@@ -57,12 +57,27 @@ const homeAiAnswer = {
    That mattered: this is the one page Google must resolve for the navigational
    query "makemycv", which we are losing to the unrelated makemycv.com.
    `absolute` bypasses the template so the brand can lead the string. Keep the
-   full rendered title ≤60 chars — there is no suffix to budget for. */
+   full rendered title ≤60 chars — there is no suffix to budget for.
+
+   ── 2026-12-20 (owner + Muse brief) ──
+   Search Console, UAE, 20 Nov–17 Dec against the 28 days before: the home
+   page's "format" searches kept their position (3.6 against 3.5) and their
+   impressions (2,401 against 2,393) and brought 57 clicks against 109. A
+   snippet problem again. The title now leads with the search ("UAE CV Format
+   2026") and says what competitors do not offer: no sign-up. The description
+   leads with free download, no sign-up, no watermark, no paywall. Each of
+   those is true of the builder today; if one stops being true (an account
+   needed to download, a mark on the free PDF, a paid step at download) this
+   string changes in the same release.
+   Known trade-offs, accepted in the brief: the brand is at the end, not the
+   start, and the title is 65 characters, so Google may cut it. "2026" needs
+   changing in January 2027. No other page's title changed in this release:
+   the rest are staggered so each change can be read by itself. */
 export const metadata = buildPageMetadata({
-  title: "MakeMyCV.ae — Free ATS CV Builder for UAE Jobs",
+  title: "UAE CV Format 2026: Free ATS CV Builder, No Sign-Up | MakeMyCV.ae",
   titleAbsolute: true,
   description:
-    "Free CV maker for Dubai & UAE jobs. Build an ATS-ready CV in the format UAE recruiters expect — visa status, photo optional. No sign-up, no paywall.",
+    "Build and download free — no sign-up, no watermark, no paywall at download. Visa status, nationality and notice period built in. ATS-ready UAE CV format.",
   path: "/",
 });
 
