@@ -1,6 +1,6 @@
 import { Check, MapPin } from "lucide-react";
+import { builderCarryUrl } from "@/lib/carry";
 import { Button } from "@/components/ui/Button";
-import { APP_URL } from "@/lib/seo";
 import Link from "next/link";
 
 export function CvMakerHero() {
@@ -33,7 +33,7 @@ export function CvMakerHero() {
 
         <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
           <Button
-            href={APP_URL}
+            href={builderCarryUrl("city_dubai")}
             target="_blank"
             rel="noopener noreferrer"
             size="lg"

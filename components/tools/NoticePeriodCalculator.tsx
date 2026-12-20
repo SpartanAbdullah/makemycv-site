@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { builderCarryUrl, isLetterScenario, noticeCarryWord, writeNoticeCarry } from "@/lib/carry";
+import { freeToolCtaAttrs } from "@/lib/inline-cta";
 import {
   computeNotice,
   lastWorkingDay,
@@ -283,6 +287,44 @@ export function NoticePeriodCalculator() {
           </div>
         )}
       </div>
+
+      {/* Take this result with you (6B, lib/carry.ts). The letter gets the
+          situation, the contract's notice days and the start date, through
+          this site's sessionStorage on the press of the link. The builder
+          gets one word for the notice period, and only when its UAE
+          Essentials step has an option for it. Neither link is drawn for an
+          employer ending the contract: that is not a resignation, and the
+          notice is not the person's availability. */}
+      {iAmLeaving && isLetterScenario(scenario) && (
+        <div className="mt-4 flex flex-col gap-2 text-sm" data-carry-links>
+          <Link
+            href="/resignation-letter-generator"
+            onClick={() =>
+              writeNoticeCarry({
+                scenario,
+                contractDays: /^\d{1,3}$/.test(contractDays) ? contractDays : "30",
+                startDate,
+              })
+            }
+            className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+          >
+            Write my resignation letter with this notice period
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          {noticeCarryWord(result.requiredDays) && (
+            <a
+              href={builderCarryUrl(noticeCarryWord(result.requiredDays)!, "uaeEssentials")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+              {...freeToolCtaAttrs("notice", "build", { id: "notice_carry_availability", location: "calculator_result" })}
+            >
+              Put this notice period on my CV
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
 
       {/* Copy */}
       <div className="mt-4 flex flex-wrap gap-3">

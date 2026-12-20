@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { openBuilderWithDetails, takeNoticeCarry } from "@/lib/carry";
+import { freeToolCtaAttrs } from "@/lib/inline-cta";
 import { Download } from "lucide-react";
 import {
   buildResignationLetter,
@@ -49,6 +51,24 @@ export function ResignationLetterGenerator() {
   const [includeHandover, setIncludeHandover] = useState(true);
   const [includeSettlementRequest, setIncludeSettlementRequest] =
     useState(false);
+
+  // From the notice calculator (6B, lib/carry.ts): the situation, the
+  // contract's notice days and the start date, if the person pressed "Write
+  // my resignation letter with this notice period" there. Read once after
+  // mount (the server renders the defaults) and removed as it is read.
+  const [carried, setCarried] = useState(false);
+  useEffect(() => {
+    const carry = takeNoticeCarry();
+    if (!carry) return;
+    setScenario(carry.scenario);
+    setContractDays(carry.contractDays);
+    if (carry.startDate) setStartDate(carry.startDate);
+    setCarried(true);
+  }, []);
+
+  // To the builder (6B): whether the browser opened the tab.
+  const [handoff, setHandoff] = useState<"idle" | "opened" | "blocked">("idle");
+  const hasDetails = Boolean(fullName.trim() || jobTitle.trim() || companyName.trim());
 
   const cd = parseInt(contractDays, 10);
   const result = buildResignationLetter({
@@ -258,6 +278,13 @@ export function ResignationLetterGenerator() {
         </fieldset>
       </div>
 
+      {carried && (
+        <p role="status" data-testid="notice-carried" className="mt-6 rounded-lg bg-accent-soft px-3 py-2 text-sm text-ink-2">
+          Your situation, notice period and start date were brought over from
+          the notice calculator. Change any of them above.
+        </p>
+      )}
+
       {/* Notice facts strip */}
       <div className="mt-6 rounded-2xl bg-paper-2 px-5 py-4 text-sm text-ink-2">
         Required notice for this situation:{" "}
@@ -311,6 +338,37 @@ export function ResignationLetterGenerator() {
           or Google Docs instead.
         </p>
       )}
+
+      {/* Start a CV with what was typed here (6B, lib/carry.ts). One press,
+          said in full on the button. The details go from this tab to the
+          builder's tab inside the browser: not in the address, not in a
+          cookie, not through a server. The sentence under the button and the
+          one at the foot of this card ("nothing you type here is sent to a
+          server") must both stay true: change how this works and they change. */}
+      <div className="mt-6 rounded-2xl border border-accent/20 bg-accent-soft p-5" data-carry-letter>
+        <p className="font-display text-base font-bold text-ink">Need a CV for the next job?</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-2">
+          Start one with the name, job title and company you typed above. They
+          are handed to the CV builder inside this browser: they are not put
+          in the web address and are not sent to a server.
+        </p>
+        <button
+          type="button"
+          disabled={!hasDetails}
+          onClick={() =>
+            setHandoff(openBuilderWithDetails({ fullName, jobTitle, company: companyName }) ? "opened" : "blocked")
+          }
+          className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-px hover:brightness-[1.08] disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-muted disabled:shadow-none"
+          {...freeToolCtaAttrs("resignation", "build", { id: "resignation_carry_build_cv", location: "calculator_result" })}
+        >
+          Start my CV with my name, job title and company
+        </button>
+        <p role="status" className="mt-2 text-sm text-ink-2">
+          {!hasDetails && "Type your name, job title or company above first."}
+          {handoff === "opened" && "The builder opened in a new tab."}
+          {handoff === "blocked" && "Your browser blocked the new tab. Allow pop-ups for this site and press again."}
+        </p>
+      </div>
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Your letter is built entirely in your browser — nothing you type here
