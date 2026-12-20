@@ -86,6 +86,16 @@ export const metadata = buildPageMetadata({
  *   stripContact removes email addresses, phone numbers and links in the
  *   browser before sending. Same route, not logged or stored. The sentence
  *   below ships with that release, not before.
+ * - AI fixes (app route /api/fix-rewrite, behind the app's
+ *   NEXT_PUBLIC_AI_FIXES, OFF; HELD draft app PRs #96 and #97): "Rewrite with
+ *   AI" in the fix queue and "Improve this bullet" on the Experience step.
+ *   One press sends one bullet with the job title of its role, or the
+ *   summary with the headline, job titles with their years and up to 12
+ *   skill names (the app's lib/fixRewrite/shared.ts). Never the name,
+ *   contact details or employers. A notice and a press before the first
+ *   request in a browser. Not logged or stored; analytics gets which button
+ *   was pressed, never the text. The paragraph below ships with the
+ *   switch-on, not before: this site cannot see the app's switch.
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
@@ -240,6 +250,21 @@ export default function PrivacyPage() {
               details or photo. Under Anthropic&apos;s commercial API terms, content sent
               this way is not used to train their models. We do not log or store
               the text you submit to the rewriter, JD Match, the cover letter writer, the LinkedIn message writer or the CV tailoring tool.
+            </p>
+            <p>
+              If you press &quot;Rewrite with AI&quot; on a fix, or
+              &quot;Improve this bullet&quot; while writing your experience,
+              one line is reworded at a time. For a bullet point we send that
+              bullet and the job title of its role. For your summary we send
+              the summary, your headline, your job titles with their years and
+              up to twelve skill names. We never send your name, contact
+              details or employers for this. The first time, the page tells
+              you what will be sent and waits for you to press a button;
+              nothing is sent before that. The text goes to our server and on
+              to Anthropic to write the suggestion, and is then discarded: we
+              do not store or log it, and it is never sent to our analytics,
+              which only counts that the button was used. Your CV changes only
+              when you press Accept.
             </p>
             <p>
               If you use &quot;Describe yourself in your own words&quot;, the
