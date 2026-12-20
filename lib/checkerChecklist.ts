@@ -20,8 +20,10 @@
  * (this module stays free of React so the script can import it under tsx).
  *
  * Things the engine does NOT check (so this site must not claim them):
- * nationality, keyword match against a job ad (that is JD Match), fonts,
- * colours or page layout — the engine only sees extracted text.
+ * keyword match against a job ad (that is JD Match), fonts, colours or page
+ * layout — the engine only sees extracted text. Nationality: since checker 3A
+ * the report lists it as a check with no points; the site may say it is
+ * listed, never that it is scored.
  */
 
 export const CHECKLIST_ENDPOINT =
@@ -30,8 +32,22 @@ export const CHECKLIST_ENDPOINT =
 /** Payload shape version the script understands. */
 export const CHECKLIST_CONTRACT_VERSION = 1;
 
-/** Exact count quoted on /resume-checker ("44 individual checks"). */
+/**
+ * How many SIGNALS the engine reads. Until checker 3A the page called these
+ * "44 individual checks". This is the number the app's endpoint returns and
+ * the contract script compares.
+ */
 export const CHECK_COUNT = 44;
+
+/**
+ * How many CHECKS a report lists since checker 3A (app `lib/resumeChecker/
+ * checks.ts`, `CHECK_DEFS`): the 44 signals grouped so each weakness is named
+ * once, plus nationality, which has no signal and no points. 3 Gulf fields,
+ * 7 content, 5 sections, 7 ATS essentials, 1 length. This is the number a
+ * person sees on their report, so it is the one the page states. The app's
+ * endpoint does not return it: when `CHECK_DEFS` changes, change this by hand.
+ */
+export const REPORT_CHECK_COUNT = 23;
 
 /**
  * The rounded figure in marketing copy — "40+ UAE-tuned checks" — appears in

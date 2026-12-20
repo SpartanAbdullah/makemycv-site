@@ -27,6 +27,8 @@ Format:
 - The fragment works on the app today (the box has that id); the app branch adds a small top margin for it. Analytics drop fragments, so no report changes.
 - The four category bars in the hero card (92 / 88 / 79 / 90) are unchanged: decorative, and the report's new groups are a wording decision for this page.
 - The page still says "44 checks" where it reads the app's checklist; the new report groups them into 23 rows. Copy for the owner.
+- **20 Dec, owner's brief:** the page said "44 individual checks" while a 3A report lists 23. `lib/checkerChecklist.ts` gains `REPORT_CHECK_COUNT = 23`; "What the checker looks at" and the first FAQ answer (and so its FAQPage entry) now say 23 checks built from 44 signals, and the four category cards count "signals". The sentence "it does not check for nationality" became "listed in your report but carries no points", which is what 3A does. `CHECK_COUNT` stays 44: it is what the app's endpoint returns and the contract script compares.
+- Not changed, for the owner: "40+ UAE-tuned checks" on the checker page's title and description, its steps, three calculators, the examples hub and the home tool card. It is true of the signals and no longer of the rows on a report.
 **Suggested commit:** fix(checker): link straight to the upload box; one sample score
 
 ## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
