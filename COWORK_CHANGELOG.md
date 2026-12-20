@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-20 13:00] Redirects: app paths guessed on www go to the app
+
+**Goal:** owner's brief of 20 Dec. `www.makemycv.ae/builder` (and `makemycv.ae/builder`, which lands on www first) showed "Page not found". The builder lives on `app.makemycv.ae`, and `/builder` is the address a person or an AI assistant guesses or shares.
+**Files:**
+- edited: `next.config.ts` — five entries in `redirects()`: `/builder`, `/preview/:templateId` and `/resume-checker/report/:reportId` permanently (308) to the same path on `app.makemycv.ae`; `/cover-letter` and `/linkedin-message` temporarily (307), so a marketing page can still be built at either address later.
+**Notes / risks / follow-up:**
+- Checked on production before the change (20 Dec): those five returned 404 on www and 200 on the app. `/resume-checker`, `/jd-match` and `/templates` serve their own pages on www and are untouched. `/account`, `/pack` and `/tailor` are 404 on both hosts and are left alone.
+- The query string is kept (Next does this for redirects), so `?utm_source=…` reaches the app.
+- Not changed: `/resume-checker/report` with no id (Google logged `/resume-checker/report/` as a 404 on 11 Dec). It is a 404 on the app too, so it is not a guessed app path; its source link is still to be found.
+- No page, copy, analytics or consent change. Annotate the deploy time: visits that used to dead-end now reach the builder.
+**Suggested commit:** fix(redirects): send guessed app paths on www to app.makemycv.ae
 ## [2026-12-18 19:45] Checker page: buttons go to the upload box; the sample score matches the app (DRAFT, held with app checker 3A)
 
 **Goal:** owner + Muse brief of 18 Dec (checker 3A): one sample score, and no second landing page between this page's button and the upload. Released together with the app's `checker-3a` branch, after the owner's approval; not before.
