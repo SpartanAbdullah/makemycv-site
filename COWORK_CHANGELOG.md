@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
+
+**Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.
+**Files:**
+- edited: `components/home/CvPhotoCard.tsx` (the employer line reads "NasimRide (sample company) · Dubai, UAE"). The "Sample CV · fictional person, company and figures" line and the read-out label are unchanged.
+**Notes / risks / follow-up:**
+- "NasimRide" was searched for on the web on 21 Dec and no company of that name was found; no trade-licence register was checked.
+- #70 makes the same change, so it will merge without a conflict on this line.
+- Checks: typecheck, lint at 2, `npm test`, `npm run build`.
+**Suggested commit:** fix(copy): the home sample employer is NasimRide (NoorRide is a real company's name)
+
 ## [2026-12-20 21:00] Free tools 6A: one tool list, build and check at the same weight, copy buttons on example bullets
 
 **Goal:** owner + Muse brief of 20 Dec (Part A, www only). 354 sessions landed on the free tools in the audit window and none exported. No builder, analytics-event or title change.

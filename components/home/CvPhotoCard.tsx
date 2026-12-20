@@ -93,7 +93,7 @@ export function CvPhotoCard() {
                 2021 – Present
               </p>
             </div>
-            <p className="text-xs text-muted md:text-[13px]">NoorRide (sample company) · Dubai, UAE</p>
+            <p className="text-xs text-muted md:text-[13px]">NasimRide (sample company) · Dubai, UAE</p>
             <ul className="mt-2 space-y-1 text-xs leading-snug text-ink-2 md:text-[13px]">
               <li>
                 · Scaled GCC campaigns to{" "}
