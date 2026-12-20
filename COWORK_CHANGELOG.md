@@ -6,6 +6,18 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-20 23:59] Privacy policy: the AI cost log, when Clarity's cookies are set, the typed-summary cover letter, AI fixes (branch `policy-ai-cost-clarity`, DRAFT, not merged)
+
+**Goal:** owner + Muse brief of 20 Dec, Part A. Say in plain English what the held AI features send, name the anonymous cost log that has been live since 11 Dec, and correct the sentence about Clarity's cookies.
+**Files:**
+- edited: `app/privacy/page.tsx` only, in three commits so each can ship on its own: (1) the cost log paragraph, the Clarity cookie sentence and the Supabase line, all true today; (2) the cover letter from a typed summary, which ships with app 6C (#99); (3) the AI fixes paragraph, which ships when the app's `NEXT_PUBLIC_AI_FIXES` is switched on (#96, #97).
+**Notes / risks / follow-up:**
+- NOT merged, and nothing was switched on. No setting was changed anywhere: not in Clarity, not in GTM, not in Vercel.
+- Clarity, as seen on production on 20 Dec from a UAE address (www and app, with Clarity's upload blocked so nothing was recorded): `_clck` was set on `.makemycv.ae` on the first page, before any choice; opting out removed it and it did not come back. The policy said "With your consent Clarity sets two cookies", which is only true of the EU, UK and Switzerland. The new sentence says it runs from the first page elsewhere until an opt-out. `_clsk` was not seen in that run (it is written after an upload, which was blocked); the sentence about it is unchanged. No Microsoft cookie on another domain was set.
+- The app's own notes call the Clarity project "cookies off". That is the project's default before the page passes consent; the page does pass it, so cookies are set. The app notes should say so (not changed here).
+- "Last updated" reads 20 December 2026: set it to the release date when this ships.
+- If commits 2 and 3 are held back longer than commit 1, cherry-pick commit 1 alone.
+**Suggested commit:** docs(privacy): AI cost log, Clarity cookies, typed-summary letter, AI fixes
 ## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
 
 **Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.
