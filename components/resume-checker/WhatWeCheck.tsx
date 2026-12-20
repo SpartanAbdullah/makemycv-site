@@ -140,7 +140,7 @@ export function WhatWeCheck() {
             data-cta-id="checker_categories_check_cv"
             data-cta-location="categories"
           >
-            Check my CV — Free
+            See what ATS sees — free
           </Button>
         </div>
       </div>

@@ -53,7 +53,7 @@ export function PricingClarity() {
             data-cta-id="checker_pricing_check_cv"
             data-cta-location="pricing"
           >
-            Try it free &rarr;
+            Check my CV free &rarr;
           </a>
         </p>
       </div>

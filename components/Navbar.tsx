@@ -118,7 +118,7 @@ export const Navbar = () => {
             data-cta-id="navbar_build_cv"
             data-cta-location="navbar"
           >
-            Start Building Free &rarr;
+            Build my UAE CV — free
           </a>
         </div>
 
@@ -187,7 +187,7 @@ export const Navbar = () => {
               data-cta-id="navbar_build_cv_mobile"
               data-cta-location="navbar"
             >
-              Start Building Free &rarr;
+              Build my UAE CV — free
             </a>
           </div>
         </div>

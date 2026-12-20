@@ -31,7 +31,7 @@ export function HowItWorks() {
             data-cta-id="home_how_it_works_build_cv"
             data-cta-location="how_it_works"
           >
-            Start building — Free
+            Turn my experience into a CV
           </Button>
         </div>
       </Reveal>

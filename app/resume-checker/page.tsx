@@ -184,7 +184,7 @@ export default function ResumeCheckerPage() {
                 data-cta-id="checker_hero_check_cv"
                 data-cta-location="hero"
               >
-                Check my CV — Free
+                See what ATS sees — free
               </Button>
               <span className="text-sm text-muted">
                 PDF or DOCX · Results in about a minute

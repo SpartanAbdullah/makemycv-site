@@ -42,7 +42,7 @@ export function CvMakerHero() {
             data-cta-id="cv_maker_dubai_hero_build_cv"
             data-cta-location="hero"
           >
-            Start Building — Free
+            Build my Dubai CV — free
           </Button>
           <Link
             href="/templates"

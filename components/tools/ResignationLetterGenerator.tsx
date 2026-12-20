@@ -293,7 +293,7 @@ export function ResignationLetterGenerator() {
 
       {/* Actions */}
       <div className="mt-4 flex flex-wrap gap-3">
-        <CopyBreakdownButton getText={() => result.letter} label="Copy letter" />
+        <CopyBreakdownButton getText={() => result.letter} label="Copy my resignation letter" />
         <button
           type="button"
           onClick={downloadPdf}
@@ -301,13 +301,13 @@ export function ResignationLetterGenerator() {
           className="inline-flex items-center gap-2 rounded-full bg-sheet px-4 py-2.5 text-sm font-semibold text-ink-2 shadow-float transition-all duration-200 hover:-translate-y-px hover:shadow-float-hover"
         >
           <Download size={15} />
-          Download PDF
+          Download my letter (PDF)
         </button>
       </div>
       {pdfBlockedFor === result.letter && (
         <p role="status" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
           The PDF can only show Latin characters, so it would garble Arabic or
-          other scripts in your details. Use Copy letter and paste it into Word
+          other scripts in your details. Use Copy my resignation letter and paste it into Word
           or Google Docs instead.
         </p>
       )}

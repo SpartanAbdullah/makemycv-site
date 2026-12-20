@@ -124,7 +124,7 @@ export function TemplateShowcase() {
                     data-cta-location="template_showcase"
                     data-template-id={t.slug}
                   >
-                    Use This Template
+                    Use this for my CV
                   </a>
                 </div>
 

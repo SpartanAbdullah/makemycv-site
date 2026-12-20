@@ -34,7 +34,7 @@ export default function NotFound() {
             data-cta-id="not_found_build_cv"
             data-cta-location="404"
           >
-            Build My CV — Free
+            Build my UAE CV — free
           </a>
           <Link
             href="/blog"

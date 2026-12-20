@@ -23,7 +23,7 @@ export function FinalCTA() {
             data-cta-id="checker_final_check_cv"
             data-cta-location="final"
           >
-            Check my CV — Free
+            See what ATS sees — free
           </Button>
         </div>
 
