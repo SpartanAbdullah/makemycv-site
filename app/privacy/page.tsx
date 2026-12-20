@@ -80,6 +80,12 @@ export const metadata = buildPageMetadata({
  *   estimated cost. No text, no IP address, no user/session/request id. Rows
  *   older than 12 months are deleted by the app. A new column there changes
  *   the paragraph under "AI features".
+ * - Cover letter from a typed summary (app lib/coverLetter/standalone.ts,
+ *   6C, HELD draft app PR #99): with no CV in the browser the letter is
+ *   written from a first name, a job title and a summary typed on the page.
+ *   stripContact removes email addresses, phone numbers and links in the
+ *   browser before sending. Same route, not logged or stored. The sentence
+ *   below ships with that release, not before.
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
@@ -217,7 +223,12 @@ export default function PrivacyPage() {
               excerpt of your CV (your first name, headline, summary, your
               latest role, up to twelve skills, and your visa and availability
               lines) together with the job details you type — never your
-              surname, contact details or photo. The LinkedIn message writer sends a smaller excerpt
+              surname, contact details or photo. If there is no CV in your
+              browser, you can type a short summary of yourself instead: then
+              the letter is written from the first name, the job title and the
+              summary you type, and email addresses, phone numbers and links
+              are removed from that summary in your browser before it is
+              sent. The LinkedIn message writer sends a smaller excerpt
               (headline, your latest role with up to two bullets, three
               skills, and your visa and availability lines) with the job or
               recruiter text you paste. The CV tailoring tool on JD Match
