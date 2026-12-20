@@ -10,8 +10,11 @@ export function HowItWorks() {
     <section className="bg-paper py-16 md:py-20">
       <Reveal className="mx-auto max-w-3xl px-6 text-center">
         <h2 className="font-display text-[36px] font-bold leading-[1.05] tracking-tight-2 text-ink md:text-[48px]">
-          Fill in your details, pick a template,
-          <br className="hidden md:block" /> download your CV.{" "}
+          {/* "CV in the UAE format" (2026-12-20): the page title leads with
+              "UAE CV Format" and no heading on the page said it. */}
+          Make your CV in the UAE format.
+          <br className="hidden md:block" /> Fill in your details, pick a
+          template, download.{" "}
           <span className="text-accent">About five minutes.</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">

@@ -6,6 +6,21 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-20 15:30] Home page: title and description lead with the search and the free download
+
+**Goal:** owner + Muse brief of 20 Dec. In the UAE the home page is shown as often and in the same place for its "format" searches and is clicked half as much. Home page only; every other page's title waits 2 to 4 weeks so each change can be read by itself.
+**Files:**
+- edited: `app/page.tsx` — title "UAE CV Format 2026: Free ATS CV Builder, No Sign-Up | MakeMyCV.ae" (was "MakeMyCV.ae — Free ATS CV Builder for UAE Jobs"); description "Build and download free — no sign-up, no watermark, no paywall at download. Visa status, nationality and notice period built in. ATS-ready UAE CV format."
+- edited: `components/home/HowItWorks.tsx` — the heading starts "Make your CV in the UAE format." so one visible heading says what the title leads with. The hero is unchanged.
+**Notes / risks / follow-up:**
+- Search Console, UAE, named searches, 20 Nov–17 Dec against 23 Oct–19 Nov. Home page: 318 clicks against 369, 9,681 impressions against 8,559, position 3.9 against 4.4. Its "format" searches: 57 clicks against 109 on 2,401 against 2,393 impressions, position 3.6 against 3.5. Its brand searches: 124 clicks against 105. `/free-cv-maker-dubai`: 0 clicks against 1 on 241 impressions. `/resume-checker`: 19 against 6 on 926.
+- Each claim was checked: no account is needed to build or download (the one email question before a download has "Download anyway"), no PDF carries a mark (the old "Free Plan" mark is unreachable since 2026-05-31), nothing is paid at download.
+- The title is 65 characters with the brand at the end; Google may cut it or rewrite it. The brand used to lead because the page must win the search "makemycv" against makemycv.com: watch brand clicks (about 30 a week in the UAE) after this.
+- "2026" in the title needs changing in January 2027.
+- og:title and twitter:title follow the same string (`buildPageMetadata`). Structured data is unchanged.
+- Annotate the deploy time. Read after 28 days; nothing else on the home page should change before then.
+**Suggested commit:** feat(seo): home title and description lead with the UAE CV format search and the free download
+
 ## [2026-12-20 13:00] Redirects: app paths guessed on www go to the app
 
 **Goal:** owner's brief of 20 Dec. `www.makemycv.ae/builder` (and `makemycv.ae/builder`, which lands on www first) showed "Page not found". The builder lives on `app.makemycv.ae`, and `/builder` is the address a person or an AI assistant guesses or shares.
