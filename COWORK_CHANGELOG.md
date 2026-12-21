@@ -6,6 +6,13 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-22 10:00] Home page pack card: a truthful price sentence for Karak Credits (branch `karak-home-price`, DRAFT, HELD)
+
+**Goal:** owner's brief of 22 Dec. When Karak Credits is switched on in the app, tailoring is free the first time and uses credits after that. The home page card that leads to it named no price; it has to say so in the same release, and say what stays free.
+**Files:** `components/home/ApplyToJob.tsx` (one sentence under the description; the header rule about price rewritten).
+**Notes / risks:** HELD. NOT to be released before the app's `NEXT_PUBLIC_KARAK_CREDITS` goes on: until then the sentence would be untrue (tailoring is free today). "From AED 29" is the Starter pack in the app's `lib/credits/pricing.ts`; this repo cannot read it, so a price change there is a hand edit here. No launch offer is named (dated, shown by the app from its own config). No title, meta, hero heading or other page is touched.
+**Suggested commit:** `feat(home): pack card says what is free and that tailoring uses Karak Credits (held)`
+
 ## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
 
 **Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.

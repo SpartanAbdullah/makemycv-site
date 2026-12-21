@@ -13,8 +13,16 @@ import { Reveal } from "@/components/ui/Reveal";
  * itself, and nobody had prepared a pack from the first 50 downloads.
  *
  * Rules this copy has to keep (the app's CLAUDE.md has the reasons):
- *   - No price, no "free" and no "Pro" in this section. The pack's price is
- *     an open question the app is still asking; the page must not answer it.
+ *   - PRICE (changed 2026-12-22, HELD: this version is released ONLY in the
+ *     same release that switches Karak Credits on in the app, never before).
+ *     Until then tailoring is free and this section named no price. With
+ *     Karak Credits on, the first tailoring is free and later ones use
+ *     credits, so the section says so, and says what stays free. The one
+ *     figure here, "from AED 29", is the Starter pack in the app's
+ *     lib/credits/pricing.ts: this site cannot read that file, so the two
+ *     are changed together by hand. No launch offer is named here: it is a
+ *     dated offer the app shows from its own config, and a date typed on
+ *     this page would go stale. No crossed-out price, no "was", no "Pro".
  *   - Every sentence describes what the app does today. "Never adds a
  *     figure, tool, licence or employer" is the app's lib/tailor/guards.ts;
  *     "keep or skip each one" is the plan card. If the pack is switched off
@@ -52,6 +60,15 @@ export function ApplyToJob() {
                 works only from what your CV already says: it never adds a
                 figure, tool, licence or employer. You see each change before
                 and after, and keep or skip each one.
+              </p>
+              <p
+                className="mt-3 text-[15px] leading-relaxed text-ink-2"
+                data-price-line
+              >
+                Building your CV, the ATS check and every download are free.
+                Your first tailored CV is free too. After that, tailoring uses
+                Karak Credits: an optional pack you buy once, from AED 29,
+                with no subscription.
               </p>
 
               <div className="mt-7">
