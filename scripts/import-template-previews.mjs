@@ -19,7 +19,10 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const SRC = path.resolve("..", "makemycv-app", "artifacts", "template-previews");
+// PREVIEW_SRC: another folder of captures (an app worktree's artifacts).
+const SRC = process.env.PREVIEW_SRC
+  ? path.resolve(process.env.PREVIEW_SRC)
+  : path.resolve("..", "makemycv-app", "artifacts", "template-previews");
 const DST = path.resolve("public", "templates");
 const THUMB_W = 544;
 const THUMB_H = 769;
