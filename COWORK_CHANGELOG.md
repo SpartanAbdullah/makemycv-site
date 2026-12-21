@@ -34,6 +34,22 @@ Format:
 - Not changed: real organisations named as facts in articles (employers that hire, regulators, job sites), which carry no invented figures. The byline. Titles, descriptions and dates of the two blog posts.
 - Checks: typecheck, lint at 2, `npm test`, `npm run build`.
 **Suggested commit:** fix(samples): made-up employers and universities in the gallery, the sample card and example lines (held)
+## [2026-12-20 23:00] Context carry 6B: the calculators, the letter and the example pages hand over what was entered (branch `carry-6b`, DRAFT, not merged)
+
+**Goal:** owner + Muse brief of 20 Dec, Part B. **Held: not to be merged or deployed before Abdullah approves after the 28 Dec read of Step 1 experiment 1B.** The builder's half is the draft PR on `makemycv-app` (`carry-6b`); the two go out together. Built on top of 6A.
+**Files:**
+- new: `lib/carry.ts`, `scripts/check-carry.ts` (`npm run test:carry`, part of `npm test`).
+- edited: `components/tools/NoticePeriodCalculator.tsx` (two links under the result: "Write my resignation letter with this notice period" and "Put this notice period on my CV"), `components/tools/ResignationLetterGenerator.tsx` (reads the notice brought over; the button "Start my CV with my name, job title and company" and the sentence saying how the details travel), `app/cv-examples-uae/[role]/page.tsx` (the role's job title), `app/free-cv-maker-dubai/page.tsx` + `components/cv-maker-dubai/CvMakerHero.tsx` (the city), `app/jd-match/page.tsx` + `components/jd-match/JdMatchFinalCTA.tsx` ("Build & match" opens the app's JD Match screen), `package.json`.
+**Mechanism:**
+- **Notice calculator → letter (www to www):** the situation, the contract's notice days and the start date go into this site's sessionStorage on the press of the link and are removed by the letter page as it reads them. Nothing in the address. Not offered when the employer ends the contract.
+- **To the builder, nothing personal:** one word in the address from a closed list (`notice_14|30|60|90`, `role_<slug>`, `city_dubai`). The builder ignores any other word and removes it at once.
+- **Letter → builder (name, job title, company):** one button, which says what it carries. The details go from this tab to the builder's tab with `postMessage` addressed to the builder's origin, only to the tab this page opened, once. Not in an address, a cookie, storage or a request. The card's sentence says so, and "nothing you type here is sent to a server" at its foot stays true.
+- No analytics event carries any of these values. Two new `cta_id` values on existing events: `notice_carry_availability`, `resignation_carry_build_cv`.
+**Notes / risks / follow-up:**
+- A notice period the builder has no option for (45 days, say) carries nothing to the builder: the link is not drawn.
+- The letter's button opens the builder without `noopener`, on purpose (see the app's note).
+- Checked end to end from the app repo (`npm run smoke:carry`, 63 checks, both production builds at their real addresses, 390 px).
+**Suggested commit:** feat(carry): hand the notice period, the example's job title, the city and the letter's details to the next page
 
 ## [2026-12-20 21:00] Free tools 6A: one tool list, build and check at the same weight, copy buttons on example bullets
 

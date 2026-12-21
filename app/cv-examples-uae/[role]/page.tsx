@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";
+import { builderCarryUrl } from "@/lib/carry";
 import { CopyLineButton } from "@/components/ui/CopyLineButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight, ScanSearch, X } from "lucide-react";
-import { buildPageMetadata, APP_URL, canonicalUrl } from "@/lib/seo";
+import { buildPageMetadata, canonicalUrl } from "@/lib/seo";
 import { ctaAttrs } from "@/lib/inline-cta";
 import { faqPageSchema } from "@/lib/seo-schema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -286,8 +287,10 @@ export default async function RoleCvExamplePage({ params }: Props) {
               licence.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4">
+              {/* The job title goes with them as the CV's headline, one word
+                  from a closed list (6B, lib/carry.ts). */}
               <a
-                href={APP_URL}
+                href={builderCarryUrl(`role_${example.slug}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display font-bold text-white transition hover:bg-accent-deep"
