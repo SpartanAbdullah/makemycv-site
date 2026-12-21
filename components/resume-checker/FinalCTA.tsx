@@ -16,7 +16,7 @@ export function FinalCTA() {
 
         <div className="mt-10 flex justify-center">
           <Button
-            href="https://app.makemycv.ae/resume-checker"
+            href="https://app.makemycv.ae/resume-checker#resume-checker-dropzone"
             size="lg"
             withArrow
             data-event="cta_click"

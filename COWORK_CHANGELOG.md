@@ -78,6 +78,19 @@ Format:
 - Not changed: `/resume-checker/report` with no id (Google logged `/resume-checker/report/` as a 404 on 11 Dec). It is a 404 on the app too, so it is not a guessed app path; its source link is still to be found.
 - No page, copy, analytics or consent change. Annotate the deploy time: visits that used to dead-end now reach the builder.
 **Suggested commit:** fix(redirects): send guessed app paths on www to app.makemycv.ae
+## [2026-12-18 19:45] Checker page: buttons go to the upload box; the sample score matches the app (DRAFT, held with app checker 3A)
+
+**Goal:** owner + Muse brief of 18 Dec (checker 3A): one sample score, and no second landing page between this page's button and the upload. Released together with the app's `checker-3a` branch, after the owner's approval; not before.
+**Files:**
+- edited: `app/resume-checker/page.tsx`, `components/resume-checker/FilterProblem.tsx`, `FinalCTA.tsx`, `PricingClarity.tsx`, `WhatWeCheck.tsx` — the five "check my CV" buttons link to `https://app.makemycv.ae/resume-checker#resume-checker-dropzone`. The structured data keeps the plain address.
+- edited: `components/resume-checker/HeroVisual.tsx` — the sample counts to 82 and reads "Strong" (was 87 "Good"); the words and cut points while it counts are the app's (Getting started below 40, Almost there below 65, Strong below 85, Excellent).
+**Notes / risks / follow-up:**
+- The fragment works on the app today (the box has that id); the app branch adds a small top margin for it. Analytics drop fragments, so no report changes.
+- The four category bars in the hero card (92 / 88 / 79 / 90) are unchanged: decorative, and the report's new groups are a wording decision for this page.
+- The page still says "44 checks" where it reads the app's checklist; the new report groups them into 23 rows. Copy for the owner.
+- **20 Dec, owner's brief:** the page said "44 individual checks" while a 3A report lists 23. `lib/checkerChecklist.ts` gains `REPORT_CHECK_COUNT = 23`; "What the checker looks at" and the first FAQ answer (and so its FAQPage entry) now say 23 checks built from 44 signals, and the four category cards count "signals". The sentence "it does not check for nationality" became "listed in your report but carries no points", which is what 3A does. `CHECK_COUNT` stays 44: it is what the app's endpoint returns and the contract script compares.
+- Not changed, for the owner: "40+ UAE-tuned checks" on the checker page's title and description, its steps, three calculators, the examples hub and the home tool card. It is true of the signals and no longer of the rows on a report.
+**Suggested commit:** fix(checker): link straight to the upload box; one sample score
 
 ## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
 

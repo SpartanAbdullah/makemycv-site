@@ -66,7 +66,7 @@ export function FilterProblem() {
         <p className="mt-10 text-lg text-ink-2">
           Our checker catches all three in about a minute.{" "}
           <a
-            href="https://app.makemycv.ae/resume-checker"
+            href="https://app.makemycv.ae/resume-checker#resume-checker-dropzone"
             className="font-semibold text-accent underline-offset-4 hover:underline"
             data-event="cta_click"
             data-cta-id="checker_problem_check_cv"
