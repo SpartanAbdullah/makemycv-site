@@ -157,7 +157,7 @@ export const Footer = () => (
           data-cta-id="footer_start_free"
           data-cta-location="footer"
         >
-          Start Free &rarr;
+          Build my UAE CV — free &rarr;
         </a>
         <p className="mt-2 text-xs text-white/50">
           No account needed. Takes 5 minutes.

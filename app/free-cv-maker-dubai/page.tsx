@@ -138,7 +138,7 @@ function DubaiDifference() {
             data-cta-id="cv_maker_dubai_difference_build_cv"
             data-cta-location="dubai_difference"
           >
-            Build your Dubai CV now
+            Build my Dubai CV — free
           </Button>
         </div>
       </Reveal>
@@ -205,7 +205,7 @@ function MakerHowItWorks() {
             data-cta-id="cv_maker_dubai_how_it_works_build_cv"
             data-cta-location="how_it_works"
           >
-            Start now &mdash; it&rsquo;s free
+            Turn my experience into a CV
           </Button>
         </div>
       </Reveal>

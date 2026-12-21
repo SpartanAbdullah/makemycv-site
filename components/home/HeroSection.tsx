@@ -53,7 +53,7 @@ export function HeroSection() {
               data-cta-id="home_hero_build_cv"
               data-cta-location="hero"
             >
-              Build My CV — Free
+              Build my UAE CV — free
             </Button>
             <a
               href="https://app.makemycv.ae/builder?import=1"
@@ -62,7 +62,7 @@ export function HeroSection() {
               data-cta-id="home_hero_upload_cv"
               data-cta-location="hero"
             >
-              Already have a CV? Upload it and edit it here
+              Already have a CV? Bring it and improve it here
             </a>
           </div>
 

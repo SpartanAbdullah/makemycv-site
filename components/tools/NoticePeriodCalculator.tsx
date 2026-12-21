@@ -328,7 +328,7 @@ export function NoticePeriodCalculator() {
 
       {/* Copy */}
       <div className="mt-4 flex flex-wrap gap-3">
-        <CopyBreakdownButton getText={buildBreakdown} />
+        <CopyBreakdownButton getText={buildBreakdown} label="Copy my notice breakdown" />
         <WhatsAppShareButton getText={buildBreakdown} tool="notice" />
       </div>
 

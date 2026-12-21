@@ -257,7 +257,7 @@ export function LeaveCalculator() {
       {/* Copy + disclaimer */}
       <div className="lg:col-span-2">
         <div className="flex flex-wrap gap-3">
-          <CopyBreakdownButton getText={buildBreakdown} />
+          <CopyBreakdownButton getText={buildBreakdown} label="Copy my leave breakdown" />
           <WhatsAppShareButton getText={buildBreakdown} tool="leave" />
         </div>
 

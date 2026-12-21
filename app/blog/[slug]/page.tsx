@@ -212,7 +212,7 @@ export default async function PostPage({ params }: Props) {
                   data-cta-id="blog_sidebar_build_cv"
                   data-cta-location="blog_body"
                 >
-                  Build My CV Free &rarr;
+                  Build my UAE CV — free &rarr;
                 </a>
               </div>
 
@@ -273,7 +273,7 @@ export default async function PostPage({ params }: Props) {
             data-cta-id="blog_end_build_cv"
             data-cta-location="blog_end"
           >
-            Build My CV Free &rarr;
+            Build my UAE CV — free &rarr;
           </a>
         </div>
       </section>

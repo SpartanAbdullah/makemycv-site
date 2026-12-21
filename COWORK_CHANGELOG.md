@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 15:10] Wave 3A released: CTA wording, and the two privacy paragraphs that are true today
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 3A on the site is #73 and part of #72, with app wave 3A.
+**Files:**
+- - merged: `cta-pass` (#73). Conflict: this changelog only.
+- from `policy-ai-cost-clarity` (#72), two of its three commits: the anonymous AI cost log with the corrected Clarity cookie sentence, and the cover letter from a typed summary (6C is live since wave 2). `LAST_UPDATED` is 21 December 2026.
+**Notes / risks / follow-up:**
+- - NOT released: #72's third commit, the paragraph about AI fixes. That feature is still switched off, so the paragraph waits for the switch; #72 stays open for it.
+- Nothing about payments, credits or a shared score is in the policy. No title, description or hero heading change.
+- Typecheck, lint (2 warnings), tests and build pass on the combined branch.
+**Suggested commit:** merge: wave 3A (CTA wording, privacy paragraphs true today)
 ## [2026-12-21 14:15] Wave 2 released: checker landing buttons, context carry 6B
 
 **Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 2 on the site is #65 and #69, with app wave 2.
@@ -22,6 +33,19 @@ Format:
 **Notes / risks / follow-up:**
 - - Typecheck, lint (2 warnings), tests and build pass on the combined branch. No title, description or hero change.
 **Suggested commit:** merge: wave 1 (fictional samples)
+## [2026-12-20 23:59] CTA pass: outcome-led wording on the site's calls to action (branch `cta-pass`, DRAFT, not merged)
+
+**Goal:** owner's brief (unattended queue, item 2). Generic calls to action become specific to the next step, in the product's voice: free, no sign-up, no watermark, honest, no hype.
+**Files:**
+- edited (words only): `components/Navbar.tsx`, `Footer.tsx`, `components/home/HeroSection.tsx` (the two links under the heading; the heading, title and meta are untouched), `FinalCTA.tsx`, `HowItWorks.tsx`, `TemplateShowcase.tsx`, `components/templates/TemplateGrid.tsx`, `components/seo/BuildOrCheck.tsx`, `components/resume-checker/FinalCTA.tsx`, `WhatWeCheck.tsx`, `PricingClarity.tsx`, `components/cv-maker-dubai/CvMakerHero.tsx`, `components/tools/*Calculator.tsx`, `ResignationLetterGenerator.tsx`, `app/resume-checker/page.tsx`, `app/free-cv-maker-dubai/page.tsx`, `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`, `app/cv-examples-uae/[role]/page.tsx`, `app/not-found.tsx`, `app/contact/ContactForm.tsx`.
+- new: `docs/cta-inventory-2026-12.md` (every call to action with its destination and click id, and the old to new table with a reason per change).
+**Notes / risks / follow-up:**
+- NOT merged. 39 wordings changed. Click ids: 86 before, 86 after, none added, removed or renamed. No destination changed.
+- Checked on the rendered pages at 1280 and 390 px: no button gained a line or overflows. Two first drafts did and were shortened ("Turn my experience into a CV", "Use this for my CV").
+- Not used from the brief's examples: "we'll fix it" for the upload link (it promises a result; the link now says "Bring it and improve it here"). No "get hired", no percentage, no urgency: "Build your Dubai CV now" lost its "now".
+- Not changed: nav labels (they are names of pages), the JD Match page's own buttons (held 6B rewrites them), the support page's karak buttons, blog post bodies, the hero heading, any title or meta.
+- Conflicts to expect: 6B site (#69) in `BuildOrCheck.tsx` and the tool components; checker 3A site (#65) in the checker components; fictional samples (#70) in `TemplateGrid.tsx` / `TemplateShowcase.tsx`.
+**Suggested commit:** feat(cta): outcome-led wording on the site's calls to action
 ## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
 
 **Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.
