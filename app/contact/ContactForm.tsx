@@ -128,13 +128,13 @@ export const ContactForm = () => {
         disabled={formState === "submitting"}
         className="btn-primary w-full text-white font-semibold py-4 text-base disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {formState === "submitting" ? "Sending..." : "Send Message \u2192"}
+        {formState === "submitting" ? "Sending..." : "Send my message \u2192"}
       </button>
       {/* Consent notice \u2014 the details entered above go to Formspree and then
           our inbox; the Privacy Policy's "Contact form" section is the page
           this line points at. Keep the two in sync. */}
       <p className="text-center text-xs leading-relaxed text-muted">
-        By clicking &ldquo;Send Message&rdquo;, you consent to us using the
+        By clicking &ldquo;Send my message&rdquo;, you consent to us using the
         details you&apos;ve entered to respond to your enquiry, as described in
         our{" "}
         <Link

@@ -45,10 +45,10 @@ export function BuildOrCheckButtons({
   return (
     <div className="flex flex-col gap-3 sm:flex-row" data-build-or-check>
       <a href={APP_URL} target="_blank" rel="noopener noreferrer" className={BUTTON} {...attrs("build")}>
-        <FileCheck2 size={17} aria-hidden="true" /> Build my CV
+        <FileCheck2 size={17} aria-hidden="true" /> Build my UAE CV — free
       </a>
       <Link href="/resume-checker" className={BUTTON} {...attrs("check")}>
-        <ScanSearch size={17} aria-hidden="true" /> Check my CV
+        <ScanSearch size={17} aria-hidden="true" /> See what ATS sees
       </Link>
     </div>
   );

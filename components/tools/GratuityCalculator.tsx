@@ -548,7 +548,7 @@ export function GratuityCalculator() {
       {/* Copy / print */}
       {hasInput && (jurisdiction === "difc" || result.eligible) && (
         <div className="mt-4 flex flex-wrap gap-3">
-          <CopyBreakdownButton getText={buildBreakdown} />
+          <CopyBreakdownButton getText={buildBreakdown} label="Copy my gratuity breakdown" />
           <WhatsAppShareButton getText={buildBreakdown} tool="gratuity" />
           <button
             type="button"

@@ -296,7 +296,7 @@ export default async function RoleCvExamplePage({ params }: Props) {
                 className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display font-bold text-white transition hover:bg-accent-deep"
                 {...ctaAttrs(ctaId, "role_example_cta")}
               >
-                Build my CV free
+                Build my UAE CV — free
                 <ArrowRight
                   size={16}
                   className="transition group-hover:translate-x-0.5"

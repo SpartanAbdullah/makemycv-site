@@ -28,7 +28,7 @@ export function FinalCTA({
             data-cta-id={ctaId}
             data-cta-location="final"
           >
-            Build My CV — Free
+            Turn my experience into a CV
             <span aria-hidden="true" className="ml-2">
               &rarr;
             </span>

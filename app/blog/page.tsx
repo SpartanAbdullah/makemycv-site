@@ -88,7 +88,7 @@ export default function BlogPage() {
             data-cta-location="blog_index"
             className="btn-primary mt-7 inline-block px-8 py-3.5 text-lg font-semibold text-white"
           >
-            Build My CV Free &rarr;
+            Build my UAE CV — free &rarr;
           </a>
         </div>
       </section>
