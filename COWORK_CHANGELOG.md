@@ -6,6 +6,14 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 14:15] Wave 2 released: checker landing buttons, context carry 6B
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 2 on the site is #65 and #69, with app wave 2.
+**Files:**
+- - merged: `checker-3a-landing`, `carry-6b`. Conflict: this changelog only (keep both).
+**Notes / risks / follow-up:**
+- - Typecheck, lint (2 warnings), tests, the carry check and the build pass on the combined branch. No title, description or hero heading change.
+**Suggested commit:** merge: wave 2 (checker landing, carry 6B)
 ## [2026-12-21 13:40] Wave 1 released: made-up employers and universities in the samples
 
 **Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, draft app #113). Wave 1 on the site is #70, with app wave 1.
