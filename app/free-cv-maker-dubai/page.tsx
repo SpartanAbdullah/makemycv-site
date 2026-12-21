@@ -1,3 +1,4 @@
+import { builderCarryUrl } from "@/lib/carry";
 import {
   Camera,
   CreditCard,
@@ -8,7 +9,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { buildPageMetadata, APP_URL } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { faqPageSchema } from "@/lib/seo-schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
@@ -17,6 +18,10 @@ import { ReadNext } from "@/components/seo/ReadNext";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { CvMakerHero } from "@/components/cv-maker-dubai/CvMakerHero";
+
+/* The builder, with the city this page is about filled in when the CV has
+   none (6B, lib/carry.ts): one word from a closed list, nothing personal. */
+const DUBAI_BUILDER_URL = builderCarryUrl("city_dubai");
 
 // Phase B0 — branded "Quick Answer" for AI search. Targets the creation-intent
 // query "how do I make a CV for a Dubai job?" that accounts for 340 lost Bing AI
@@ -124,7 +129,7 @@ function DubaiDifference() {
 
         <div className="mt-8">
           <Button
-            href={APP_URL}
+            href={DUBAI_BUILDER_URL}
             target="_blank"
             rel="noopener noreferrer"
             size="md"
@@ -191,7 +196,7 @@ function MakerHowItWorks() {
 
         <div className="mt-12 text-center">
           <Button
-            href={APP_URL}
+            href={DUBAI_BUILDER_URL}
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
@@ -444,7 +449,7 @@ function CvMakerFinalCTA() {
 
         <div className="mt-10">
           <a
-            href={APP_URL}
+            href={DUBAI_BUILDER_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-accent-deep shadow-md transition-all duration-200 hover:-translate-y-px hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-deep"

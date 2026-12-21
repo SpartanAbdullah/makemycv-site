@@ -25,6 +25,11 @@ import { ReadNext } from "@/components/seo/ReadNext";
 // no GTM trigger forwarded to GA4.
 
 const CHECKER_URL = "https://app.makemycv.ae/resume-checker";
+// Buttons go straight to the upload box (checker 3A, 2026-12-18): the app's
+// /resume-checker opens with a landing section of its own, and a visitor who
+// has just read this page should not be shown a second one. The structured
+// data above keeps the plain address.
+const CHECKER_UPLOAD_URL = `${CHECKER_URL}#resume-checker-dropzone`;
 
 // Phase B0 — branded "Quick Answer" for AI search. Answers Q5 ("free ATS CV
 // checker UAE no sign up") directly, leads with the brand name, ~62 words.
@@ -175,7 +180,7 @@ export default function ResumeCheckerPage() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
-                href={CHECKER_URL}
+                href={CHECKER_UPLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lg"

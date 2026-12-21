@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import {
   CHECK_COUNT,
+  REPORT_CHECK_COUNT,
   checkFamilies,
   type CheckFamilyId,
 } from "@/lib/checkerChecklist";
@@ -40,9 +41,10 @@ export function WhatWeCheck() {
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted">
-            Four categories, {CHECK_COUNT} individual checks in the current
-            rule engine. Every check appears in your report with a good,
-            review or error status &mdash; nothing is held back.
+            {REPORT_CHECK_COUNT} checks, each shown in your report as pass,
+            partly or to fix, with what was found &mdash; nothing is held
+            back. Behind them the rule engine reads {CHECK_COUNT} separate
+            signals, in the four categories below.
           </p>
         </div>
 
@@ -59,7 +61,7 @@ export function WhatWeCheck() {
                     <Icon size={22} strokeWidth={2.25} />
                   </span>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                    {c.count} checks
+                    {c.count} signals
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.015em] text-ink">
@@ -88,8 +90,8 @@ export function WhatWeCheck() {
             JD Match
           </Link>
           ), it cannot judge fonts, colours or page layout &mdash; it only sees
-          the text a parser extracts &mdash; and it does not check for
-          nationality, which stays your call to include.
+          the text a parser extracts. Nationality is listed in your report but
+          carries no points: whether to include it stays your call.
         </p>
 
         {/* Privacy summary — must stay in step with app/privacy/page.tsx
@@ -133,7 +135,7 @@ export function WhatWeCheck() {
             </p>
           </div>
           <Button
-            href="https://app.makemycv.ae/resume-checker"
+            href="https://app.makemycv.ae/resume-checker#resume-checker-dropzone"
             size="lg"
             withArrow
             data-event="cta_click"

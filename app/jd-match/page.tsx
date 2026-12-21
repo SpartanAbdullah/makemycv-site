@@ -154,7 +154,9 @@ export default function JdMatchPage() {
 
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
               <Button
-                href="https://app.makemycv.ae"
+                // The JD Match screen in the app, not the builder's first step (6B):
+                // with a CV in the browser it opens on the box where the job is pasted.
+                href="https://app.makemycv.ae/jd-match"
                 size="lg"
                 withArrow
                 data-event="cta_click"

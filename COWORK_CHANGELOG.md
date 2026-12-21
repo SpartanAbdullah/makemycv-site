@@ -6,6 +6,14 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 14:15] Wave 2 released: checker landing buttons, context carry 6B
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 2 on the site is #65 and #69, with app wave 2.
+**Files:**
+- - merged: `checker-3a-landing`, `carry-6b`. Conflict: this changelog only (keep both).
+**Notes / risks / follow-up:**
+- - Typecheck, lint (2 warnings), tests, the carry check and the build pass on the combined branch. No title, description or hero heading change.
+**Suggested commit:** merge: wave 2 (checker landing, carry 6B)
 ## [2026-12-21 13:40] Wave 1 released: made-up employers and universities in the samples
 
 **Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, draft app #113). Wave 1 on the site is #70, with app wave 1.
@@ -34,6 +42,22 @@ Format:
 - Not changed: real organisations named as facts in articles (employers that hire, regulators, job sites), which carry no invented figures. The byline. Titles, descriptions and dates of the two blog posts.
 - Checks: typecheck, lint at 2, `npm test`, `npm run build`.
 **Suggested commit:** fix(samples): made-up employers and universities in the gallery, the sample card and example lines (held)
+## [2026-12-20 23:00] Context carry 6B: the calculators, the letter and the example pages hand over what was entered (branch `carry-6b`, DRAFT, not merged)
+
+**Goal:** owner + Muse brief of 20 Dec, Part B. **Held: not to be merged or deployed before Abdullah approves after the 28 Dec read of Step 1 experiment 1B.** The builder's half is the draft PR on `makemycv-app` (`carry-6b`); the two go out together. Built on top of 6A.
+**Files:**
+- new: `lib/carry.ts`, `scripts/check-carry.ts` (`npm run test:carry`, part of `npm test`).
+- edited: `components/tools/NoticePeriodCalculator.tsx` (two links under the result: "Write my resignation letter with this notice period" and "Put this notice period on my CV"), `components/tools/ResignationLetterGenerator.tsx` (reads the notice brought over; the button "Start my CV with my name, job title and company" and the sentence saying how the details travel), `app/cv-examples-uae/[role]/page.tsx` (the role's job title), `app/free-cv-maker-dubai/page.tsx` + `components/cv-maker-dubai/CvMakerHero.tsx` (the city), `app/jd-match/page.tsx` + `components/jd-match/JdMatchFinalCTA.tsx` ("Build & match" opens the app's JD Match screen), `package.json`.
+**Mechanism:**
+- **Notice calculator → letter (www to www):** the situation, the contract's notice days and the start date go into this site's sessionStorage on the press of the link and are removed by the letter page as it reads them. Nothing in the address. Not offered when the employer ends the contract.
+- **To the builder, nothing personal:** one word in the address from a closed list (`notice_14|30|60|90`, `role_<slug>`, `city_dubai`). The builder ignores any other word and removes it at once.
+- **Letter → builder (name, job title, company):** one button, which says what it carries. The details go from this tab to the builder's tab with `postMessage` addressed to the builder's origin, only to the tab this page opened, once. Not in an address, a cookie, storage or a request. The card's sentence says so, and "nothing you type here is sent to a server" at its foot stays true.
+- No analytics event carries any of these values. Two new `cta_id` values on existing events: `notice_carry_availability`, `resignation_carry_build_cv`.
+**Notes / risks / follow-up:**
+- A notice period the builder has no option for (45 days, say) carries nothing to the builder: the link is not drawn.
+- The letter's button opens the builder without `noopener`, on purpose (see the app's note).
+- Checked end to end from the app repo (`npm run smoke:carry`, 63 checks, both production builds at their real addresses, 390 px).
+**Suggested commit:** feat(carry): hand the notice period, the example's job title, the city and the letter's details to the next page
 
 ## [2026-12-20 21:00] Free tools 6A: one tool list, build and check at the same weight, copy buttons on example bullets
 
@@ -78,6 +102,19 @@ Format:
 - Not changed: `/resume-checker/report` with no id (Google logged `/resume-checker/report/` as a 404 on 11 Dec). It is a 404 on the app too, so it is not a guessed app path; its source link is still to be found.
 - No page, copy, analytics or consent change. Annotate the deploy time: visits that used to dead-end now reach the builder.
 **Suggested commit:** fix(redirects): send guessed app paths on www to app.makemycv.ae
+## [2026-12-18 19:45] Checker page: buttons go to the upload box; the sample score matches the app (DRAFT, held with app checker 3A)
+
+**Goal:** owner + Muse brief of 18 Dec (checker 3A): one sample score, and no second landing page between this page's button and the upload. Released together with the app's `checker-3a` branch, after the owner's approval; not before.
+**Files:**
+- edited: `app/resume-checker/page.tsx`, `components/resume-checker/FilterProblem.tsx`, `FinalCTA.tsx`, `PricingClarity.tsx`, `WhatWeCheck.tsx` — the five "check my CV" buttons link to `https://app.makemycv.ae/resume-checker#resume-checker-dropzone`. The structured data keeps the plain address.
+- edited: `components/resume-checker/HeroVisual.tsx` — the sample counts to 82 and reads "Strong" (was 87 "Good"); the words and cut points while it counts are the app's (Getting started below 40, Almost there below 65, Strong below 85, Excellent).
+**Notes / risks / follow-up:**
+- The fragment works on the app today (the box has that id); the app branch adds a small top margin for it. Analytics drop fragments, so no report changes.
+- The four category bars in the hero card (92 / 88 / 79 / 90) are unchanged: decorative, and the report's new groups are a wording decision for this page.
+- The page still says "44 checks" where it reads the app's checklist; the new report groups them into 23 rows. Copy for the owner.
+- **20 Dec, owner's brief:** the page said "44 individual checks" while a 3A report lists 23. `lib/checkerChecklist.ts` gains `REPORT_CHECK_COUNT = 23`; "What the checker looks at" and the first FAQ answer (and so its FAQPage entry) now say 23 checks built from 44 signals, and the four category cards count "signals". The sentence "it does not check for nationality" became "listed in your report but carries no points", which is what 3A does. `CHECK_COUNT` stays 44: it is what the app's endpoint returns and the contract script compares.
+- Not changed, for the owner: "40+ UAE-tuned checks" on the checker page's title and description, its steps, three calculators, the examples hub and the home tool card. It is true of the signals and no longer of the rows on a report.
+**Suggested commit:** fix(checker): link straight to the upload box; one sample score
 
 ## [2026-12-18 14:30] Analytics: `email_present` joins the shared key list
 

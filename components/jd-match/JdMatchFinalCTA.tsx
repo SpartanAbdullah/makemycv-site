@@ -2,8 +2,9 @@ import { Lock, Highlighter, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 /**
- * JdMatchFinalCTA — closes the JD Match page. CTA lands in the builder
- * (app.makemycv.ae): you build or import a CV first, then paste a job to match.
+ * JdMatchFinalCTA — closes the JD Match page. Since 6B the CTA lands on the
+ * app's JD Match screen: with a CV in the browser that is the box where the
+ * job is pasted; without one it says to build or import a CV first.
  */
 export function JdMatchFinalCTA() {
   return (
@@ -19,7 +20,9 @@ export function JdMatchFinalCTA() {
 
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Button
-            href="https://app.makemycv.ae"
+            // The JD Match screen in the app, not the builder's first step (6B):
+            // with a CV in the browser it opens on the box where the job is pasted.
+            href="https://app.makemycv.ae/jd-match"
             size="lg"
             withArrow
             data-event="cta_click"
