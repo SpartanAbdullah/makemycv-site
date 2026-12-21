@@ -6,6 +6,14 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 13:40] Wave 1 released: made-up employers and universities in the samples
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, draft app #113). Wave 1 on the site is #70, with app wave 1.
+**Files:**
+- - merged: `fictional-samples`. Conflict: this changelog only (keep both).
+**Notes / risks / follow-up:**
+- - Typecheck, lint (2 warnings), tests and build pass on the combined branch. No title, description or hero change.
+**Suggested commit:** merge: wave 1 (fictional samples)
 ## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
 
 **Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.
@@ -16,6 +24,16 @@ Format:
 - #70 makes the same change, so it will merge without a conflict on this line.
 - Checks: typecheck, lint at 2, `npm test`, `npm run build`.
 **Suggested commit:** fix(copy): the home sample employer is NasimRide (NoorRide is a real company's name)
+## [2026-12-21 10:45] Samples name no real organisation: gallery pictures, the home sample card, four sample lines (NOT released: draft PR, waits for the owner after the 28 Dec read)
+
+**Goal:** owner + Muse brief of 21 Dec: a real company or university beside invented figures is replaced with a made-up one. Pairs with the app PR on the same branch name, which changes the data the gallery pictures are made from.
+**Files:**
+- edited: `public/templates/*` (19 previews and their thumbnails, recaptured from the app's new sample data), `components/home/CvPhotoCard.tsx` ("NasimRide (sample company)" for NoorRide, "Sidra Valley University (sample)" for the American University of Sharjah, the sheet's line now names the university too), `components/templates/TemplateGrid.tsx` and `components/home/TemplateShowcase.tsx` (one line under the previews: samples, made-up people, employers, universities and figures), `app/cv-examples-uae/page.tsx` (the oil-and-gas example no longer names ADNOC), `content/blog/professional-summary-examples-uae-cv.mdx` (two example summaries no longer name Jumeirah Group, Marriott International or the American University of Sharjah), `content/blog/adapt-pakistani-cv-for-uae-jobs.mdx` (the example line reads "[your university]", three places), `scripts/import-template-previews.mjs` (`PREVIEW_SRC`).
+**Notes / risks / follow-up:**
+- "NoorRide", live on the home page since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). The names in use were searched for; the list and what each search found are in the app repo, `docs/fictional-samples-2026-12.md`.
+- Not changed: real organisations named as facts in articles (employers that hire, regulators, job sites), which carry no invented figures. The byline. Titles, descriptions and dates of the two blog posts.
+- Checks: typecheck, lint at 2, `npm test`, `npm run build`.
+**Suggested commit:** fix(samples): made-up employers and universities in the gallery, the sample card and example lines (held)
 
 ## [2026-12-20 21:00] Free tools 6A: one tool list, build and check at the same weight, copy buttons on example bullets
 

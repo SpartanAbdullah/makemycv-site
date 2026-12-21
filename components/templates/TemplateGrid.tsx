@@ -249,6 +249,12 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
           </span>
         </a>
       </div>
+      {/* Sample labelling (2026-12-21): the previews are pictures of made-up
+          CVs, and a reader should not have to guess that. */}
+      <p className="mt-8 text-center text-xs text-muted" data-testid="sample-note">
+        The CVs in these previews are samples. The people, employers,
+        universities and figures in them are made up.
+      </p>
     </>
   );
 }
