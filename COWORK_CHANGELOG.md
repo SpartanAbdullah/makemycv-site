@@ -6,6 +6,14 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 13:40] Wave 1 released: made-up employers and universities in the samples
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, draft app #113). Wave 1 on the site is #70, with app wave 1.
+**Files:**
+- - merged: `fictional-samples`. Conflict: this changelog only (keep both).
+**Notes / risks / follow-up:**
+- - Typecheck, lint (2 warnings), tests and build pass on the combined branch. No title, description or hero change.
+**Suggested commit:** merge: wave 1 (fictional samples)
 ## [2026-12-21 12:00] Home sample card: "NasimRide" replaces "NoorRide"
 
 **Goal:** owner's instruction of 21 Dec. "NoorRide", the made-up employer on the home page's sample CV since 13 Dec, is the name of a real electric-cab app in Dubai (Noor Ride). One word, www only; the rest of the samples work stays in held draft PR #70.
