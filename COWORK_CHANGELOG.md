@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-21 15:10] Wave 3A released: CTA wording, and the two privacy paragraphs that are true today
+
+**Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 3A on the site is #73 and part of #72, with app wave 3A.
+**Files:**
+- - merged: `cta-pass` (#73). Conflict: this changelog only.
+- from `policy-ai-cost-clarity` (#72), two of its three commits: the anonymous AI cost log with the corrected Clarity cookie sentence, and the cover letter from a typed summary (6C is live since wave 2). `LAST_UPDATED` is 21 December 2026.
+**Notes / risks / follow-up:**
+- - NOT released: #72's third commit, the paragraph about AI fixes. That feature is still switched off, so the paragraph waits for the switch; #72 stays open for it.
+- Nothing about payments, credits or a shared score is in the policy. No title, description or hero heading change.
+- Typecheck, lint (2 warnings), tests and build pass on the combined branch.
+**Suggested commit:** merge: wave 3A (CTA wording, privacy paragraphs true today)
 ## [2026-12-21 14:15] Wave 2 released: checker landing buttons, context carry 6B
 
 **Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 2 on the site is #65 and #69, with app wave 2.

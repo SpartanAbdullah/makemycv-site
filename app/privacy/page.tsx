@@ -89,7 +89,7 @@ export const metadata = buildPageMetadata({
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "20 December 2026";
+const LAST_UPDATED = "21 December 2026";
 
 function Section({
   title,
