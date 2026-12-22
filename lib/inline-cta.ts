@@ -25,7 +25,8 @@ export type InlineCtaTarget =
   | "leave"
   | "resignation"
   | "cover_letter"
-  | "linkedin_message";
+  | "linkedin_message"
+  | "pro";
 
 const APP_HOSTS = new Set(["app.makemycv.ae"]);
 const SITE_HOSTS = new Set(["makemycv.ae", "www.makemycv.ae"]);
@@ -38,6 +39,7 @@ const APP_PATHS: Record<string, InlineCtaTarget> = {
   "/jd-match": "jd_match",
   "/cover-letter": "cover_letter",
   "/linkedin-message": "linkedin_message",
+  "/pro": "pro",
 };
 
 /** Product routes on this site (relative hrefs or makemycv.ae absolute URLs). */
@@ -49,6 +51,7 @@ const SITE_PATHS: Record<string, InlineCtaTarget> = {
   "/notice-period-calculator": "notice",
   "/annual-leave-calculator": "leave",
   "/resignation-letter-generator": "resignation",
+  "/pro": "pro",
 };
 
 function normalisePath(pathname: string): string {

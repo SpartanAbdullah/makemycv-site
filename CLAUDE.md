@@ -2,6 +2,23 @@
 
 Marketing/content site for MakeMyCV (makemycv.ae) — UAE CV builder. Next.js 16 App Router + React 19 + Tailwind 4, Velite-powered MDX blog, deployed on Vercel, Sentry instrumented.
 
+## MakeMyCV Pro (2026-12-22)
+
+`/pro`, the strip under the home hero and the section after "Applying to a
+specific job?" sell nothing until the owner says so. `lib/pro/*` and
+`components/pro/*` are byte-identical copies of makemycv-app's, where the full
+test lives: edit both. Prices are in `lib/pro/content.ts` only; `npm run
+test:pro` fails on one typed anywhere else, on a changed home page title and
+on hype. `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's
+`NEXT_PUBLIC_KARAK_CREDITS` is switched on, then both go on in one release
+(`public/llms.txt` says "not on sale yet" by hand; `NEXT_PUBLIC_PRO_FIXES` follows
+the app's AI fixes switch).
+In an article, `<ProCta />` draws the Pro card; every post already ends with
+one. The human CV review (AED 79) is a separate paid service, so no page may
+say that Pro is the only thing we sell. No Offer or Product schema while packs
+are not on sale.
+
+
 ## Workflow rules
 
 - **All work happens on `staging`.** `main` is production; do not commit to it directly. Every other branch has been deliberately deleted.

@@ -29,6 +29,7 @@ const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
 const pageLinks = [
   { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
+  { href: "/pro", label: "MakeMyCV Pro" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -116,6 +117,7 @@ export const Footer = () => (
             <Link
               key={link.href}
               href={link.href}
+              {...(link.href === "/pro" ? { "data-event": "pro_cta_click", "data-surface": "footer" } : {})}
               className="text-sm text-white/60 transition-colors duration-150 hover:text-gold-light"
             >
               {link.label}

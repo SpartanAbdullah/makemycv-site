@@ -9,6 +9,7 @@ import { ROLE_EXAMPLES, rolePath } from '@/lib/cv-role-examples'
 const staticPaths = [
   '/',
   '/jd-match',
+  '/pro',
   '/templates',
   '/resume-checker',
   '/gratuity-calculator',

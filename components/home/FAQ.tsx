@@ -10,11 +10,22 @@
  */
 
 import { Reveal } from "@/components/ui/Reveal";
+import { PRO_OPEN } from "@/lib/config/proState";
+import { PRO_PACKS } from "@/lib/pro/content";
+import { HUMAN_REVIEW_ON } from "@/lib/features";
 
 export const homepageFaqs = [
   {
     q: "Is MakeMyCV free?",
     a: "Yes. The MakeMyCV builder is completely free — no sign-up, no paywall, no watermark on exports. You can build and download a CV in about five minutes. If it helped you, you can leave a voluntary tip on the support page toward hosting and AI costs, but the tool itself stays free.",
+  },
+  {
+    q: "Is there a paid plan?",
+    a: `There is no subscription, and the CV builder, templates, downloads and ATS checker stay free. MakeMyCV Pro${
+      PRO_OPEN ? "" : ", launching soon,"
+    } is for tailoring your CV to a specific job ad. Your first tailored CV is free; after that you buy a pack of credits once, from AED ${PRO_PACKS[0].aed}, and nothing renews.${
+      PRO_OPEN ? "" : " Packs are not on sale yet."
+    }${HUMAN_REVIEW_ON ? " A review of your CV by a person is a separate paid service." : ""}`,
   },
   {
     q: "Will my CV pass ATS filters used by UAE employers?",

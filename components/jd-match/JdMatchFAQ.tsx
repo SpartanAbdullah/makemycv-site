@@ -1,10 +1,15 @@
+import { PRO_OPEN } from "@/lib/config/proState";
+
 export type FAQItem = { id: string; q: string; a: string };
 
 export const faqItems: FAQItem[] = [
   {
     id: "free",
     q: "Is JD Match free?",
-    a: "Yes. Pasting a job description, seeing your match score, and reading the green/amber heatmap are all free. The whole builder is free to use — if it helped, you can leave an optional tip, but nothing is gated behind a payment.",
+    a: "Yes. Pasting a job description, seeing your match score, and reading the green/amber heatmap are all free, and so is the whole builder. " +
+      (PRO_OPEN
+        ? "Tailoring your CV to the ad is part of MakeMyCV Pro: your first tailored CV is free, and after that it uses credits you buy once, with no subscription."
+        : "Tailoring your CV to the ad is part of MakeMyCV Pro, which is launching soon. Until its packs are on sale, tailoring is free within a daily limit."),
   },
   {
     id: "need-cv",
