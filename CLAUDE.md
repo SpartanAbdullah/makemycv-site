@@ -17,6 +17,15 @@ In an article, `<ProCta />` draws the Pro card; every post already ends with
 one. The human CV review (AED 79) is a separate paid service, so no page may
 say that Pro is the only thing we sell. No Offer or Product schema while packs
 are not on sale.
+**What `NEXT_PUBLIC_PRO_OPEN=1` draws (built 2026-12-22, held on branch
+`pro-switch-on`):** `/terms` and `/refunds` (404 before), the payments section
+and provider names on `/privacy`, both pages in the footer and the sitemap, and
+`llms.txt` with prices. Every number on them comes from `lib/pro/content.ts`;
+`test:pro` fails on a typed one. The seller's name, licence, address and phone
+are the owner's to type (`lib/config/seller.ts`): never invent or guess one.
+A refund rule is for a change of mind and must keep the sentence that legal
+rights are not limited. Never write "including VAT" or call a receipt a tax
+invoice. The steps are in the app repo's `docs/pro-switch-on-runbook.md`.
 
 
 ## Workflow rules

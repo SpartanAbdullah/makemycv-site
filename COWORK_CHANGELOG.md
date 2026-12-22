@@ -6,6 +6,19 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-22 23:40] Pro switch-on, held: terms, refunds, payment privacy and llms.txt behind the switch
+
+**Goal:** owner's brief of 22 Dec: the pages a buyer reads, matching /pro exactly, ready and not visible. HELD until his switch-on yes.
+**Files:**
+- new: `app/terms`, `app/refunds`, `components/legal/Legal.tsx`, `lib/config/seller.ts`, `lib/llms.ts`, `app/llms.txt/route.ts`.
+- moved: `public/llms.txt` to `content/llms.txt` (served by the route; the text is the same while Pro is closed).
+- edited: `app/privacy/page.tsx`, `components/Footer.tsx`, `app/sitemap.ts`, the shared Pro files, `scripts/check-pro.ts`, `scripts/check-role-examples.ts`, `.env.example`, `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- With `NEXT_PUBLIC_PRO_OPEN` unset the visible text of the home page, /pro, /privacy, /support, /about, /jd-match, llms.txt and the sitemap was compared with production: the same.
+- The terms were not read by a lawyer, are English only, and show the seller's licensed details only if the owner types them.
+- The 5 years for payment records are not confirmed by an accountant.
+**Suggested commit:** feat(pro): terms, refunds and payment privacy behind the switch (held)
+
 ## [2026-12-22 21:30] MakeMyCV Pro: /pro, a strip and a section on the home page, the menu, the footer, the tools and the blog
 
 **Goal:** owner's brief of 22 Dec: make the paid offer findable, with nothing on sale until the owner's yes. Replaces the held price sentence of #74.
