@@ -24,4 +24,6 @@ export const PRO_LINKS = {
   pro: "/pro",
   tailor: "https://app.makemycv.ae/jd-match",
   buy: "https://app.makemycv.ae/credits",
+  terms: "/terms",
+  refunds: "/refunds",
 } as const;

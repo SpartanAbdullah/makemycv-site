@@ -11,7 +11,7 @@ test lives: edit both. Prices are in `lib/pro/content.ts` only; `npm run
 test:pro` fails on one typed anywhere else, on a changed home page title and
 on hype. `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's
 `NEXT_PUBLIC_KARAK_CREDITS` is switched on, then both go on in one release
-(`public/llms.txt` says "not on sale yet" by hand; `NEXT_PUBLIC_PRO_FIXES` follows
+(`content/llms.txt` is the closed text and `lib/llms.ts` swaps its Pro line when open; `NEXT_PUBLIC_PRO_FIXES` follows
 the app's AI fixes switch).
 In an article, `<ProCta />` draws the Pro card; every post already ends with
 one. The human CV review (AED 79) is a separate paid service, so no page may

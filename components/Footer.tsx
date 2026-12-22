@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FREE_TOOLS } from "@/lib/tools";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { Heart, MapPin } from "lucide-react";
+import { PRO_OPEN } from "@/lib/config/proState";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
 import { SOCIAL_PROFILES, type SocialId } from "@/lib/social";
 import {
@@ -195,6 +196,21 @@ export const Footer = () => (
           >
             Privacy Policy
           </Link>
+          {/* Pages that exist only while Pro packs are on sale. */}
+          {PRO_OPEN &&
+            [
+              ["/terms", "Pro Terms"],
+              ["/refunds", "Pro Refunds"],
+            ].map(([href, label]) => (
+              <span key={href} className="contents">
+                <span aria-hidden="true" className="hidden text-white/25 sm:inline">
+                  ·
+                </span>
+                <Link href={href} className="whitespace-nowrap transition-colors duration-150 hover:text-gold-light">
+                  {label}
+                </Link>
+              </span>
+            ))}
           <span aria-hidden="true" className="hidden text-white/25 sm:inline">
             ·
           </span>

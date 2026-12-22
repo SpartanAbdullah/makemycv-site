@@ -9,7 +9,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { launchOffer, PRO_OFFER_COMING, PRO_PACKS, PRO_SPENDS, proFaqs } from "../lib/pro/content";
+import { launchOffer, PRO_OFFER_COMING, PRO_PACKS, PRO_REFUND, PRO_RETENTION, PRO_SPENDS, PRO_VALID_MONTHS, proFaqs } from "../lib/pro/content";
+import { llmsText } from "../lib/llms";
+import { proTermsDate, SELLER_FACTS } from "../lib/config/seller";
 import { PRO_MOMENTS } from "../lib/pro/moments";
 import { PRO_SURFACES } from "../lib/pro/track";
 import { PRO_OPEN } from "../lib/config/proState";
@@ -41,6 +43,7 @@ check("closed unless NEXT_PUBLIC_PRO_OPEN is exactly 1, and a closed page sells 
   assert.ok(!read("components/home/ProHome.tsx").includes("PRO_LINKS.buy"));
   assert.ok(!/"@type": "(Offer|Product)"/.test(read("app/pro/page.tsx")));
   assert.equal(launchOffer(undefined, new Date()), PRO_OFFER_COMING);
+  assert.equal(launchOffer(undefined, new Date(), true), null);
 });
 
 check("the home page: title untouched, the strip under the hero, the section after the tailoring section", () => {
@@ -67,9 +70,47 @@ check("linked from the menu (both sizes), the footer, the tools, the blog and th
 
 check("the pages that speak about paying know about Pro", () => {
   for (const f of ["app/support/page.tsx", "app/about/page.tsx", "components/jd-match/JdMatchFAQ.tsx"]) assert.match(read(f), /MakeMyCV Pro/, f);
-  // A static file: it says "not on sale yet" until the switch-on release edits it.
-  assert.equal(/\/pro\): .*not on sale yet/.test(read("public/llms.txt")), !PRO_OPEN);
 });
+
+check("llms.txt follows the switch: closed it is the file as written, open it has the prices, terms and refunds", () => {
+  const file = read("content/llms.txt");
+  assert.match(file, /\/pro\): .*not on sale yet/);
+  assert.equal(llmsText(file, false), file);
+  const open = llmsText(file, true);
+  assert.doesNotMatch(open, /not on sale|launching soon/i);
+  for (const p of PRO_PACKS) assert.ok(open.includes(`AED ${p.aed}`), p.id);
+  assert.match(open, /\/terms\)[\s\S]*\/refunds\)/);
+  assert.equal(open.split("\n").length, file.split("\n").length + 2, "nothing else moves");
+  assert.throws(() => llmsText("no line", true));
+});
+
+check("terms and refunds: absent while closed, no typed number, and the rules /pro states", () => {
+  assert.deepEqual({ ...PRO_REFUND, ...PRO_RETENTION, months: PRO_VALID_MONTHS }, { fullDays: 30, lastDay: 60, paymentYears: 5, trialDays: 90, months: 12 });
+  for (const f of ["app/terms/page.tsx", "app/refunds/page.tsx"]) {
+    const src = noComments(read(f));
+    assert.match(src, /if \(!PRO_OPEN\) notFound\(\);/, f);
+    assert.doesNotMatch(src, /AED \d|\b(29|30|59|60|99|90)\b|\b\d{1,2} (days|months|years)\b/, `${f}: a number is typed`);
+    assert.doesNotMatch(src, /including VAT|tax invoice|\bTRN\b|gift card|prepaid|wallet|non-refundable|guarantee/i, f);
+  }
+  // A change-of-mind rule must never read as the end of a person's legal rights.
+  assert.match(read("app/refunds/page.tsx"), /do not limit the rights you have under UAE law/);
+  assert.match(read("app/terms/page.tsx"), /nothing here takes away a right it gives you/);
+  assert.match(read("app/sitemap.ts"), /PRO_OPEN \? \['\/terms', '\/refunds'\] : \[\]/);
+  assert.match(read("components/Footer.tsx"), /\{PRO_OPEN &&\s*\[\s*\["\/terms"/);
+});
+
+check("the privacy page says nothing about payments until packs are on sale", () => {
+  const src = read("app/privacy/page.tsx");
+  assert.match(src, /const LAST_UPDATED = PRO_OPEN \? proTermsDate\(\) : "/);
+  assert.match(src, /\{PRO_OPEN && \(\s*<Section title="MakeMyCV Pro: credits and payments" id="pro">/);
+  const drawn = src.slice(src.indexOf("export default"));
+  assert.equal(drawn.split("Ziina").length - 1, 2, "in the section and in the provider list, both on the switch");
+  assert.equal(proTermsDate(undefined), "22 December 2026");
+  assert.equal(proTermsDate("2027-01-10"), "10 January 2027");
+  assert.equal(proTermsDate("soon"), "22 December 2026");
+});
+
+if (PRO_OPEN) for (const f of SELLER_FACTS.filter((x) => !x.value.trim())) console.log(`  !!  ${f.variable} is empty: /terms does not print "${f.label}"`);
 
 check("honest words, and every card's surface is on the closed list", () => {
   const all = JSON.stringify([PRO_PACKS, PRO_SPENDS, PRO_MOMENTS, proFaqs(true), proFaqs(false)]) + drawn.map((f) => noComments(read(f))).join("\n");

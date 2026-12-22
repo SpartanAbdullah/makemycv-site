@@ -20,7 +20,7 @@ const BANNED = [
   /92%/,
 ];
 
-const llms = readFileSync(join(root, "public/llms.txt"), "utf8");
+const llms = readFileSync(join(root, "content/llms.txt"), "utf8");
 const seen = new Map<string, string>();
 const slugs = new Set<string>();
 
@@ -57,7 +57,7 @@ for (const r of ROLE_EXAMPLES) {
       if (!/^https:\/\/[^/]*\.(gov\.ae|ae)\//.test(src.url)) fail(s, `source is not an official .ae page: ${src.url}`);
     }
   }
-  if (!llms.includes(`https://www.makemycv.ae${rolePath(s)})`)) fail(s, "missing from public/llms.txt");
+  if (!llms.includes(`https://www.makemycv.ae${rolePath(s)})`)) fail(s, "missing from content/llms.txt");
 
   // Every sentence-sized string this page renders.
   const strings = [
