@@ -1,3 +1,4 @@
+import { ProCard } from '@/components/pro/ProCard'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -168,6 +169,12 @@ export default async function PostPage({ params }: Props) {
           <article className="flex-1 min-w-0">
             <div className="prose prose-stone prose-lg max-w-none prose-headings:font-bold prose-headings:text-ink prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-code:bg-paper-2 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-blockquote:border-l-accent prose-blockquote:bg-accent-soft prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:rounded-r-xl [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none prose-li:text-ink-2">
               <MDXContent code={post.body} />
+            </div>
+
+            {/* MakeMyCV Pro (22 Dec 2026): one card after the article, on
+                every post. In the middle of one: <ProCta /> in its MDX. */}
+            <div className="mt-10">
+              <ProCard id="blog" />
             </div>
 
             {/* Tags */}

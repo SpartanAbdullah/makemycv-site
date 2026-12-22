@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { trackProCta } from "@/lib/pro/track";
 
 /* /support deliberately lives in the FOOTER only (2026-08-11). The tip ask
    doesn't belong in the primary nav — it competes with the tool links for the
@@ -11,10 +12,12 @@ import { usePathname } from "next/navigation";
 /* `ctaId` marks the nav links that open a product surface; the delegated
    [data-event] dispatcher in app/layout.tsx turns the data-* attributes into a
    `cta_click` push (GA4 audit §8, 2026-10-31). Plain pages stay untracked. */
-const links: { href: string; label: string; ctaId?: string }[] = [
+const links: { href: string; label: string; ctaId?: string; pro?: true }[] = [
   { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
   { href: "/jd-match", label: "JD Match", ctaId: "navbar_jd_match" },
+  /* MakeMyCV Pro (22 Dec 2026). Counted as `pro_cta_click`, not `cta_click`. */
+  { href: "/pro", label: "Pro", pro: true },
   /* The calculators bring a third of search impressions but had no header
      link (2026-11-21). Points at the tools grid on the home page; Contact
      stays in the footer. */
@@ -76,7 +79,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-7">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -84,7 +87,8 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 {...ctaAttrs(link.ctaId)}
-                className={`relative text-sm font-semibold transition-colors duration-150 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-150 ${
+                onClick={link.pro ? () => trackProCta("nav") : undefined}
+                className={`relative whitespace-nowrap text-sm font-semibold transition-colors duration-150 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-150 ${
                   isActive
                     ? "text-accent after:w-full"
                     : "text-ink-2 hover:text-accent after:w-0 hover:after:w-full"
@@ -97,10 +101,10 @@ export const Navbar = () => {
         </div>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
           <Link
             href="/resume-checker"
-            className="inline-flex items-center gap-1.5 rounded-full bg-sheet px-5 py-2.5 text-sm font-semibold text-ink shadow-float transition-all duration-200 hover:-translate-y-px hover:text-accent hover:shadow-float-hover"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-sheet px-4 py-2.5 text-sm font-semibold text-ink shadow-float transition-all duration-200 hover:-translate-y-px xl:px-5 hover:text-accent hover:shadow-float-hover"
             data-event="cta_click"
             data-cta-id="navbar_ats_checker"
             data-cta-location="navbar"
@@ -113,7 +117,7 @@ export const Navbar = () => {
           </Link>
           <a
             href="https://app.makemycv.ae"
-            className="btn-primary px-5 py-2.5 text-sm font-semibold text-white"
+            className="btn-primary whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-white xl:px-5"
             data-event="cta_click"
             data-cta-id="navbar_build_cv"
             data-cta-location="navbar"
@@ -156,7 +160,10 @@ export const Navbar = () => {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (link.pro) trackProCta("nav_mobile");
+                  }}
                   {...ctaAttrs(link.ctaId, "_mobile")}
                   className={`text-sm font-medium transition-colors duration-150 ${
                     isActive ? "text-accent" : "text-ink-2 hover:text-accent"

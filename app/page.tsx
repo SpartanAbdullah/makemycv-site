@@ -11,6 +11,7 @@ import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ApplyToJob } from "@/components/home/ApplyToJob";
+import { ProSection, ProStrip } from "@/components/home/ProHome";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { SocialSection } from "@/components/home/SocialSection";
 import { RatingsProof } from "@/components/home/RatingsProof";
@@ -93,6 +94,9 @@ const homepageFaqSchema = faqPageSchema([
   ...homepageFaqs,
 ]);
 
+// The Pro section names the launch offer only between its two dates.
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <>
@@ -101,6 +105,8 @@ export default function HomePage() {
           which renders nothing until 25+ one-tap ratings exist. Hard rule
           stands: no fabricated user counts, no placeholder testimonials. */}
       <HeroSection />
+      {/* MakeMyCV Pro (22 Dec 2026): one line here, the section further down. */}
+      <ProStrip />
       <AiAnswer
         question={homeAiAnswer.q}
         lead={homeAiAnswer.lead}
@@ -116,6 +122,7 @@ export default function HomePage() {
           because it is the step after the CV exists. Copy rules are in the
           component. */}
       <ApplyToJob />
+      <ProSection now={new Date()} />
       <RatingsProof />
       {/* Free-tools discovery strip — the GEO landing pages (calculators,
           checker, examples) get a visible home from the homepage, not just

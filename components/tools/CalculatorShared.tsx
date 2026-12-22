@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
+import { ProCard } from "@/components/pro/ProCard";
 
 /**
  * Shared server-rendered blocks for the three calculators, built from the
@@ -63,6 +64,7 @@ const NEXT_ROLE_COPY: Record<CalculatorTool, { heading: string; body: string }> 
 export function NextRoleCta({ tool }: { tool: CalculatorTool }) {
   const copy = NEXT_ROLE_COPY[tool];
   return (
+    <>
     <div className="mt-6 rounded-2xl border border-accent/20 bg-accent-soft p-5 md:p-6">
       <p className="font-display text-lg font-bold text-ink">{copy.heading}</p>
       <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{copy.body}</p>
@@ -83,6 +85,11 @@ export function NextRoleCta({ tool }: { tool: CalculatorTool }) {
         </Link>
       </div>
     </div>
+    {/* MakeMyCV Pro (22 Dec 2026): after the free offer, never before it. */}
+    <div className="mt-4">
+      <ProCard id="tool_end" />
+    </div>
+    </>
   );
 }
 

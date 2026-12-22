@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-22 21:30] MakeMyCV Pro: /pro, a strip and a section on the home page, the menu, the footer, the tools and the blog
+
+**Goal:** owner's brief of 22 Dec: make the paid offer findable, with nothing on sale until the owner's yes. Replaces the held price sentence of #74.
+**Files:**
+- new: `app/pro/page.tsx`, `components/home/ProHome.tsx`, `lib/pro/*` and `components/pro/*` (byte-identical copies of makemycv-app's), `lib/config/proState.ts`, `scripts/check-pro.ts` (`npm run test:pro`).
+- edited: `app/page.tsx` (strip under the hero, section after the tailoring section), `components/home/FAQ.tsx` ("Is there a paid plan?"), `Navbar.tsx` (Pro link; tighter spacing from 1024 to 1279px, where the menu now stays on one line), `Footer.tsx`, `CalculatorShared.tsx` (one card under each free tool), `app/blog/[slug]/page.tsx` and `lib/mdx.tsx` (one card after each article, `<ProCta />` for use inside one), `lib/inline-cta.ts`, `app/sitemap.ts`, `.env.example`, `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- The home page's title, description and hero are unchanged. No blog article was edited.
+- `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's Karak switch is on; then both in one release, or this site goes on saying "launching soon".
+- The headline "Pro gets you shortlisted for each job" is the owner's wording; the line "No tool can promise an interview" sits with it on both pages.
+**Suggested commit:** feat(pro): MakeMyCV Pro page, home strip and section, menu and quiet cards (nothing on sale)
 ## [2026-12-21 15:10] Wave 3A released: CTA wording, and the two privacy paragraphs that are true today
 
 **Goal:** owner's approval of 21 Dec to release the held work in waves (app execution pack, app #113). Wave 3A on the site is #73 and part of #72, with app wave 3A.
