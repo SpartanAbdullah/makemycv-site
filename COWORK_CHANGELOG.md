@@ -17,6 +17,7 @@ Format:
 - With `NEXT_PUBLIC_PRO_OPEN` unset the visible text of the home page, /pro, /privacy, /support, /about, /jd-match, llms.txt and the sitemap was compared with production: the same.
 - The terms were not read by a lawyer, are English only, and show the seller's licensed details only if the owner types them.
 - The 5 years for payment records are not confirmed by an accountant.
+- After an independent review: the free tailoring is one for each internet connection, with or without an account (the pages said more); PayPal shows us a payer's name, email and country and the policy says so; the refund rules are for a change of mind, and a fault after day 60 is paid another way; /about no longer says an account holds "nothing else" once packs are on sale; an offer with a first day still ahead is not announced.
 **Suggested commit:** feat(pro): terms, refunds and payment privacy behind the switch (held)
 
 ## [2026-12-22 21:30] MakeMyCV Pro: /pro, a strip and a section on the home page, the menu, the footer, the tools and the blog
