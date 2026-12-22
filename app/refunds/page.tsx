@@ -78,19 +78,20 @@ export default function RefundsPage() {
       <LegalSection title="How to ask">
         <p>
           Email <HelloLink /> from the address you sign in with and say which pack it is about. You do not need to give a reason. We take back the unused
-          credits and send the money by hand, to the card or account you paid with. We cannot send it anywhere else or pay it in cash. Your bank decides
-          when it shows on your statement, which can take several working days.
+          credits and send the money by hand, to the card or account you paid with. For a change of mind we cannot send it anywhere else or pay it in
+          cash. Your bank decides when it shows on your statement, which can take several working days.
         </p>
       </LegalSection>
 
       <LegalSection title="If something does not work">
         <p>
           When a tailored CV, letter or message you paid for fails to generate, its credits go back to your balance by themselves. If you paid and no credits
-          arrived, open your credits page and press &ldquo;Check again&rdquo;, or email us.
+          arrived, open or reload your credits page: it checks your payment by itself. If they are still missing, email us.
         </p>
         <p>
           The rules above are for a change of mind. They do not limit the rights you have under UAE law. If what you bought does not work or is not as
-          described, write to us at any time, also after day {lastDay}, and we will put it right, or refund you in full or in part.
+          described, write to us at any time, also after day {lastDay}, and we will put it right, or refund you in full or in part. After that day the payment provider can no
+          longer send the money back, so we would agree another way with you, such as a bank transfer.
         </p>
       </LegalSection>
 
@@ -105,7 +106,7 @@ export default function RefundsPage() {
       <LegalSection title="If you dispute a payment with your bank">
         <p>
           Please write to us first: it is quicker. While a payment is under dispute its unused credits are taken out of your account, and we cannot send a
-          refund for it at the same time.
+          refund for it at the same time. If the dispute closes and the payment stays with us, email us and we put the credits back.
         </p>
         <p>
           The <Link href="/terms" className={legalLink}>terms</Link> cover everything else about credits and packs.

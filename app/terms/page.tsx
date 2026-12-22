@@ -92,8 +92,8 @@ export default function TermsPage() {
           ))}
         </ul>
         <p>
-          The price in credits is shown before you spend them. Your first tailored CV is free; without an account that is one for each internet connection. If
-          something you paid for fails to generate, its credits go back to your balance by themselves.
+          The price in credits is shown before you spend them. Your first tailored CV is free: one for each internet connection, with or
+          without an account. If something you paid for fails to generate, its credits go back to your balance by themselves.
         </p>
       </LegalSection>
 
@@ -105,8 +105,8 @@ export default function TermsPage() {
           <li>We ask the provider whether the payment is complete, then add the credits. This usually happens while you wait.</li>
         </ol>
         <p>
-          If you paid and see no credits, press &ldquo;Check again&rdquo; on the credits page, and do not pay a second time. We also check every open payment
-          once a day. Need a receipt or an invoice? Email us and we will send one.
+          If you paid and see no credits, open or reload the credits page: it checks your payment by itself. Please do not pay a second time. We also check
+          every open payment once a day. Need a receipt or an invoice? Email us and we will send one.
         </p>
       </LegalSection>
 

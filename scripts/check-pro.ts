@@ -112,6 +112,19 @@ check("the privacy page says nothing about payments until packs are on sale", ()
 
 if (PRO_OPEN) for (const f of SELLER_FACTS.filter((x) => !x.value.trim())) console.log(`  !!  ${f.variable} is empty: /terms does not print "${f.label}"`);
 
+check("once packs are on sale no page says less is kept, or more is free, than is true", () => {
+  assert.match(read("app/about/page.tsx"), /\$\{PRO_OPEN \? ", with your credits and purchases if you buy any" : ", and nothing else"\}/);
+  for (const f of ["app/privacy/page.tsx", "app/terms/page.tsx"]) {
+    assert.doesNotMatch(read(f), /Everyone gets one free|without an account that is one/, f);
+    assert.match(read(f).replace(/\s+/g, " "), /one for each internet connection, with or without an account|one free tailored CV for each internet connection, with or without an account/, f);
+  }
+  assert.match(read("app/privacy/page.tsx").replace(/\s+/g, " "), /shows us your name, PayPal email address and country/);
+  // A price that is only going to start later must not be announced beside a full price.
+  assert.equal(launchOffer("2027-01-10", new Date("2027-01-09T12:00:00Z"), true), null);
+  assert.match(launchOffer("2027-01-10", new Date("2027-01-09T21:00:00Z"), true) ?? "", /from 10 January 2027 to 6 February 2027/);
+  assert.match(launchOffer("2027-01-10", new Date("2027-01-09T12:00:00Z"), false) ?? "", /from 10 January 2027/);
+});
+
 check("honest words, and every card's surface is on the closed list", () => {
   const all = JSON.stringify([PRO_PACKS, PRO_SPENDS, PRO_MOMENTS, proFaqs(true), proFaqs(false)]) + drawn.map((f) => noComments(read(f))).join("\n");
   assert.doesNotMatch(all, /get hired|land (the|a|your) job|guarantee|dream job|hurry|limited time|last chance|ends soon|act now|most popular|best value|trusted by|\bresumes?\b(?!-)/i);

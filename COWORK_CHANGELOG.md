@@ -6,7 +6,7 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [2026-12-22 23:40] Pro switch-on, held: terms, refunds, payment privacy and llms.txt behind the switch
+## [2026-12-22 13:50] Pro switch-on, held: terms, refunds, payment privacy and llms.txt behind the switch
 
 **Goal:** owner's brief of 22 Dec: the pages a buyer reads, matching /pro exactly, ready and not visible. HELD until his switch-on yes.
 **Files:**

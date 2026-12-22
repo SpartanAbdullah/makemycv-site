@@ -324,7 +324,9 @@ export default function PrivacyPage() {
                 number, the name on your card or your billing address. We send
                 the provider the amount, the pack&apos;s name and our own payment
                 number, not your email address or your CV. They handle your
-                payment under their own privacy policies.
+                payment under their own privacy policies. If you pay with
+                PayPal, it shows us your name, PayPal email address and country
+                with the payment. We do not copy them into our database.
               </p>
               <p>
                 If you are signed in, your dashboard also stores what you note
@@ -333,11 +335,12 @@ export default function PrivacyPage() {
                 are deleted with your account.
               </p>
               <p>
-                Everyone gets one free tailored CV. To know it has been used, we
-                keep a note in your account if you are signed in. If you are not,
-                we keep a scrambled code made from your internet address for{" "}
-                {PRO_RETENTION.trialDays} days. We do not keep the address itself
-                for this, and the code is not used for anything else.
+                There is one free tailored CV for each internet connection, with
+                or without an account. To know it has been used we keep a
+                scrambled code made from your internet address for{" "}
+                {PRO_RETENTION.trialDays} days and, if you are signed in, a note
+                in your account. We do not keep the address itself for this, and
+                the code is not used for anything else.
               </p>
               <p>
                 Deleting your account deletes your credits, your notes and your
@@ -478,7 +481,7 @@ export default function PrivacyPage() {
               recordings), Formspree (contact form delivery), Anthropic
               (AI processing), Sentry (error monitoring), Supabase (ratings, the
               email list, the anonymous AI cost lines, and accounts with their
-              saved applications, stored in the European Union), Resend (sending the emails you asked for,
+              saved applications{PRO_OPEN && ", credits and payment records"}, stored in the European Union), Resend (sending the emails you asked for,
               including sign-in codes), {PRO_OPEN ? "Ziina and PayPal (payments for Pro packs), " : ""}and Ko-fi/PayPal (tips). Some of these
               providers process data in the United States or Europe. We do not
               sell or rent personal data to anyone.
