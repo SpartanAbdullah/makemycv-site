@@ -12,6 +12,7 @@ import path from "node:path";
 import { launchOffer, PRO_OFFER_COMING, PRO_PACKS, PRO_SPENDS, proFaqs } from "../lib/pro/content";
 import { PRO_MOMENTS } from "../lib/pro/moments";
 import { PRO_SURFACES } from "../lib/pro/track";
+import { PRO_OPEN } from "../lib/config/proState";
 import { homepageFaqs } from "../components/home/FAQ";
 
 const root = path.join(__dirname, "..");
@@ -53,7 +54,7 @@ check("the home page answers 'Is there a paid plan?' with the lowest price from 
   const item = homepageFaqs.find((f) => f.q === "Is there a paid plan?");
   assert.ok(item && item.a.includes(`AED ${PRO_PACKS[0].aed}`) && /no subscription/i.test(item.a));
   const words = item!.a.split(/\s+/).length;
-  assert.ok(words >= 40 && words <= 65, `${words} words`);
+  assert.ok(words >= 40 && words <= 72, `${words} words`);
 });
 
 check("linked from the menu (both sizes), the footer, the tools, the blog and the sitemap", () => {
@@ -62,6 +63,12 @@ check("linked from the menu (both sizes), the footer, the tools, the blog and th
   assert.match(read("components/tools/CalculatorShared.tsx"), /<ProCard id="tool_end" \/>/);
   assert.match(read("app/blog/[slug]/page.tsx"), /<ProCard id="blog" \/>/);
   assert.match(read("app/sitemap.ts"), /'\/pro'/);
+});
+
+check("the pages that speak about paying know about Pro", () => {
+  for (const f of ["app/support/page.tsx", "app/about/page.tsx", "components/jd-match/JdMatchFAQ.tsx"]) assert.match(read(f), /MakeMyCV Pro/, f);
+  // A static file: it says "not on sale yet" until the switch-on release edits it.
+  assert.equal(/\/pro\): .*not on sale yet/.test(read("public/llms.txt")), !PRO_OPEN);
 });
 
 check("honest words, and every card's surface is on the closed list", () => {

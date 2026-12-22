@@ -12,6 +12,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { PRO_OPEN } from "@/lib/config/proState";
 import { PRO_PACKS } from "@/lib/pro/content";
+import { HUMAN_REVIEW_ON } from "@/lib/features";
 
 export const homepageFaqs = [
   {
@@ -24,7 +25,7 @@ export const homepageFaqs = [
       PRO_OPEN ? "" : ", launching soon,"
     } is for tailoring your CV to a specific job ad. Your first tailored CV is free; after that you buy a pack of credits once, from AED ${PRO_PACKS[0].aed}, and nothing renews.${
       PRO_OPEN ? "" : " Packs are not on sale yet."
-    }`,
+    }${HUMAN_REVIEW_ON ? " A review of your CV by a person is a separate paid service." : ""}`,
   },
   {
     q: "Will my CV pass ATS filters used by UAE employers?",

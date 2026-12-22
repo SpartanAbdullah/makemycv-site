@@ -15,6 +15,7 @@ Format:
 **Notes / risks / follow-up:**
 - The home page's title, description and hero are unchanged. No blog article was edited.
 - `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's Karak switch is on; then both in one release, or this site goes on saying "launching soon".
+- The support page, the About page, the JD Match questions and `public/llms.txt` now name Pro. `llms.txt` is a static file: its "not on sale yet" is edited by hand at switch-on (`test:pro` fails until it is).
 - The headline "Pro gets you shortlisted for each job" is the owner's wording; the line "No tool can promise an interview" sits with it on both pages.
 **Suggested commit:** feat(pro): MakeMyCV Pro page, home strip and section, menu and quiet cards (nothing on sale)
 ## [2026-12-21 15:10] Wave 3A released: CTA wording, and the two privacy paragraphs that are true today

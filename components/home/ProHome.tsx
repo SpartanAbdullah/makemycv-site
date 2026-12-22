@@ -14,6 +14,7 @@ import {
   tailorsIn,
 } from "@/lib/pro/content";
 import { ProLink } from "@/components/pro/ProLink";
+import { ProOffer } from "@/components/pro/ProOffer";
 import { ProSeen } from "@/components/pro/ProSeen";
 import s from "@/components/pro/pro.module.css";
 
@@ -86,8 +87,8 @@ export function ProSection({ now }: { now: Date }) {
               </li>
             ))}
           </ul>
+          <ProOffer start={PRO_LAUNCH_START} made={offer} className={s.small} />
           <p className={s.small}>
-            {offer ? `${offer} ` : ""}
             {PRO_POWERED_BY}.
           </p>
         </div>

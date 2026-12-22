@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PRO_OPEN } from "@/lib/config/proState";
 import {
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -182,6 +183,17 @@ export default function AboutPage() {
                 support page
               </Link>
               .
+            </p>
+            <p>
+              <Link
+                href="/pro"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                MakeMyCV Pro
+              </Link>{" "}
+              is the paid part{PRO_OPEN ? "" : ", and it is launching soon"}: it
+              rewords your CV for one job ad. You pay once for a pack of
+              credits, and nothing renews.
             </p>
           </div>
 

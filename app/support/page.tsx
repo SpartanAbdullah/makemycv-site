@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
+import { PRO_OPEN } from "@/lib/config/proState";
 import { buildPageMetadata } from "@/lib/seo";
 import { KarakPicker } from "@/components/KarakPicker";
 
@@ -18,6 +19,10 @@ export const metadata = buildPageMetadata({
 });
 
 const CONTACT_EMAIL = "hello@makemycv.ae";
+
+const proAnswer = PRO_OPEN
+  ? "MakeMyCV Pro is the paid part: it tailors your CV to a job ad, from packs you buy once, with no subscription."
+  : "MakeMyCV Pro, launching soon, is the paid part: it tailors your CV to a job ad, from packs you buy once, with no subscription.";
 
 const whySupport = [
   {
@@ -50,8 +55,8 @@ const faq = [
   {
     q: "Will there be a paid version later?",
     a: HUMAN_REVIEW_ON
-      ? "The builder stays free. We also offer a separate paid human CV review."
-      : "The builder will stay free. If we ever offer paid extras, they will be separate from it.",
+      ? `The builder stays free. ${proAnswer} We also offer a separate paid human CV review.`
+      : `The builder stays free. ${proAnswer}`,
   },
   {
     q: "Can I get a refund?",
