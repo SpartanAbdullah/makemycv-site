@@ -42,7 +42,7 @@ export function ProStrip() {
 }
 
 export function ProSection({ now }: { now: Date }) {
-  const offer = launchOffer(PRO_LAUNCH_START, now);
+  const offer = launchOffer(PRO_LAUNCH_START, now, PRO_OPEN);
   return (
     <section className={s.home} aria-labelledby="home-pro" data-pro-home>
       <ProSeen surface="home_section" />
@@ -87,7 +87,7 @@ export function ProSection({ now }: { now: Date }) {
               </li>
             ))}
           </ul>
-          <ProOffer start={PRO_LAUNCH_START} made={offer} className={s.small} />
+          <ProOffer start={PRO_LAUNCH_START} open={PRO_OPEN} made={offer} className={s.small} />
           <p className={s.small}>
             {PRO_POWERED_BY}.
           </p>

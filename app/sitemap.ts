@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { canonicalUrl } from '@/lib/seo'
 import { getAllPosts } from '@/lib/blog'
+import { PRO_OPEN } from '@/lib/config/proState'
 import { HUMAN_REVIEW_ON } from '@/lib/features'
 import { ROLE_EXAMPLES, rolePath } from '@/lib/cv-role-examples'
 
@@ -26,6 +27,7 @@ const staticPaths = [
   '/contact',
   '/author/makemycv-team',
   '/privacy',
+  ...(PRO_OPEN ? ['/terms', '/refunds'] : []),
   ...(HUMAN_REVIEW_ON ? ['/human-cv-review'] : []),
 ]
 

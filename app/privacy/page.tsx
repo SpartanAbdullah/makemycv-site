@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
+import { LegalSection as Section } from "@/components/legal/Legal";
+import { PRO_OPEN } from "@/lib/config/proState";
+import { proTermsDate } from "@/lib/config/seller";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
+import { PRO_REFUND, PRO_RETENTION } from "@/lib/pro/content";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -86,29 +90,22 @@ export const metadata = buildPageMetadata({
  *   stripContact removes email addresses, phone numbers and links in the
  *   browser before sending. Same route, not logged or stored. The sentence
  *   below ships with that release, not before.
+ * - MakeMyCV Pro (22 Dec 2026): everything drawn on PRO_OPEN is true only
+ *   once packs are on sale, and is not on the page before. Stored in Supabase
+ *   (EU) by the app: pro_credit_ledger (credits in and out, by kind),
+ *   pro_payments (pack, credits, amount, currency, dates, status, provider,
+ *   the provider's reference; no card or payer details),
+ *   pro_application_tracking (status, company, match score before and after),
+ *   pro_credit_marks and a keyed hash of the address for the free tailoring.
+ *   After an account is deleted a payment row stays 5 years with no link to
+ *   the person; a checkout still open at that moment stays up to 30 days.
+ *   The numbers come from PRO_RETENTION, which the app's tests compare with
+ *   lib/credits/policy.ts. The 5 years are the owner's decision; an
+ *   accountant has not confirmed them.
  * - Tips: Ko-fi → PayPal, external checkout only.
  */
 
-const LAST_UPDATED = "21 December 2026";
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mt-10">
-      <h2 className="font-display text-2xl font-bold tracking-tight-2 text-ink">
-        {title}
-      </h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-2">
-        {children}
-      </div>
-    </section>
-  );
-}
+const LAST_UPDATED = PRO_OPEN ? proTermsDate() : "21 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -144,8 +141,8 @@ export default function PrivacyPage() {
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-2">
               <li>
                 The CV you build lives in your browser, not on our servers. An
-                account is optional, and it keeps only the applications you
-                choose to save.
+                account is optional, and it keeps{" "}
+                {PRO_OPEN ? "the applications you choose to save and any credits you buy." : "only the applications you choose to save."}
               </li>
               <li>
                 AI features send only the text you ask us to work on, return the
@@ -168,6 +165,12 @@ export default function PrivacyPage() {
                 is shown only if you tick the box. Email tips need a confirmed
                 sign-up and leave with one click.
               </li>
+              {PRO_OPEN && (
+                <li>
+                  If you buy a MakeMyCV Pro pack, we store the purchase and what
+                  you spend credits on, never your card details.
+                </li>
+              )}
               <li>
                 We never sell your data, and we never see your card details.
               </li>
@@ -302,8 +305,60 @@ export default function PrivacyPage() {
               provider&apos;s routine backups are replaced within 30 days. An
               account that has not been signed in to for 24 months is deleted
               in the same way.
+              {PRO_OPEN && " If you ever bought a pack, we keep a record of the payment without your name or email address: see the next section."}
             </p>
           </Section>
+
+          {PRO_OPEN && (
+            <Section title="MakeMyCV Pro: credits and payments" id="pro">
+              <p>
+                Buying credits is optional and needs an account. We store a list
+                of your credits (what you bought, what kind of thing you spent
+                them on, and when they expire) and, for each payment, which pack
+                it was, the amount, the dates, whether it succeeded and the
+                payment provider&apos;s reference number.
+              </p>
+              <p>
+                You type your card details on the payment provider&apos;s own
+                page, Ziina or PayPal. We never receive or store your card
+                number, the name on your card or your billing address. We send
+                the provider the amount, the pack&apos;s name and our own payment
+                number, not your email address or your CV. They handle your
+                payment under their own privacy policies. If you pay with
+                PayPal, it shows us your name, PayPal email address and country
+                with the payment. We do not copy them into our database.
+              </p>
+              <p>
+                If you are signed in, your dashboard also stores what you note
+                about each saved application: its status, a company name if you
+                type one, and the match score before and after tailoring. These
+                are deleted with your account.
+              </p>
+              <p>
+                There is one free tailored CV for each internet connection, with
+                or without an account. To know it has been used we keep a
+                scrambled code made from your internet address for{" "}
+                {PRO_RETENTION.trialDays} days and, if you are signed in, a note
+                in your account. We do not keep the address itself for this, and
+                the code is not used for anything else.
+              </p>
+              <p>
+                Deleting your account deletes your credits, your notes and your
+                applications straight away. Unused credits you bought in the last{" "}
+                {PRO_REFUND.lastDay} days are refunded, as the{" "}
+                <Link href="/refunds" className="font-semibold text-accent underline underline-offset-2">
+                  refund rules
+                </Link>{" "}
+                say. We keep a record of each payment (the pack, the amount, the
+                dates, any refund and the provider&apos;s reference number) for{" "}
+                {PRO_RETENTION.paymentYears} years after that, for tax and
+                accounting. It no longer carries your email address or anything
+                else from your account. A payment you started and did not finish
+                is kept for up to 30 days, also without your email address, in
+                case the money still arrives.
+              </p>
+            </Section>
+          )}
 
           <Section title="Contact form">
             <p>
@@ -426,8 +481,8 @@ export default function PrivacyPage() {
               recordings), Formspree (contact form delivery), Anthropic
               (AI processing), Sentry (error monitoring), Supabase (ratings, the
               email list, the anonymous AI cost lines, and accounts with their
-              saved applications, stored in the European Union), Resend (sending the emails you asked for,
-              including sign-in codes), and Ko-fi/PayPal (tips). Some of these
+              saved applications{PRO_OPEN && ", credits and payment records"}, stored in the European Union), Resend (sending the emails you asked for,
+              including sign-in codes), {PRO_OPEN ? "Ziina and PayPal (payments for Pro packs), " : ""}and Ko-fi/PayPal (tips). Some of these
               providers process data in the United States or Europe. We do not
               sell or rent personal data to anyone.
             </p>
@@ -461,7 +516,7 @@ export default function PrivacyPage() {
               site does, the honest answer is that we hold nothing — your CV is
               on your device. For anything we do hold (a contact-form email, an
               ATS report link, a rating quote, an email sign-up, an account
-              and its saved applications), email{" "}
+              and its saved applications{PRO_OPEN ? ", a purchase" : ""}), email{" "}
               <a
                 href="mailto:hello@makemycv.ae"
                 className="font-semibold text-accent underline underline-offset-2"
