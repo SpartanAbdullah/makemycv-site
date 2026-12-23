@@ -6,6 +6,19 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-23 21:00] Home page fits phones of 344px and narrower
+
+**Goal:** owner's brief of 23 Dec: the home page ran 14px off the side at 344px and 38px at 320px. Fix the cause, not hide it.
+**Files:** `components/ui/Button.tsx`, `components/home/ApplyToJob.tsx`, `components/feedback/FeedbackSeen.tsx` (a comment, byte-identical with the app's), `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- The cause: the shared button held every label to one line, so "Turn my experience into a CV" was always 334px wide. The `whitespace-normal` that "Tailor my CV to a job ad" passed in never took effect.
+- Under 380px a label may now take two lines and the button's sides are 24px. From 380px up nothing changes.
+- `/free-cv-maker-dubai` had the same fault from the same button and is fixed with it. Buttons on `/resume-checker` and `/jd-match` no longer stick out of their column.
+- The text in the "When you apply" card no longer reaches the edge of the card at 360px.
+- The check is in the app repo: `npm run smoke:pro` with `SMOKE_SITE`, seven pages at 320, 344 and 360px; it also fails if the page is cut off to fit.
+- Titles, meta, words and prices are unchanged. Rollback point: main `b8f5de3`.
+**Suggested commit:** fix(home): buttons may wrap on the narrowest phones
+
 ## [2026-12-23 19:30] MakeMyCV PRO: a name in type and a gold badge, no icon
 
 **Goal:** owner's brief of 23 Dec: the small gold thread icon looked cheap and said nothing. Replace it everywhere with "MakeMyCV" and a gold PRO badge.

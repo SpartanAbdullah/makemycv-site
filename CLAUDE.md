@@ -174,4 +174,8 @@ reintroduced next week.
 
 - `withSentryConfig` wraps next.config — headers() and redirects() must survive any refactor there; verify with `curl -sI https://makemycv.ae/pricing`.
 - Next 16 dynamic imports have a known gotcha (see memory / DECISION_LOG) — prefer static imports unless needed.
+- **The page has to fit a 320px phone by itself.** The shared `Button` keeps a label on one line from 380px up and
+  lets it wrap below (a 334px button pushed the home page sideways until 2026-12-23). Never hide a page that is too
+  wide with overflow, and never pass `whitespace-*` to `Button`: it does not win over the base class.
+  The app repo's `npm run smoke:pro` with `SMOKE_SITE` reads seven pages at 320, 344 and 360px.
 - `.velite/` and `tsconfig.tsbuildinfo` are generated; never hand-edit.
