@@ -4,7 +4,7 @@ Marketing/content site for MakeMyCV (makemycv.ae) — UAE CV builder. Next.js 16
 
 ## MakeMyCV Pro (2026-12-22)
 
-`/pro`, the strip under the home hero and the section after "Applying to a
+`/pro`, the card in the home hero and the section after "Applying to a
 specific job?" sell nothing until the owner says so. `lib/pro/*` and
 `components/pro/*` are byte-identical copies of makemycv-app's, where the full
 test lives: edit both. Prices are in `lib/pro/content.ts` only; `npm run
@@ -13,6 +13,17 @@ on hype. `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's
 `NEXT_PUBLIC_KARAK_CREDITS` is switched on, then both go on in one release
 (`content/llms.txt` is the closed text and `lib/llms.ts` swaps its Pro line when open; `NEXT_PUBLIC_PRO_FIXES` follows
 the app's AI fixes switch).
+**One Pro place on each page (2026-12-23).** `lib/pro-placement.ts` says which
+card an article, an example role and a calculator gets, each about what that
+page's reader is doing; the other pages draw one `<ProBand id="…" />`. Never
+two on a page, never the same link words twice (`test:pro` checks both, and
+that every article on the map exists). The menu's gold pill is `ProPill`;
+"Home" is in the wide menu only from 1400px so that the pill fits. /pro has a
+button that stays in reach on a phone, and it stands above the cookie banner
+through `--mmcv-consent-clear` (`components/consent/ConsentClearance.tsx`,
+copied from the app): anything else pinned to the bottom uses the same
+property. The home page's title, description, headline and free button are not
+Pro's to change.
 In an article, `<ProCta />` draws the Pro card; every post already ends with
 one. The human CV review (AED 79) is a separate paid service, so no page may
 say that Pro is the only thing we sell. No Offer or Product schema while packs

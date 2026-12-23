@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
 import { ProCard } from "@/components/pro/ProCard";
+import { PRO_TOOL_CARDS } from "@/lib/pro-placement";
 
 /**
  * Shared server-rendered blocks for the three calculators, built from the
@@ -87,7 +88,7 @@ export function NextRoleCta({ tool }: { tool: CalculatorTool }) {
     </div>
     {/* MakeMyCV Pro (22 Dec 2026): after the free offer, never before it. */}
     <div className="mt-4">
-      <ProCard id="tool_end" />
+      <ProCard id={PRO_TOOL_CARDS[tool]} />
     </div>
     </>
   );

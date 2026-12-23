@@ -1,6 +1,7 @@
 import { Check, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CvPhotoCard } from "./CvPhotoCard";
+import { ProHeroCard } from "./ProHome";
 
 export function HeroSection() {
   return (
@@ -17,9 +18,10 @@ export function HeroSection() {
 
       {/* Wide section, narrow readable text: the container runs near
           full-viewport; the copy column itself is capped at ~60ch. */}
-      {/* Mobile keeps a tighter stack (py-12/gap-10) so the CV card's photo
-          crests the fold as a scroll cue; the 80-100px+ padding is md+. */}
-      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-6 py-12 md:gap-16 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-10 lg:py-[104px] xl:px-14">
+      {/* Mobile keeps a tighter stack (py-12/gap-10) so what follows
+          the free button crests the fold as a scroll cue: since 23 Dec 2026
+          the MakeMyCV Pro card, short on a phone, then the CV; the 80-100px+ padding is md+. */}
+      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-6 py-12 md:gap-16 md:px-10 md:py-16 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-14 xl:px-14">
         {/* Left — copy block */}
         <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
           <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent md:text-xs">
@@ -83,6 +85,13 @@ export function HeroSection() {
               </li>
             ))}
           </ul>
+
+          {/* MakeMyCV Pro (23 Dec 2026, owner's brief): second to the free
+              button and under it. On a wide window it fills room the column
+              already had beside the CV. */}
+          <div className="mt-8 flex w-full justify-center lg:justify-start">
+            <ProHeroCard />
+          </div>
         </div>
 
         {/* Right — the product itself: a filled UAE-format CV */}

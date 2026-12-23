@@ -1,6 +1,7 @@
 import { getAllPosts, categories as ALL_CATEGORIES, formatDate } from '@/lib/blog'
 import { buildPageMetadata } from '@/lib/seo'
 import { BlogIndexClient, type CardPost } from '@/components/blog/BlogIndexClient'
+import { ProBand } from '@/components/pro/ProBand'
 
 // One helper, one title: <title>, og:title and twitter:title stay identical
 // (the hand-written block they replace had drifted to two different titles).
@@ -71,6 +72,8 @@ export default function BlogPage() {
 
       {/* Search + filter + grid (Client) */}
       <BlogIndexClient posts={cards} categories={categories} />
+
+      <ProBand id="blog_index" />
 
       {/* Closing CTA — alternate warm surface */}
       <section className="border-t border-line bg-paper-2">

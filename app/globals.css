@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* MakeMyCV Pro (components/pro/pro.module.css) keeps the menu bar's own edges:
+   px-6 md:px-10 xl:px-14 inside 1400px, as in components/Navbar.tsx. */
+:root { --pro-max: 1400px; --pro-gutter: 24px; }
+@media (min-width: 768px) { :root { --pro-gutter: 40px; } }
+@media (min-width: 1280px) { :root { --pro-gutter: 56px; } }
+
 @theme inline {
   /* ════════════════════════════════════════════════════════════════════
      Design system v2 — "Warm paper" (2026-07 redesign sprint).

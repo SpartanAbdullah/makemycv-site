@@ -5,6 +5,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { getAllTemplates } from "@/lib/templates";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { ProBand } from "@/components/pro/ProBand";
 import { TemplateGrid } from "@/components/templates/TemplateGrid";
 import { ReadNext } from "@/components/seo/ReadNext";
 
@@ -150,6 +151,7 @@ export default function TemplatesPage() {
         </div>
       </section>
 
+      <ProBand id="templates" />
       {/* Conversion close — the browse page must not dead-end at the ATS
           fear panel; same green band the homepage funnels into. */}
       {/* B5 — format, photo and ATS guides: the decisions people make while

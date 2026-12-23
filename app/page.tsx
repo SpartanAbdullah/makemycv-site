@@ -11,7 +11,7 @@ import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ApplyToJob } from "@/components/home/ApplyToJob";
-import { ProSection, ProStrip } from "@/components/home/ProHome";
+import { ProSection } from "@/components/home/ProHome";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { SocialSection } from "@/components/home/SocialSection";
 import { RatingsProof } from "@/components/home/RatingsProof";
@@ -105,8 +105,6 @@ export default function HomePage() {
           which renders nothing until 25+ one-tap ratings exist. Hard rule
           stands: no fabricated user counts, no placeholder testimonials. */}
       <HeroSection />
-      {/* MakeMyCV Pro (22 Dec 2026): one line here, the section further down. */}
-      <ProStrip />
       <AiAnswer
         question={homeAiAnswer.q}
         lead={homeAiAnswer.lead}

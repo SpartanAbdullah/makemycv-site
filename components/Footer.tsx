@@ -14,6 +14,7 @@ import {
   IconThreadsGlyph,
   IconXGlyph,
 } from "@/components/SocialIcons";
+import { ProLink } from "@/components/pro/ProLink";
 
 const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
   linkedin: IconLinkedInGlyph,
@@ -31,7 +32,7 @@ const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
 const pageLinks = [
   { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
-  { href: "/pro", label: "MakeMyCV Pro" },
+  { href: "/pro", label: "MakeMyCV Pro: a CV for each job" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -120,16 +121,21 @@ export const Footer = () => (
           Pages
         </p>
         <div className="flex flex-col gap-2">
-          {pageLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              {...(link.href === "/pro" ? { "data-event": "pro_cta_click", "data-surface": "footer" } : {})}
-              className="text-sm text-white/60 transition-colors duration-150 hover:text-gold-light"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {pageLinks.map((link) =>
+            link.href === "/pro" ? (
+              <ProLink key={link.href} href={link.href} surface="footer" className="text-sm font-semibold text-gold-light hover:underline">
+                {link.label}
+              </ProLink>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-white/60 transition-colors duration-150 hover:text-gold-light"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </div>
       </div>
 

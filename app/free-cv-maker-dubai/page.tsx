@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
 import { CareerToolLinks } from "@/components/seo/CareerToolLinks";
 import { ReadNext } from "@/components/seo/ReadNext";
+import { ProBand } from "@/components/pro/ProBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { CvMakerHero } from "@/components/cv-maker-dubai/CvMakerHero";
@@ -509,6 +510,7 @@ export default function CvMakerDubaiPage() {
         ctaIdPrefix="cv_maker_dubai"
       />
       <CvMakerComparison />
+      <ProBand id="cv_maker" />
       <CvMakerFAQ />
       {/* B5 — Dubai-specific how-to, the photo question, and summary copy. */}
       <ReadNext
