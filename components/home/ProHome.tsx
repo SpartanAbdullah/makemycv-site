@@ -21,7 +21,7 @@ import { PRO_HERO_LOOM } from "@/lib/pro/threads";
 import { ProBenefits } from "@/components/pro/ProBenefits";
 import { ProLink } from "@/components/pro/ProLink";
 import { ProLoom } from "@/components/pro/ProLoom";
-import { ProMark } from "@/components/pro/ProMark";
+import { ProName } from "@/components/pro/ProName";
 import { ProOffer } from "@/components/pro/ProOffer";
 import { ProThreadLine } from "@/components/pro/ProThreadLine";
 import { ProSeen } from "@/components/pro/ProSeen";
@@ -45,8 +45,7 @@ export function ProHeroCard() {
     <aside className={s.heroCard} aria-label={PRO_NAME} data-pro-hero-card>
       <ProSeen surface="home_hero" />
       <p className={s.brandLine}>
-        <ProMark />
-        <strong>{PRO_NAME}</strong>
+        <ProName />
         {!PRO_OPEN && <span className={s.soon}>{PRO_SOON_LABEL}</span>}
       </p>
       <p className={s.heroCardLine}>
@@ -82,8 +81,7 @@ export function ProSection({ now }: { now: Date }) {
       <ProSeen surface="home_section" />
       <div className={s.wrap}>
         <p className={s.brandLine}>
-          <ProMark />
-          <strong>{PRO_NAME}</strong>
+          <ProName />
           {!PRO_OPEN && <span className={s.soon}>{PRO_SOON_LABEL}</span>}
         </p>
         <h2 id="home-pro" className={`${s.h2} ${s.homeTitle}`}>
