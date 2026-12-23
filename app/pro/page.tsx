@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FeedbackLine } from "@/components/feedback/FeedbackLine";
 import { ProPage } from "@/components/pro/ProPage";
 import { PRO_OPEN } from "@/lib/config/proState";
 import { proFaqs } from "@/lib/pro/content";
@@ -27,6 +28,11 @@ export default function Page() {
     <>
       <JsonLd data={faqPageSchema(proFaqs(PRO_OPEN))} />
       <ProPage now={new Date()} />
+      <FeedbackLine
+        surface="pro_page"
+        className="mx-auto max-w-2xl px-5 py-8 text-center text-sm leading-relaxed text-ink-2"
+        linkClassName="inline-flex min-h-11 items-center font-semibold text-accent-deep underline underline-offset-2 hover:decoration-2"
+      />
     </>
   );
 }

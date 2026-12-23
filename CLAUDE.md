@@ -28,6 +28,14 @@ rights are not limited. Never write "including VAT" or call a receipt a tax
 invoice. The steps are in the app repo's `docs/pro-switch-on-runbook.md`.
 
 
+## The feedback and review ask (2026-12-23)
+
+"Did MakeMyCV help?" is one line of text in the footer, on /about and on /pro (`FeedbackLine`),
+with a `mailto:` and, only when `NEXT_PUBLIC_REVIEW_URL` is set, a link to the public review page.
+`lib/feedback/ask.ts` and `components/feedback/{FeedbackLine,FeedbackSeen}.tsx` are byte-identical
+copies of the app's: edit both. The cards and the rules (nothing offered for a review, everybody
+asked alike, no form) are in the app's CLAUDE.md. `npm run test:feedback` checks this side.
+
 ## Workflow rules
 
 - **All work happens on `staging`.** `main` is production; do not commit to it directly. Every other branch has been deliberately deleted.
