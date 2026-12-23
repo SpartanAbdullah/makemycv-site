@@ -15,6 +15,7 @@ import {
   IconXGlyph,
 } from "@/components/SocialIcons";
 import { ProLink } from "@/components/pro/ProLink";
+import { ProName } from "@/components/pro/ProName";
 
 const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
   linkedin: IconLinkedInGlyph,
@@ -124,7 +125,11 @@ export const Footer = () => (
           {pageLinks.map((link) =>
             link.href === "/pro" ? (
               <ProLink key={link.href} href={link.href} surface="footer" className="text-sm font-semibold text-gold-light hover:underline">
-                {link.label}
+                <ProName />
+                <span className="ml-2">
+                  <span className="sr-only">: </span>
+                  {link.label.split(": ")[1]}
+                </span>
               </ProLink>
             ) : (
               <Link
