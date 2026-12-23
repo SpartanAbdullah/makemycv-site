@@ -66,7 +66,7 @@ export default function RefundsPage() {
         </div>
         <p>
           An example: you paid AED {pack.aed} for the {pack.name} pack and used {count(USED)} of its {count(pack.credits)} credits. The other{" "}
-          {count(pack.credits - USED)} are worth {share(pack.credits - USED)}, and that is your refund. If you bought at an offer price, the sum starts from
+          {count(pack.credits - USED)} are worth {share(pack.credits - USED)}, and that is your refund. The sum always starts from
           the price you paid. We do not take off any fee.
         </p>
         <p>

@@ -6,6 +6,15 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-23 13:00] Pro switch-on, released with the switch off: new headline, no word of an offer
+
+**Goal:** the owner's switch-on yes of 23 Dec: merge the held work, sell nothing yet. The real-money yes is NOT given.
+**Files:** `lib/pro/content.ts` (byte-identical with the app's), `components/pro/ProPage.tsx` (same), `app/refunds/page.tsx` (hidden until packs are on sale; no longer mentions an offer price), `scripts/check-pro.ts`, `.env.example`.
+**Notes / risks / follow-up:**
+- The headline on /pro and in the home page section is "One CV gets you seen. Pro fits it to each job." The home page's title, description and hero are unchanged.
+- "Launch offer coming" is gone: no discount is advertised or hinted at before the UAE promotion permit is confirmed. Do not set `NEXT_PUBLIC_KARAK_LAUNCH_START` before that.
+- Rollback point before this release: main `136b2d5`. The owner's steps are in the app repo, `docs/pro-switch-on-runbook.md`.
+**Suggested commit:** feat(pro): headline and no offer wording
 ## [2026-12-22 13:50] Pro switch-on, held: terms, refunds, payment privacy and llms.txt behind the switch
 
 **Goal:** owner's brief of 22 Dec: the pages a buyer reads, matching /pro exactly, ready and not visible. HELD until his switch-on yes.

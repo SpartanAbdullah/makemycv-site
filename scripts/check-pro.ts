@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { launchOffer, PRO_OFFER_COMING, PRO_PACKS, PRO_REFUND, PRO_RETENTION, PRO_SPENDS, PRO_VALID_MONTHS, proFaqs } from "../lib/pro/content";
+import { launchOffer, PRO_HEADLINE, PRO_PACKS, PRO_REFUND, PRO_RETENTION, PRO_SPENDS, PRO_VALID_MONTHS, proFaqs } from "../lib/pro/content";
 import { llmsText } from "../lib/llms";
 import { proTermsDate, SELLER_FACTS } from "../lib/config/seller";
 import { PRO_MOMENTS } from "../lib/pro/moments";
@@ -42,7 +42,9 @@ check("closed unless NEXT_PUBLIC_PRO_OPEN is exactly 1, and a closed page sells 
   assert.match(read("components/pro/ProPage.tsx"), /\{PRO_OPEN \? \(\s*<ProLink href=\{PRO_LINKS\.buy\}/);
   assert.ok(!read("components/home/ProHome.tsx").includes("PRO_LINKS.buy"));
   assert.ok(!/"@type": "(Offer|Product)"/.test(read("app/pro/page.tsx")));
-  assert.equal(launchOffer(undefined, new Date()), PRO_OFFER_COMING);
+  assert.equal(launchOffer(undefined, new Date()), null);
+  assert.doesNotMatch(noComments(read("app/refunds/page.tsx")), /offer/i, "no discount is hinted at without a date");
+  assert.equal(PRO_HEADLINE.second, "Pro fits it to each job.");
   assert.equal(launchOffer(undefined, new Date(), true), null);
 });
 
