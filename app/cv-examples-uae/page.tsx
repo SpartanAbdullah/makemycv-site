@@ -6,6 +6,7 @@ import { buildPageMetadata, APP_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
 import { ReadNext } from "@/components/seo/ReadNext";
+import { ProBand } from "@/components/pro/ProBand";
 import { faqPageSchema } from "@/lib/seo-schema";
 import { ROLE_EXAMPLES, rolePath } from "@/lib/cv-role-examples";
 
@@ -291,6 +292,8 @@ export default function CvExamplesUaePage() {
           </dl>
         </div>
       </section>
+
+      <ProBand id="examples" />
 
       {/* Sector guides — the long-form counterparts to the bullets above
           (hospitality and nursing are the two sector CV guides; the summary

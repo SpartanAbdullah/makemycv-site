@@ -15,6 +15,9 @@ import { proTermsDate, SELLER_FACTS } from "../lib/config/seller";
 import { PRO_MOMENTS } from "../lib/pro/moments";
 import { PRO_SURFACES } from "../lib/pro/track";
 import { PRO_OPEN } from "../lib/config/proState";
+import { PRO_ARTICLES, PRO_ROLE_THREADS, PRO_TOOL_CARDS, proCardForPost } from "../lib/pro-placement";
+import { PRO_THREADS } from "../lib/pro/threads";
+import { ROLE_EXAMPLES } from "../lib/cv-role-examples";
 import { homepageFaqs } from "../components/home/FAQ";
 
 const root = path.join(__dirname, "..");
@@ -48,10 +51,12 @@ check("closed unless NEXT_PUBLIC_PRO_OPEN is exactly 1, and a closed page sells 
   assert.equal(launchOffer(undefined, new Date(), true), null);
 });
 
-check("the home page: title untouched, the strip under the hero, the section after the tailoring section", () => {
+check("the home page: title untouched, the card in the hero under the free button, the section after the tailoring section", () => {
   const home = read("app/page.tsx");
   assert.ok(home.includes('title: "UAE CV Format 2026: Free ATS CV Builder, No Sign-Up | MakeMyCV.ae"'));
-  assert.match(home, /<HeroSection \/>\s*(\{\/\*[\s\S]*?\*\/\}\s*)?<ProStrip \/>/);
+  const hero = read("components/home/HeroSection.tsx");
+  assert.equal((hero.match(/<ProHeroCard \/>/g) ?? []).length, 1);
+  assert.ok(hero.indexOf("<ProHeroCard />") > hero.lastIndexOf("<Button"), "Pro comes after the free button, never before it");
   assert.match(home, /<ApplyToJob \/>\s*(\{\/\*[\s\S]*?\*\/\}\s*)?<ProSection now=/);
 });
 
@@ -65,9 +70,43 @@ check("the home page answers 'Is there a paid plan?' with the lowest price from 
 check("linked from the menu (both sizes), the footer, the tools, the blog and the sitemap", () => {
   assert.match(read("components/Navbar.tsx"), /href: "\/pro", label: "Pro"/);
   assert.match(read("components/Footer.tsx"), /href="\/pro"|href: "\/pro"/);
-  assert.match(read("components/tools/CalculatorShared.tsx"), /<ProCard id="tool_end" \/>/);
-  assert.match(read("app/blog/[slug]/page.tsx"), /<ProCard id="blog" \/>/);
+  assert.match(read("components/tools/CalculatorShared.tsx"), /<ProCard id=\{PRO_TOOL_CARDS\[tool\]\} \/>/);
+  assert.match(read("app/blog/[slug]/page.tsx"), /<ProCard id=\{proCardForPost\(post\.slugPath\)\} \/>/);
   assert.match(read("app/sitemap.ts"), /'\/pro'/);
+});
+
+check("one card for each page, in its own words, and never two", () => {
+  const places: Record<string, string> = {
+    "app/templates/page.tsx": "templates",
+    "app/cv-examples-uae/page.tsx": "examples",
+    "app/cv-examples-uae/[role]/page.tsx": "example_role",
+    "app/jd-match/page.tsx": "jd_match_page",
+    "app/resume-checker/page.tsx": "checker_page",
+    "app/free-cv-maker-dubai/page.tsx": "cv_maker",
+    "app/uae-job-ads-study/page.tsx": "study",
+    "app/blog/page.tsx": "blog_index",
+  };
+  for (const [f, id] of Object.entries(places)) assert.deepEqual(read(f).match(/<Pro(Band|Card) id="[a-z_]+"/g), [`<ProBand id="${id}"`], f);
+  const links = Object.values(PRO_MOMENTS).map((m) => m.cta);
+  const twice = links.filter((c, i) => links.indexOf(c) !== i);
+  assert.ok(twice.every((c) => c === "Fit my CV to a job ad"), `the same link words in two places: ${twice.join(", ")}`);
+});
+
+check("the map from article, role and tool to a card holds only pages that exist", () => {
+  const posts = fs.readdirSync(path.join(root, "content/blog")).map((f) => f.replace(/\.mdx$/, ""));
+  const mapped = Object.values(PRO_ARTICLES).flatMap((s) => s ?? []);
+  assert.equal(new Set(mapped).size, mapped.length, "an article is on the map twice");
+  for (const slug of mapped) assert.ok(posts.includes(slug), slug);
+  for (const slug of posts) assert.equal(("surface" in PRO_MOMENTS[proCardForPost(slug)] ? "blog" : proCardForPost(slug)), "blog", slug);
+  assert.deepEqual(Object.keys(PRO_ROLE_THREADS).sort(), ROLE_EXAMPLES.map((r) => r.slug).sort());
+  for (const t of Object.values(PRO_ROLE_THREADS)) assert.ok(t in PRO_THREADS, t);
+  assert.deepEqual(Object.keys(PRO_TOOL_CARDS), ["gratuity", "notice", "leave", "resignation"]);
+});
+
+check("the button that stays in reach on a phone stands above the cookie banner", () => {
+  assert.match(read("app/layout.tsx"), /<ConsentClearance \/>/);
+  assert.match(read("components/pro/pro.module.css"), /\.sticky \{[^}]*bottom: var\(--mmcv-consent-clear, 0px\)/);
+  assert.match(read("components/consent/ConsentBanner.tsx"), /aria-label="Cookie settings"/);
 });
 
 check("the pages that speak about paying know about Pro", () => {
@@ -130,7 +169,7 @@ check("once packs are on sale no page says less is kept, or more is free, than i
 check("honest words, and every card's surface is on the closed list", () => {
   const all = JSON.stringify([PRO_PACKS, PRO_SPENDS, PRO_MOMENTS, proFaqs(true), proFaqs(false)]) + drawn.map((f) => noComments(read(f))).join("\n");
   assert.doesNotMatch(all, /get hired|land (the|a|your) job|guarantee|dream job|hurry|limited time|last chance|ends soon|act now|most popular|best value|trusted by|\bresumes?\b(?!-)/i);
-  for (const id of Object.keys(PRO_MOMENTS)) assert.ok((PRO_SURFACES as readonly string[]).includes(id), id);
+  for (const [id, m] of Object.entries(PRO_MOMENTS)) assert.ok((PRO_SURFACES as readonly string[]).includes("surface" in m ? m.surface : id), id);
 });
 
 console.log(`\nMakeMyCV Pro: ${done} checks passed`);

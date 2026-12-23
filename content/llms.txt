@@ -73,7 +73,7 @@ Each page has a direct answer to what the CV should include, five illustrative w
 
 ## About
 - [About MakeMyCV.ae](https://www.makemycv.ae/about): Who built it and why.
-- [MakeMyCV Pro](https://www.makemycv.ae/pro): The paid part, launching soon and not on sale yet. It rewords a CV for one job ad and writes the matching cover letter and recruiter message, from one-time packs of credits with no subscription. The CV builder, templates, downloads and ATS checker stay free.
+- [MakeMyCV Pro](https://www.makemycv.ae/pro): The paid part, launching soon and not on sale yet. It fits a CV to one job ad: it rewords the lines that already show what the ad asks for, says what is missing instead of adding it, and writes the matching cover letter and recruiter message. One-time packs of credits, no subscription. The first tailored CV is free. The CV builder, templates, downloads and ATS checker stay free.
 - [Human CV Review](https://www.makemycv.ae/human-cv-review): A separate paid service, from AED 79: a person reads the CV and sends written notes on what to cut, move and add. The builder, checker and calculators stay free.
 - [Support](https://www.makemycv.ae/support): How to support the project.
 - [Privacy](https://www.makemycv.ae/privacy): What is stored, what is not, and where CV data lives.

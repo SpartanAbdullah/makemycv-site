@@ -6,6 +6,18 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-23 18:00] MakeMyCV Pro, the gold thread: hero card, menu pill, one Pro place on each page, still not on sale
+
+**Goal:** owner's brief of 23 Dec: Pro is impossible to miss and easy to want, while the free builder stays the main thing and nothing is sold.
+**Files:**
+- new: `lib/pro-placement.ts` (which page gets which card), `components/pro/ProBand.tsx`, the shared Pro files of the app's PR, `lib/consentClearance.ts`, `components/consent/ConsentClearance.tsx`.
+- edited: `components/home/{ProHome,HeroSection}.tsx`, `app/page.tsx`, `components/{Navbar,Footer}.tsx`, `app/layout.tsx`, templates, CV examples, JD Match, checker, CV maker, job-ads study, blog and the four calculators, `content/llms.txt`, `scripts/check-pro.ts`, `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- The home page's title, description, headline and free button are unchanged; the Pro card comes after them. The strip under the hero is gone: the card replaces it.
+- One Pro place on each page, each with its own link words; internal links to /pro come from the page's own subject.
+- "Home" left the wide menu below 1400px (the logo leads there) so that the pill fits.
+- Rollback point before this release: main `62760fb`.
+**Suggested commit:** feat(pro): the gold thread across the site
 ## [2026-12-23 13:00] Pro switch-on, released with the switch off: new headline, no word of an offer
 
 **Goal:** the owner's switch-on yes of 23 Dec: merge the held work, sell nothing yet. The real-money yes is NOT given.

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { trackProCta } from "@/lib/pro/track";
+import { ProPill } from "@/components/pro/ProPill";
 
 /* /support deliberately lives in the FOOTER only (2026-08-11). The tip ask
    doesn't belong in the primary nav — it competes with the tool links for the
@@ -16,7 +16,8 @@ const links: { href: string; label: string; ctaId?: string; pro?: true }[] = [
   { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
   { href: "/jd-match", label: "JD Match", ctaId: "navbar_jd_match" },
-  /* MakeMyCV Pro (22 Dec 2026). Counted as `pro_cta_click`, not `cta_click`. */
+  /* MakeMyCV Pro: a gold pill since 23 Dec 2026, on a phone in the bar itself.
+     Counted as `pro_cta_click`, not `cta_click`. */
   { href: "/pro", label: "Pro", pro: true },
   /* The calculators bring a third of search impressions but had no header
      link (2026-11-21). Points at the tools grid on the home page; Contact
@@ -79,16 +80,16 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-4 lg:flex xl:gap-7">
+        <div className="hidden items-center gap-3.5 lg:flex xl:gap-5 min-[1400px]:gap-7">
           {links.map((link) => {
             const isActive = pathname === link.href;
+            if (link.pro) return <ProPill key={link.href} surface="nav" line="wide" current={isActive} />;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 {...ctaAttrs(link.ctaId)}
-                onClick={link.pro ? () => trackProCta("nav") : undefined}
-                className={`relative whitespace-nowrap text-sm font-semibold transition-colors duration-150 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-150 ${
+                className={`${/* The logo beside it goes home too: the room goes to the rest. */ link.href === "/" ? "hidden min-[1400px]:inline" : ""} relative whitespace-nowrap text-sm font-semibold transition-colors duration-150 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-150 ${
                   isActive
                     ? "text-accent after:w-full"
                     : "text-ink-2 hover:text-accent after:w-0 hover:after:w-full"
@@ -126,11 +127,13 @@ export const Navbar = () => {
           </a>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Phone: the pill, then the hamburger */}
+        <div className="flex items-center gap-4 lg:hidden">
+        <ProPill surface="nav" current={pathname === "/pro"} />
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="flex flex-col gap-1.5 lg:hidden"
+          className="flex h-11 w-8 flex-col items-center justify-center gap-1.5"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -145,6 +148,7 @@ export const Navbar = () => {
             className={`h-0.5 w-6 bg-ink-2 transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`}
           />
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -156,14 +160,17 @@ export const Navbar = () => {
           <div className="flex flex-col gap-3">
             {links.map((link) => {
               const isActive = pathname === link.href;
+              if (link.pro)
+                return (
+                  <div key={link.href}>
+                    <ProPill surface="nav_mobile" line="always" current={isActive} onClick={() => setMenuOpen(false)} />
+                  </div>
+                );
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    if (link.pro) trackProCta("nav_mobile");
-                  }}
+                  onClick={() => setMenuOpen(false)}
                   {...ctaAttrs(link.ctaId, "_mobile")}
                   className={`text-sm font-medium transition-colors duration-150 ${
                     isActive ? "text-accent" : "text-ink-2 hover:text-accent"

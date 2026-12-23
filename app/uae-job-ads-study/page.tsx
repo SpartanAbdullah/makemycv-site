@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
+import { ProBand } from "@/components/pro/ProBand";
 import { ArrowRight, Download, SearchCheck } from "lucide-react";
 import {
   ORGANIZATION_ID,
@@ -470,6 +471,8 @@ export default function UaeJobAdsStudyPage() {
           </p>
         </div>
       </section>
+
+      <ProBand id="study" />
 
       {/* FAQ */}
       <section className="bg-paper py-16 md:py-20">
