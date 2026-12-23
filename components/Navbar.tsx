@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ProPill } from "@/components/pro/ProPill";
+import { useProMember } from "@/components/pro/useProMember";
+import { PRO_OPEN } from "@/lib/config/proState";
 
 /* /support deliberately lives in the FOOTER only (2026-08-11). The tip ask
    doesn't belong in the primary nav — it competes with the tool links for the
@@ -37,6 +39,10 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  /* The crown of somebody who has bought a pack (23 Dec 2026). The app's server
+     answers for its own session cookie, which this site cannot read; nobody is
+     asked about while Pro is closed. One question for all three pills. */
+  const member = useProMember(PRO_OPEN ? "www" : null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -83,7 +89,14 @@ export const Navbar = () => {
         <div className="hidden items-center gap-3.5 lg:flex xl:gap-5 min-[1400px]:gap-7">
           {links.map((link) => {
             const isActive = pathname === link.href;
-            if (link.pro) return <ProPill key={link.href} surface="nav" line="wide" current={isActive} />;
+            /* From 1280px the place keeps the visitor pill's width: a member's is
+               narrower, and the links beside it would move when the answer arrives. */
+            if (link.pro)
+              return (
+                <span key={link.href} className="inline-flex justify-center xl:min-w-[202px]">
+                  <ProPill surface="nav" line="wide" current={isActive} member={member} />
+                </span>
+              );
             return (
               <Link
                 key={link.href}
@@ -129,7 +142,7 @@ export const Navbar = () => {
 
         {/* Phone: the pill, then the hamburger */}
         <div className="flex items-center gap-4 lg:hidden">
-        <ProPill surface="nav" current={pathname === "/pro"} />
+        <ProPill surface="nav" current={pathname === "/pro"} member={member} crownAlone="narrow" />
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -163,7 +176,7 @@ export const Navbar = () => {
               if (link.pro)
                 return (
                   <div key={link.href}>
-                    <ProPill surface="nav_mobile" line="always" current={isActive} onClick={() => setMenuOpen(false)} />
+                    <ProPill surface="nav_mobile" line="always" current={isActive} member={member} onClick={() => setMenuOpen(false)} />
                   </div>
                 );
               return (

@@ -13,6 +13,8 @@
 // Session Replay is OFF — /contact collects name, email and message, and the
 // calculators take salary figures, none of which belongs in a screen recording.
 
+import { scrubLabels } from "@/lib/pageLocation";
+
 type SentryModule = typeof import("./sentry-client-impl");
 
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -45,6 +47,7 @@ export function loadSentry(): Promise<SentryModule | null> {
 
       beforeBreadcrumb(breadcrumb) {
         if (breadcrumb.category === "console") return null;
+        if (breadcrumb.category?.startsWith("ui.") && breadcrumb.message) breadcrumb.message = scrubLabels(breadcrumb.message);
         if (breadcrumb.data) delete breadcrumb.data.body;
         return breadcrumb;
       },

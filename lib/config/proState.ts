@@ -24,6 +24,11 @@ export const PRO_LINKS = {
   pro: "/pro",
   tailor: "https://app.makemycv.ae/jd-match",
   buy: "https://app.makemycv.ae/credits",
+  /** For a member with none left: the card that knows them, right above the packs. */
+  topUp: "https://app.makemycv.ae/credits#balance",
+  /** A member's own places: the dashboard, and the question whether they are one. */
+  dashboard: "https://app.makemycv.ae/dashboard",
+  member: "https://app.makemycv.ae/api/member",
   terms: "/terms",
   refunds: "/refunds",
 } as const;

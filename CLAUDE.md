@@ -19,6 +19,11 @@ page's reader is doing; the other pages draw one `<ProBand id="…" />`. Never
 two on a page, never the same link words twice (`test:pro` checks both, and
 that every article on the map exists). The menu's pill is `ProPill` and the
 name beside a card is `ProName`: type and a gold PRO badge, never an icon (owner, 23 Dec);
+for somebody who bought Pro the pill is gold with a crown and leads to the app's
+dashboard, or navy with an outlined crown and "Top up" when the credits are used.
+Only the app's server says so (`useProMember` in the Navbar asks
+`https://app.makemycv.ae/api/member`, once a page and only while Pro is open; it is
+held in memory, never stored, and until the answer everybody is a visitor);
 "Home" is in the wide menu only from 1400px so that the pill fits. /pro has a
 button that stays in reach on a phone, and it stands above the cookie banner
 through `--mmcv-consent-clear` (`components/consent/ConsentClearance.tsx`,
