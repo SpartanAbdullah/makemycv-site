@@ -23,8 +23,10 @@ export const homepageFaqs = [
     q: "Is there a paid plan?",
     a: `There is no subscription, and the CV builder, templates, downloads and ATS checker stay free. MakeMyCV Pro${
       PRO_OPEN ? "" : ", launching soon,"
-    } is for tailoring your CV to a specific job ad. Your first tailored CV is free; after that you buy a pack of credits once, from AED ${PRO_PACKS[0].aed}, and nothing renews.${
-      PRO_OPEN ? "" : " Packs are not on sale yet."
+    } is for tailoring your CV to a specific job ad. ${
+      PRO_OPEN
+        ? `Your first tailored CV is free; after that you buy a pack of credits once, from AED ${PRO_PACKS[0].aed}, and nothing renews.`
+        : `Until packs are on sale, that is free within a daily limit. After that, your first tailored CV is free and packs start at AED ${PRO_PACKS[0].aed}, paid once.`
     }${HUMAN_REVIEW_ON ? " A review of your CV by a person is a separate paid service." : ""}`,
   },
   {

@@ -49,7 +49,7 @@ export function ApplyToJob() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-ink-2">
                 Paste the job ad and MakeMyCV rewords your CV to match it. It
-                works only from what your CV already says: it never adds a
+                works only from what your CV already says: it is built not to add a
                 figure, tool, licence or employer. You see each change before
                 and after, and keep or skip each one.
               </p>

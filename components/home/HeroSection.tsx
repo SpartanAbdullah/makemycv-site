@@ -18,8 +18,9 @@ export function HeroSection() {
 
       {/* Wide section, narrow readable text: the container runs near
           full-viewport; the copy column itself is capped at ~60ch. */}
-      {/* Mobile keeps a tighter stack (py-12/gap-10) so the CV card's photo
-          crests the fold as a scroll cue; the 80-100px+ padding is md+. */}
+      {/* Mobile keeps a tighter stack (py-12/gap-10) so what follows
+          the free button crests the fold as a scroll cue: since 23 Dec 2026
+          the MakeMyCV Pro card, short on a phone, then the CV; the 80-100px+ padding is md+. */}
       <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-6 py-12 md:gap-16 md:px-10 md:py-16 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-14 xl:px-14">
         {/* Left — copy block */}
         <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">

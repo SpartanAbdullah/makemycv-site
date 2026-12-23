@@ -103,7 +103,7 @@ check("the map from article, role and tool to a card holds only pages that exist
   assert.deepEqual(Object.keys(PRO_TOOL_CARDS), ["gratuity", "notice", "leave", "resignation"]);
 });
 
-check("the button that stays in reach on a phone stands above the cookie banner", () => {
+check("the button that stays in reach on a phone leaves the cookie banner its room", () => {
   assert.match(read("app/layout.tsx"), /<ConsentClearance \/>/);
   assert.match(read("components/pro/pro.module.css"), /\.sticky \{[^}]*bottom: var\(--mmcv-consent-clear, 0px\)/);
   assert.match(read("components/consent/ConsentBanner.tsx"), /aria-label="Cookie settings"/);
@@ -123,6 +123,17 @@ check("llms.txt follows the switch: closed it is the file as written, open it ha
   assert.match(open, /\/terms\)[\s\S]*\/refunds\)/);
   assert.equal(open.split("\n").length, file.split("\n").length + 2, "nothing else moves");
   assert.throws(() => llmsText("no line", true));
+});
+
+check("closed, the free rule of today is said wherever a machine reads it", () => {
+  if (PRO_OPEN) return;
+  assert.match(read("content/llms.txt"), /Until packs are on sale, tailoring is free within a daily limit/);
+  assert.match(homepageFaqs.find((f) => f.q === "Is there a paid plan?")!.a, /Until packs are on sale, that is free within a daily limit/);
+  assert.match(proFaqs(false).map((f) => f.a).join(" "), /free within a daily limit/);
+});
+
+check("nothing says that tailoring cannot add a thing: the checks have limits", () => {
+  for (const f of ["components/home/ApplyToJob.tsx", "lib/pro/content.ts", "lib/pro/moments.ts"]) assert.doesNotMatch(noComments(read(f)), /never\s+adds?|adds nothing|no added/i, f);
 });
 
 check("terms and refunds: absent while closed, no typed number, and the rules /pro states", () => {

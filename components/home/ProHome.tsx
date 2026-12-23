@@ -3,6 +3,7 @@ import {
   anchorLead,
   count,
   launchOffer,
+  perTailor,
   priceAnchor,
   PRO_CTA,
   PRO_HEADLINE,
@@ -22,6 +23,7 @@ import { ProLink } from "@/components/pro/ProLink";
 import { ProLoom } from "@/components/pro/ProLoom";
 import { ProMark } from "@/components/pro/ProMark";
 import { ProOffer } from "@/components/pro/ProOffer";
+import { ProThreadLine } from "@/components/pro/ProThreadLine";
 import { ProSeen } from "@/components/pro/ProSeen";
 import s from "@/components/pro/pro.module.css";
 
@@ -42,14 +44,18 @@ export function ProHeroCard() {
   return (
     <aside className={s.heroCard} aria-label={PRO_NAME} data-pro-hero-card>
       <ProSeen surface="home_hero" />
-      <div className={s.heroCardTop}>
+      <p className={s.brandLine}>
         <ProMark />
-        <p className={s.heroCardLine}>
-          {PRO_LINE.first} <span>{PRO_LINE.second}</span>
-        </p>
-        {!PRO_OPEN && <p className={s.soon}>{PRO_SOON_LABEL}</p>}
+        <strong>{PRO_NAME}</strong>
+        {!PRO_OPEN && <span className={s.soon}>{PRO_SOON_LABEL}</span>}
+      </p>
+      <p className={s.heroCardLine}>
+        {PRO_LINE.first} <span>{PRO_LINE.second}</span>
+      </p>
+      <ProLoom asks={PRO_HERO_LOOM.asks} rows={ROWS} asksLabel={`${PRO_HERO_LOOM.label}: ${PRO_HERO_LOOM.adTitle} asks for`} heads={["The ad asks for", "A CV, before and after"]} play="view" compact />
+      <div className={s.heroCardMini}>
+        <ProThreadLine id="office" />
       </div>
-      <ProLoom asks={PRO_HERO_LOOM.asks} rows={ROWS} asksLabel={`${PRO_HERO_LOOM.label}: ${PRO_HERO_LOOM.adTitle} asks for`} play="view" compact />
       <div className={s.heroCardFoot}>
         <p className={s.anchor} data-pro-anchor>
           <span>{anchorLead(PRO_OPEN)}</span>
@@ -61,7 +67,10 @@ export function ProHeroCard() {
           {PRO_CTA.how}
         </ProLink>
       </div>
-      <p className={s.heroCardNote}>{PRO_HERO_LOOM.label}. Your first tailored CV is free, and so is the builder.</p>
+      <p className={s.heroCardNote}>
+        <span className={s.heroCardMade}>{PRO_HERO_LOOM.label}. </span>
+        Your first tailored CV is free, and so is the builder.
+      </p>
     </aside>
   );
 }
@@ -98,7 +107,7 @@ export function ProSection({ now }: { now: Date }) {
           <div>
             <ul className={s.homePacks}>
               {PRO_PACKS.map((p) => (
-                <li key={p.id}>
+                <li key={p.id} className={p.recommended ? s.homePackHero : undefined}>
                   <span>
                     <strong>
                       {p.name}
@@ -106,7 +115,10 @@ export function ProSection({ now }: { now: Date }) {
                     </strong>
                     Up to {tailorsIn(p.credits)} fitted CVs, {count(p.credits)} credits
                   </span>
-                  <b>AED {p.aed}</b>
+                  <b>
+                    <strong>AED {p.aed}</strong>
+                    {perTailor(p)} for each
+                  </b>
                 </li>
               ))}
             </ul>

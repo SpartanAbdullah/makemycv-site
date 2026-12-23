@@ -10,7 +10,7 @@ import { ProCard } from "./ProCard";
  */
 export function ProBand({ id, thread, className = "bg-paper" }: { id: ProMomentId; thread?: ProThreadId; className?: string }) {
   return (
-    <section className={`${className} py-10 md:py-14`} aria-label="MakeMyCV Pro">
+    <section className={`${className} py-10 md:py-14`}>
       <div className="mx-auto max-w-4xl px-6">
         <ProCard id={id} thread={thread} />
       </div>

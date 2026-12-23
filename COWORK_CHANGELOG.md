@@ -16,6 +16,7 @@ Format:
 - The home page's title, description, headline and free button are unchanged; the Pro card comes after them. The strip under the hero is gone: the card replaces it.
 - One Pro place on each page, each with its own link words; internal links to /pro come from the page's own subject.
 - "Home" left the wide menu below 1400px (the logo leads there) so that the pill fits.
+- An independent design and code review before the PR found 33 faults, all fixed: the threads now light a word only when they reach it; the home example showed a missing language, which the tool never reports; "never adds" became "built not to add"; the free one is a tailored CV, not a job pack; the home card names MakeMyCV Pro and is short on a phone; Job Hunter comes first on a phone; the FAQ and llms.txt say what is free today.
 - Rollback point before this release: main `62760fb`.
 **Suggested commit:** feat(pro): the gold thread across the site
 ## [2026-12-23 13:00] Pro switch-on, released with the switch off: new headline, no word of an offer
