@@ -6,6 +6,18 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-23 18:15] Pro members are known: the PRO pill in the menu shows a crown
+
+**Goal:** owner's brief of 23 Dec: somebody who bought MakeMyCV Pro is recognised on www too, and the pill takes them to their dashboard, or to a top-up when the credits are used.
+**Files:** new `lib/pro/member.ts`, `components/pro/{useProMember.ts,ProCrown.tsx}`; edited `components/pro/{ProPill,ProLink}.tsx`, `pro.module.css` (all byte-identical with the app's), `components/Navbar.tsx`, `lib/config/proState.ts`, `lib/pageLocation.ts` (+ test), `lib/sentry-client.ts`, `app/privacy/page.tsx`, `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- Nothing is on sale and nothing changes on screen now: while `NEXT_PUBLIC_PRO_OPEN` is empty nobody is asked about.
+- When it is on, each page makes one small request to the app (`/api/member`): the answer is a word and a number, held in memory, never stored here.
+- Prices, titles, meta and the free buttons are unchanged. Rollback point: main `da2224c`.
+- From 1280px the menu keeps the visitor pill's width for a member's shorter one, so the links beside it do not move when the answer arrives.
+- `/privacy`: one sentence about this question to the app, drawn only once Pro is open. Error reports no longer carry a control's title or label (`scrubLabels()`).
+**Suggested commit:** feat(pro): members are known by a crown
+
 ## [2026-12-23 21:00] Home page fits phones of 344px and narrower
 
 **Goal:** owner's brief of 23 Dec: the home page ran 14px off the side at 344px and 38px at 320px. Fix the cause, not hide it.

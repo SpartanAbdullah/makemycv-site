@@ -99,6 +99,9 @@ export const metadata = buildPageMetadata({
  *   pro_credit_marks and a keyed hash of the address for the free tailoring.
  *   After an account is deleted a payment row stays 5 years with no link to
  *   the person; a checkout still open at that moment stays up to 30 days.
+ *   The menu of this site asks the app (GET /api/member, with the mmcv_session
+ *   cookie) whether the person has bought a pack: one word and one number,
+ *   held in the page's memory only.
  *   The numbers come from PRO_RETENTION, which the app's tests compare with
  *   lib/credits/policy.ts. The 5 years are the owner's decision; an
  *   accountant has not confirmed them.
@@ -317,6 +320,12 @@ export default function PrivacyPage() {
                 them on, and when they expire) and, for each payment, which pack
                 it was, the amount, the dates, whether it succeeded and the
                 payment provider&apos;s reference number.
+              </p>
+              <p>
+                If you are signed in, the menu on our website asks our app
+                whether you have bought a pack and how many credits you have
+                left, so that it can show this to you. The website does not
+                store the answer.
               </p>
               <p>
                 You type your card details on the payment provider&apos;s own
