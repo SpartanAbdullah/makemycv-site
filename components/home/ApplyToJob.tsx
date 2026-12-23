@@ -59,7 +59,6 @@ export function ApplyToJob() {
                   href="https://app.makemycv.ae/jd-match"
                   size="md"
                   withArrow
-                  className="whitespace-normal text-center"
                   data-event="cta_click"
                   data-cta-id="home_pack_tailor_cv"
                   data-cta-location="apply_to_job"

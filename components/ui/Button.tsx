@@ -6,14 +6,18 @@ type Size = "sm" | "md" | "lg";
 type Tone = "light" | "dark";
 
 /* Premium pill buttons (2026-08 reskin): fully rounded, 3D-glass primary,
-   floating-paper secondary — shadows carry the ring border, so no `border`. */
+   floating-paper secondary — shadows carry the ring border, so no `border`.
+   Under 380px a label may take a second line and the sides are tighter: held to
+   one line, "Turn my experience into a CV" is 334px wide and pushed the home page
+   sideways on a 344px phone (2026-12-23). A plain `whitespace-normal` passed in
+   as className does not win over the base class: change it here. */
 const base =
-  "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap";
+  "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap max-[380px]:whitespace-normal text-center text-balance";
 
 const sizes: Record<Size, string> = {
   sm: "text-sm px-5 py-2.5",
-  md: "text-lg px-8 py-3.5",
-  lg: "text-lg px-9 py-4",
+  md: "text-lg px-8 py-3.5 max-[380px]:px-6",
+  lg: "text-lg px-9 py-4 max-[380px]:px-6",
 };
 
 const variants: Record<Variant, (tone: Tone) => string> = {
@@ -81,7 +85,7 @@ export function Button(props: AnchorProps | ButtonProps) {
     <>
       {children}
       {withArrow && (
-        <ArrowRight className="ml-2" size={18} aria-hidden="true" focusable="false" />
+        <ArrowRight className="ml-2 shrink-0" size={18} aria-hidden="true" focusable="false" />
       )}
     </>
   );
