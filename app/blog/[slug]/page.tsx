@@ -1,4 +1,5 @@
 import { ProCard } from '@/components/pro/ProCard'
+import { proCardForPost } from '@/lib/pro-placement'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -174,7 +175,7 @@ export default async function PostPage({ params }: Props) {
             {/* MakeMyCV Pro (22 Dec 2026): one card after the article, on
                 every post. In the middle of one: <ProCta /> in its MDX. */}
             <div className="mt-10">
-              <ProCard id="blog" />
+              <ProCard id={proCardForPost(post.slugPath)} />
             </div>
 
             {/* Tags */}

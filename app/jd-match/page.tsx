@@ -5,6 +5,7 @@ import { HeatmapPreview } from "@/components/jd-match/HeatmapPreview";
 import { JdMatchSteps, steps as jdMatchSteps } from "@/components/jd-match/JdMatchSteps";
 import { HonestMatching } from "@/components/jd-match/HonestMatching";
 import { JdMatchFAQ, faqItems } from "@/components/jd-match/JdMatchFAQ";
+import { ProBand } from "@/components/pro/ProBand";
 import { JdMatchFinalCTA } from "@/components/jd-match/JdMatchFinalCTA";
 import { AiAnswer } from "@/components/seo/AiAnswer";
 import { CareerToolLinks } from "@/components/seo/CareerToolLinks";
@@ -197,6 +198,7 @@ export default function JdMatchPage() {
 
       <JdMatchSteps />
       <HonestMatching />
+      <ProBand id="jd_match_page" />
       <JdMatchFAQ />
       <CareerToolLinks currentPath="/jd-match" ctaIdPrefix="jd_match" />
       {/* B5 — tailoring guides: the checklist, why CVs get ignored, summaries. */}

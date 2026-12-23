@@ -85,6 +85,9 @@ export const PARAM_KEYS = [
   // whether the exported CV has a usable email. Never the address. Not sent
   // from this site; listed so the two lists stay one list.
   "email_present",
+  // pro_view / pro_cta_click (2026-12-23): the kind of page a Pro place is on,
+  // one word from PRO_PAGE_TYPES in lib/pro/track.ts. Never an address.
+  "page_type",
 ] as const;
 const PARAM_RESET: Record<(typeof PARAM_KEYS)[number], undefined> = Object.fromEntries(
   PARAM_KEYS.map((k) => [k, undefined]),

@@ -13,6 +13,7 @@ import {
   faqItems,
 } from "@/components/resume-checker/ResumeCheckerFAQ";
 import { FinalCTA } from "@/components/resume-checker/FinalCTA";
+import { ProBand } from "@/components/pro/ProBand";
 import { buildPageMetadata, canonicalUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
@@ -265,6 +266,7 @@ export default function ResumeCheckerPage() {
       <AtsSystems />
       <HowItWorks />
       <PricingClarity />
+      <ProBand id="checker_page" className="bg-paper-2" />
       <ResumeCheckerFAQ />
       <CareerToolLinks currentPath="/resume-checker" ctaIdPrefix="checker" />
       {/* B5 — the ATS-mechanics cluster (see CLAUDE.md collision clusters).

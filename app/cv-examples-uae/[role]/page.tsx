@@ -10,6 +10,8 @@ import { faqPageSchema } from "@/lib/seo-schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiAnswer } from "@/components/seo/AiAnswer";
 import { ReadNext } from "@/components/seo/ReadNext";
+import { ProBand } from "@/components/pro/ProBand";
+import { PRO_ROLE_THREADS } from "@/lib/pro-placement";
 import {
   ROLE_EXAMPLES,
   SOURCES_CHECKED,
@@ -334,6 +336,8 @@ export default async function RoleCvExamplePage({ params }: Props) {
           </dl>
         </div>
       </section>
+
+      <ProBand id="example_role" thread={PRO_ROLE_THREADS[example.slug]} />
 
       <ReadNext
         eyebrow="Guides"
