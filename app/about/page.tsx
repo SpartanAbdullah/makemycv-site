@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeedbackLine } from "@/components/feedback/FeedbackLine";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRO_OPEN } from "@/lib/config/proState";
 import {
@@ -237,6 +238,10 @@ export default function AboutPage() {
               </Link>
               . We read every message.
             </p>
+            <FeedbackLine
+              surface="about"
+              linkClassName="font-semibold text-accent-deep underline underline-offset-2 hover:decoration-2"
+            />
             <p>These are our only official profiles:</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {SOCIAL_PROFILES.map(({ id, label, url }) => (

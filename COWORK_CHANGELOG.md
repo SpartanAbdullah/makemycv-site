@@ -6,6 +6,16 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-23 16:00] Feedback and review ask: one line in the footer, on /about and on /pro
+
+**Goal:** the owner's brief of 23 Dec: people who got something out of MakeMyCV can easily email us or leave a review.
+**Files:** `lib/feedback/ask.ts`, `components/feedback/{FeedbackLine,FeedbackSeen}.tsx` (all byte-identical with the app's), `components/Footer.tsx`, `app/about/page.tsx`, `app/pro/page.tsx`, `scripts/check-feedback.ts`, `package.json`, `.env.example`, `CLAUDE.md`.
+**Notes / risks / follow-up:**
+- `NEXT_PUBLIC_REVIEW_URL` is empty: only the email link is drawn.
+- GTM steps for the three events are in the app repo, `docs/analytics-events.md`. Titles, meta and prices are unchanged.
+- Rollback point: main `62760fb`.
+**Suggested commit:** feat(feedback): feedback line in the footer, on about and pro
+
 ## [2026-12-23 18:00] MakeMyCV Pro, the gold thread: hero card, menu pill, one Pro place on each page, still not on sale
 
 **Goal:** owner's brief of 23 Dec: Pro is impossible to miss and easy to want, while the free builder stays the main thing and nothing is sold.

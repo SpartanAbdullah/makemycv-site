@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FREE_TOOLS } from "@/lib/tools";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
+import { FeedbackLine } from "@/components/feedback/FeedbackLine";
 import { Heart, MapPin } from "lucide-react";
 import { PRO_OPEN } from "@/lib/config/proState";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
@@ -78,6 +79,11 @@ export const Footer = () => (
             hello@makemycv.ae
           </a>
         </p>
+        <FeedbackLine
+          surface="footer"
+          className="mt-2 text-xs leading-relaxed text-white/60"
+          linkClassName="underline decoration-white/30 underline-offset-2 transition-colors duration-150 hover:text-gold-light"
+        />
         <p className="mt-2 text-xs text-white/50">
           <Link
             href="/support"
