@@ -18,6 +18,8 @@ export const metadata = buildPageMetadata({
   description:
     "MakeMyCV Pro rewords your CV for each job ad and writes the cover letter and recruiter message to match. One-time packs, no subscription. The CV builder stays free.",
   path: "/pro",
+  // Its own picture (scripts/generate-pro-og.mjs): the headline and one line before and after.
+  image: "/og/pro.png",
 });
 
 // The launch offer has a first and a last day, so the page is made again every hour.

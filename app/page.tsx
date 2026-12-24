@@ -115,13 +115,15 @@ export default function HomePage() {
       <ProblemSolution />
       <FeatureGrid />
       <HowItWorks />
+      {/* About the free builder, so it stands before the job pack and Pro,
+          never beside them: it is not proof for something nobody has bought. */}
+      <RatingsProof />
       {/* The way in to the application pack (tailored CV, cover letter,
           recruiter message) on the app's JD Match. It follows "How it works"
           because it is the step after the CV exists. Copy rules are in the
           component. */}
       <ApplyToJob />
       <ProSection now={new Date()} />
-      <RatingsProof />
       {/* Free-tools discovery strip — the GEO landing pages (calculators,
           checker, examples) get a visible home from the homepage, not just
           the footer. Same component the tool pages use for cross-linking. */}

@@ -45,6 +45,12 @@ rights are not limited. Never write "including VAT" or call a receipt a tax
 invoice. The steps are in the app repo's `docs/pro-switch-on-runbook.md`.
 
 
+**Packs are sold as fitted CVs, and the small movements (2026-12-24).** The rules
+are in the app's CLAUDE.md ("A pack is a number of fitted CVs", "The small
+movements"). `components/motion/*` is byte-identical with the app's. /pro has
+its own share picture, `public/og/pro.png`: run
+`node scripts/generate-pro-og.mjs` after changing the headline or the example.
+
 ## The feedback and review ask (2026-12-23)
 
 "Did MakeMyCV help?" is one line of text in the footer, on /about and on /pro (`FeedbackLine`),
@@ -165,7 +171,9 @@ reintroduced next week.
   Flip it to `Content-Security-Policy` only after a few quiet weeks in Sentry.
 - `components/EmailSignup.tsx` posts to the app's `/api/subscribe`; the list, the double opt-in and the
   unsubscribe live in the app. Renders only with `NEXT_PUBLIC_EMAIL_SIGNUP=1`.
-- `components/home/RatingsProof.tsx` is the only permitted social proof: real first-party ratings from
+- `components/home/RatingsProof.tsx` is the only permitted social proof. Beside the ratings stands one message a
+  supporter left on our public Ko-fi page (owner, 24 Dec 2026): word for word, with their public name and the link,
+  about the free builder, and never on or beside anything of Pro. The rest is real first-party ratings from
   the app's summary endpoint, nothing below 25 ratings, quotes only after a human approved them. The
   `aggregateRating` node is emitted there and nowhere else.
   Since 2026-12-08 it also shows "What they liked most": how often each reason was tapped by people who

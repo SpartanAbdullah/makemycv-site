@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { APP_URL } from "@/lib/seo";
 import { track } from "@/lib/analytics";
+import { SentTick } from "@/components/motion/marks";
 import { useClientValue } from "@/components/consent/useClientValue";
 
 /**
@@ -58,7 +59,14 @@ export const EmailSignup = ({ source, compact = false }: { source: "blog" | "tha
   return (
     <div className={`rounded-2xl border border-line bg-sheet ${compact ? "p-5" : "p-6 md:p-8"} text-left`}>
       {phase === "sent" ? (
-        <p className="text-base text-ink">Check your inbox — one tap to confirm, and you&apos;re in.</p>
+        // The button that was pressed is gone, so the answer takes the focus and is read out.
+        <p ref={(el) => el?.focus()} tabIndex={-1} className="text-base text-ink outline-none">
+          <span className="mr-2 inline-flex items-center font-semibold text-accent-deep">
+            Sent
+            <SentTick />
+          </span>
+          Check your inbox — one tap to confirm, and you&apos;re in.
+        </p>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-3">
           <p className="font-display text-lg font-bold text-ink">UAE job-search tips, by email</p>

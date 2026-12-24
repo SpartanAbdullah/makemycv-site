@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { SentTick } from "@/components/motion/marks";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -20,8 +20,17 @@ export const ContactForm = () => {
     message: "",
   });
 
+  // Typing again after a sent message is the start of another one.
+  // While it is on its way the words stand still, or what was typed then would be cleared unsent.
+  const edit = (part: Partial<typeof form>) => {
+    if (formState === "submitting") return;
+    setForm({ ...form, ...part });
+    if (formState === "success") setFormState("idle");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formState === "submitting" || formState === "success") return;
     setFormState("submitting");
     try {
       const res = await fetch("https://formspree.io/f/mqeykryy", {
@@ -45,20 +54,6 @@ export const ContactForm = () => {
     }
   };
 
-  if (formState === "success") {
-    return (
-      <div className="rounded-2xl bg-green-50 border border-green-200 p-8 text-center">
-        <CheckCircle2 size={48} className="text-emerald-500 mx-auto mb-3" strokeWidth={2} />
-        <h3 className="font-bold text-green-800 text-xl mb-2">
-          Message Sent!
-        </h3>
-        <p className="text-green-700 text-sm">
-          We&apos;ll reply within 24 hours.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {formState === "error" && (
@@ -79,7 +74,7 @@ export const ContactForm = () => {
           placeholder="Your full name"
           className={inputClass}
           value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          onChange={(e) => edit({ name: e.target.value })}
         />
       </div>
       <div>
@@ -92,7 +87,7 @@ export const ContactForm = () => {
           placeholder="you@email.com"
           className={inputClass}
           value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          onChange={(e) => edit({ email: e.target.value })}
         />
       </div>
       <div>
@@ -102,7 +97,7 @@ export const ContactForm = () => {
           name="subject"
           className={inputClass}
           value={form.subject}
-          onChange={(e) => setForm({ ...form, subject: e.target.value })}
+          onChange={(e) => edit({ subject: e.target.value })}
         >
           <option>General Question</option>
           <option>Bug Report</option>
@@ -120,16 +115,31 @@ export const ContactForm = () => {
           placeholder="How can we help?"
           className={inputClass}
           value={form.message}
-          onChange={(e) => setForm({ ...form, message: e.target.value })}
+          onChange={(e) => edit({ message: e.target.value })}
         />
       </div>
       <button
-        type="submit"
-        disabled={formState === "submitting"}
-        className="btn-primary w-full text-white font-semibold py-4 text-base disabled:opacity-60 disabled:cursor-not-allowed"
+        // Sent: no submit button any more, or a press would ask for the emptied fields.
+        type={formState === "success" ? "button" : "submit"}
+        aria-disabled={formState === "submitting" || formState === "success"}
+        data-state={formState}
+        className="btn-primary w-full text-white font-semibold py-4 text-base data-[state=submitting]:cursor-wait data-[state=submitting]:opacity-60"
       >
-        {formState === "submitting" ? "Sending..." : "Send my message \u2192"}
+        {/* "Sent" is the server's answer, never the press. The button keeps its place, and the keyboard with it. */}
+        {formState === "submitting" ? (
+          "Sending\u2026"
+        ) : formState === "success" ? (
+          <>
+            Sent
+            <SentTick />
+          </>
+        ) : (
+          "Send my message \u2192"
+        )}
       </button>
+      <p role="status" className={formState === "success" ? "text-center text-sm font-semibold text-accent-deep" : "sr-only"}>
+        {formState === "success" ? "Your message was sent. We\u2019ll reply within 24 hours." : ""}
+      </p>
       {/* Consent notice \u2014 the details entered above go to Formspree and then
           our inbox; the Privacy Policy's "Contact form" section is the page
           this line points at. Keep the two in sync. */}

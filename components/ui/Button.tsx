@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { Relay } from "@/components/motion/marks";
 
 type Variant = "primary" | "ghost" | "outline" | "text";
 type Size = "sm" | "md" | "lg";
@@ -25,12 +25,12 @@ const variants: Record<Variant, (tone: Tone) => string> = {
     "text-white bg-accent shadow-cta hover:shadow-cta-hover hover:-translate-y-px hover:brightness-[1.08]",
   ghost: (tone) =>
     tone === "dark"
-      ? "border border-white/20 text-white hover:bg-white/10"
-      : "bg-sheet text-ink shadow-float hover:shadow-float-hover hover:-translate-y-px",
+      ? "mi-fill border border-white/20 text-white"
+      : "mi-fill bg-sheet text-ink shadow-float hover:shadow-float-hover hover:-translate-y-px",
   outline: (tone) =>
     tone === "dark"
-      ? "border border-white/30 bg-white/5 text-white hover:bg-white/10 hover:border-white/50"
-      : "bg-sheet text-accent shadow-float hover:shadow-float-hover hover:-translate-y-px",
+      ? "mi-fill border border-white/30 bg-white/5 text-white hover:border-white/50"
+      : "mi-fill bg-sheet text-accent shadow-float hover:shadow-float-hover hover:-translate-y-px",
   text: () =>
     "text-accent hover:underline underline-offset-4 px-0 py-0 shadow-none",
 };
@@ -85,7 +85,7 @@ export function Button(props: AnchorProps | ButtonProps) {
     <>
       {children}
       {withArrow && (
-        <ArrowRight className="ml-2 shrink-0" size={18} aria-hidden="true" focusable="false" />
+        <Relay />
       )}
     </>
   );
