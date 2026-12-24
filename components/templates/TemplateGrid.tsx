@@ -75,7 +75,10 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
               key={f.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setFilter(f.id)}
+              onClick={() => {
+                hop(null);
+                setFilter(f.id);
+              }}
               className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2 ${
                 active
                   ? "border-accent bg-accent-soft text-accent-deep"

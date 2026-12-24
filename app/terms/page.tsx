@@ -4,7 +4,7 @@ import { HelloLink, legalLink, LegalPage, LegalSection } from "@/components/lega
 import { PRO_FIXES_OPEN, PRO_LAUNCH_START, PRO_OPEN } from "@/lib/config/proState";
 import { proTermsDate, sellerFacts } from "@/lib/config/seller";
 import { HUMAN_REVIEW_ON } from "@/lib/features";
-import { count, launchOffer, PRO_CREDITS_ARE, PRO_NO_PROMISE, PRO_PACKS, PRO_REFUND, PRO_SPEND_LATER, PRO_SPENDS, PRO_VALID_MONTHS } from "@/lib/pro/content";
+import { count, launchOffer, PRO_CREDITS_ARE, PRO_NO_PROMISE, PRO_PACKS, PRO_REFUND, PRO_SPEND_LATER, PRO_VALID_MONTHS, proSpends } from "@/lib/pro/content";
 import { buildPageMetadata } from "@/lib/seo";
 
 /**
@@ -84,10 +84,14 @@ export default function TermsPage() {
 
       <LegalSection title="What credits buy">
         <ul className="space-y-1">
-          {PRO_SPENDS.map((x) => (
+          {proSpends(PRO_FIXES_OPEN).now.map((x) => (
             <li key={x.id}>
               <strong className="text-ink">{x.label}</strong>: {count(x.credits)} credits. {x.detail}
-              {x.later && !PRO_FIXES_OPEN && ` ${PRO_SPEND_LATER}`}
+            </li>
+          ))}
+          {proSpends(PRO_FIXES_OPEN).later.map((x) => (
+            <li key={x.id}>
+              <strong className="text-ink">{x.label}</strong>: {PRO_SPEND_LATER.toLowerCase()}, not on sale yet. {x.detail}
             </li>
           ))}
         </ul>

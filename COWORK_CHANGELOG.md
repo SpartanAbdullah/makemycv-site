@@ -6,7 +6,7 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [2026-12-24 19:30] MakeMyCV Pro: packs sold as fitted CVs, a share picture and the small movements
+## [2026-12-24 16:08] MakeMyCV Pro: packs sold as fitted CVs, a share picture and the small movements
 
 **Goal:** owner's brief of 24 Dec: sell fitted CVs and job packs first and credits second, fix four pieces of wording, and add seven named small movements. Nothing goes on sale; prices, the free promise, titles, descriptions and the rubric unchanged.
 **Files:** new `components/motion/*` (shared with the app), `scripts/generate-pro-og.mjs`, `public/og/pro.png`; edited `lib/pro/{content,moments}.ts`, `components/pro/*` (shared), `components/home/{ProHome,RatingsProof,FAQ}.tsx`, `components/{Footer,EmailSignup}.tsx`, `components/ui/Button.tsx`, `components/templates/TemplateGrid.tsx`, `app/contact/ContactForm.tsx`, `app/{pro,support,free-cv-maker-dubai}/page.tsx`, `components/resume-checker/ResumeCheckerFAQ.tsx`, `app/globals.css`
@@ -14,6 +14,7 @@ Format:
 - /pro and the home section: see the app's entry of the same time. /pro has its own share picture; no other page's picture, title or description changed.
 - Home: one sentence that Mohamed Shazin left on our Ko-fi page stands beside the approved review, with a link to it. If it is taken down there, take it down here (`SUPPORTER` in `RatingsProof.tsx`).
 - The contact form keeps its place after sending: the button says "Sent" with a tick once Formspree has answered, and nothing can be sent twice.
+- Home: the ratings and quotes moved up, before "Applying to a specific job?": they are about the free builder and must not read as proof for Pro.
 - Footer: "Made with ♥ in UAE" is one line of text with even spaces.
 - Rollback point: site main `e664be1`, app main `e9f3f85`. Release both together.
 **Suggested commit:** feat(pro): packs sold as fitted CVs, share picture, small movements

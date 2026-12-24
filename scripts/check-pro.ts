@@ -147,6 +147,9 @@ check("terms and refunds: absent while closed, no typed number, and the rules /p
   // A change-of-mind rule must never read as the end of a person's legal rights.
   assert.match(read("app/refunds/page.tsx"), /do not limit the rights you have under UAE law/);
   assert.match(read("app/terms/page.tsx"), /nothing here takes away a right it gives you/);
+  // What comes later is named there without a price in credits, as on /pro.
+  assert.match(read("app/terms/page.tsx"), /proSpends\(PRO_FIXES_OPEN\)\.now\.map/);
+  assert.doesNotMatch(read("app/terms/page.tsx"), /PRO_SPENDS\b/);
   assert.match(read("app/sitemap.ts"), /PRO_OPEN \? \['\/terms', '\/refunds'\] : \[\]/);
   assert.match(read("components/Footer.tsx"), /\{PRO_OPEN &&\s*\[\s*\["\/terms"/);
 });
