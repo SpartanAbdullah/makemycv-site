@@ -31,7 +31,7 @@ const check = (name: string, fn: () => void) => {
 };
 
 check("the prices are the ones agreed on 21 Dec 2026 (the app's lib/credits/pricing.ts)", () => {
-  assert.deepEqual(PRO_PACKS.map((p) => [p.id, p.credits, p.aed]), [["starter", 3000, 29], ["job_hunter", 12000, 59], ["pro", 30000, 99]]);
+  assert.deepEqual(PRO_PACKS.map((p) => [p.id, p.name, p.credits, p.aed]), [["starter", "Starter", 3000, 29], ["job_hunter", "Job Hunter", 12000, 59], ["pro", "Career Marathon", 30000, 99]]);
   assert.deepEqual(PRO_SPENDS.map((s) => [s.id, s.credits]), [["tailor", 1000], ["job_pack", 1200], ["cover_letter", 300], ["linkedin_message", 200], ["bullet_fix_session", 100]]);
 });
 

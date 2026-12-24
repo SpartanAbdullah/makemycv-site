@@ -6,6 +6,17 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [TIME] The AED 99 pack is called Career Marathon
+
+**Goal:** owner's brief of 24 Dec: "Pro" is the product, so the largest pack gets a name of its own. Prices, credits, what credits buy, the sale state, the free promise, titles, descriptions and the rubric unchanged.
+**Files:** `lib/pro/content.ts`, `components/pro/pro.module.css` (shared with the app), `app/terms/page.tsx`, `CLAUDE.md`, `scripts/check-pro.ts`
+**Notes / risks / follow-up:**
+- The new name is on /pro, in the home page's pack list and on /terms (404 while sales are off). The share picture and the questions name no pack.
+- /terms says "coming later" for the bullet-fix session and no more: "not on sale yet" would stand on a page that exists only once packs are on sale.
+- Home at 320px: a pack's price starts where its words start.
+- Rollback point: site main `1bb8fd8`, app main `6792171`. Release both together.
+**Suggested commit:** feat(pro): the AED 99 pack is called Career Marathon
+
 ## [2026-12-24 16:08] MakeMyCV Pro: packs sold as fitted CVs, a share picture and the small movements
 
 **Goal:** owner's brief of 24 Dec: sell fitted CVs and job packs first and credits second, fix four pieces of wording, and add seven named small movements. Nothing goes on sale; prices, the free promise, titles, descriptions and the rubric unchanged.

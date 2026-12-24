@@ -91,7 +91,7 @@ export default function TermsPage() {
           ))}
           {proSpends(PRO_FIXES_OPEN).later.map((x) => (
             <li key={x.id}>
-              <strong className="text-ink">{x.label}</strong>: {PRO_SPEND_LATER.toLowerCase()}, not on sale yet. {x.detail}
+              <strong className="text-ink">{x.label}</strong>: {PRO_SPEND_LATER.toLowerCase()}. {x.detail}
             </li>
           ))}
         </ul>
