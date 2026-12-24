@@ -31,7 +31,7 @@ const check = (name: string, fn: () => void) => {
 };
 
 check("the prices are the ones agreed on 21 Dec 2026 (the app's lib/credits/pricing.ts)", () => {
-  assert.deepEqual(PRO_PACKS.map((p) => [p.id, p.credits, p.aed]), [["starter", 3000, 29], ["job_hunter", 12000, 59], ["pro", 30000, 99]]);
+  assert.deepEqual(PRO_PACKS.map((p) => [p.id, p.name, p.credits, p.aed]), [["starter", "Starter", 3000, 29], ["job_hunter", "Job Hunter", 12000, 59], ["pro", "Career Marathon", 30000, 99]]);
   assert.deepEqual(PRO_SPENDS.map((s) => [s.id, s.credits]), [["tailor", 1000], ["job_pack", 1200], ["cover_letter", 300], ["linkedin_message", 200], ["bullet_fix_session", 100]]);
 });
 
@@ -160,9 +160,9 @@ check("the privacy page says nothing about payments until packs are on sale", ()
   assert.match(src, /\{PRO_OPEN && \(\s*<Section title="MakeMyCV Pro: credits and payments" id="pro">/);
   const drawn = src.slice(src.indexOf("export default"));
   assert.equal(drawn.split("Ziina").length - 1, 2, "in the section and in the provider list, both on the switch");
-  assert.equal(proTermsDate(undefined), "22 December 2026");
+  assert.equal(proTermsDate(undefined), "24 December 2026");
   assert.equal(proTermsDate("2027-01-10"), "10 January 2027");
-  assert.equal(proTermsDate("soon"), "22 December 2026");
+  assert.equal(proTermsDate("soon"), "24 December 2026");
 });
 
 if (PRO_OPEN) for (const f of SELLER_FACTS.filter((x) => !x.value.trim())) console.log(`  !!  ${f.variable} is empty: /terms does not print "${f.label}"`);

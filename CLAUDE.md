@@ -13,6 +13,8 @@ on hype. `NEXT_PUBLIC_PRO_OPEN` stays empty until the app's
 `NEXT_PUBLIC_KARAK_CREDITS` is switched on, then both go on in one release
 (`content/llms.txt` is the closed text and `lib/llms.ts` swaps its Pro line when open; `NEXT_PUBLIC_PRO_FIXES` follows
 the app's AI fixes switch).
+"Pro" is the product, never a pack: the packs are Starter, Job Hunter and
+Career Marathon (owner, 24 Dec 2026; its id stays `pro`).
 **One Pro place on each page (2026-12-23).** `lib/pro-placement.ts` says which
 card an article, an example role and a calculator gets, each about what that
 page's reader is doing; the other pages draw one `<ProBand id="…" />`. Never
