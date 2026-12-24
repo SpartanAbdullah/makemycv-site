@@ -16,6 +16,8 @@ import {
 } from "@/components/SocialIcons";
 import { ProLink } from "@/components/pro/ProLink";
 import { ProName } from "@/components/pro/ProName";
+import { FreePagesOnly } from "@/components/support/FreePagesOnly";
+import { SupportLink } from "@/components/support/SupportLink";
 
 const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
   linkedin: IconLinkedInGlyph,
@@ -28,8 +30,6 @@ const SOCIAL_GLYPHS: Record<SocialId, typeof IconLinkedInGlyph> = {
 
 /* Two columns by intent: Pages = the site itself; Free Tools = the GEO
    utility pages (kept out of Pages so the footer never reads as link soup). */
-/* Anchor text matches the /support page's own H1 and <title> — "Support" alone
-   no longer describes what the page asks for. */
 const pageLinks = [
   { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
@@ -37,7 +37,6 @@ const pageLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/support", label: "Support This Project" },
   ...(HUMAN_REVIEW_ON ? [{ href: "/human-cv-review", label: "Human CV Review" }] : []),
 ];
 
@@ -86,12 +85,14 @@ export const Footer = () => (
           linkClassName="underline decoration-white/30 underline-offset-2 transition-colors duration-150 hover:text-gold-light"
         />
         <p className="mt-2 text-xs text-white/50">
-          <Link
-            href="/support"
-            className="transition-colors duration-150 hover:text-gold-light"
-          >
-            Built in Dubai by a solo developer who cares.
-          </Link>
+          <FreePagesOnly otherwise="Built in Dubai by a solo developer who cares.">
+            <Link
+              href="/support"
+              className="transition-colors duration-150 hover:text-gold-light"
+            >
+              Built in Dubai by a solo developer who cares.
+            </Link>
+          </FreePagesOnly>
         </p>
         {/* Social: every owned profile, from lib/social.ts */}
         <div className="mt-4 flex flex-wrap items-center gap-1">
@@ -141,6 +142,9 @@ export const Footer = () => (
               </Link>
             ),
           )}
+          <FreePagesOnly>
+            <SupportLink place="footer" className="text-sm text-white/60 transition-colors duration-150 hover:text-gold-light" />
+          </FreePagesOnly>
         </div>
       </div>
 

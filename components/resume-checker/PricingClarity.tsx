@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export function PricingClarity() {
   return (
     <section className="relative bg-paper-2 py-24 md:py-32">
@@ -34,14 +32,7 @@ export function PricingClarity() {
             >
               MakeMyCV builder
             </a>
-            , also free. If it saved you hours of guesswork, you can{" "}
-            <Link
-              href="/support"
-              className="font-semibold text-accent underline-offset-4 hover:underline"
-            >
-              leave a tip
-            </Link>{" "}
-            toward hosting and AI costs. Entirely optional.
+            , also free.
           </p>
         </div>
 

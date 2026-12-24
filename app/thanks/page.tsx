@@ -28,7 +28,7 @@ export default function ThanksPage() {
         </h1>
         <ThanksMessage />
         <p className="mt-6 text-lg text-ink-2">
-          Really &mdash; thank you. Your tip keeps MakeMyCV free for everyone.
+          Really &mdash; thank you. Your tip helps cover hosting and AI for the free builder.
         </p>
         <p className="mt-4 text-base italic text-muted">
           If you have a moment, sharing the tool with someone job-hunting in

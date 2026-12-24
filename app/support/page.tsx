@@ -31,7 +31,7 @@ const whySupport = [
   },
   {
     title: "Pay for AI",
-    desc: "Every AI rewrite costs real money. Tips keep it free for everyone.",
+    desc: "Every AI rewrite costs real money. Tips help cover it.",
   },
   {
     title: "Keep it independent",
@@ -42,7 +42,7 @@ const whySupport = [
 const faq = [
   {
     q: "Is the tool actually free?",
-    a: "Yes. The builder has no paid tier, no premium features and no export fees.",
+    a: "Yes. Building your CV, every template and the downloads are free, with no export fees, and they stay free.",
   },
   {
     q: "Where does my tip go?",
@@ -53,7 +53,7 @@ const faq = [
     a: "Tips are processed in USD. If you have a UAE card, your bank handles the conversion at standard FX rates.",
   },
   {
-    q: "Will there be a paid version later?",
+    q: "Is there a paid version?",
     a: HUMAN_REVIEW_ON
       ? `The builder stays free. ${proAnswer} We also offer a separate paid human CV review.`
       : `The builder stays free. ${proAnswer}`,
@@ -199,8 +199,8 @@ export default function SupportPage() {
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Honestly? Nothing extra. This is a tip jar, not a paywall. Every
-            builder feature is free for everyone, tip or no tip. A tip just
-            buys a longer runway for the tool and a little more sleep.
+            builder feature is free for everyone, tip or no tip. It is separate
+            from MakeMyCV Pro: a tip buys no credits and no pack.
           </p>
         </div>
       </section>

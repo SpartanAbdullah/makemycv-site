@@ -6,6 +6,18 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [TIME] The tip link: footer and About only, apart from Pro
+
+**Goal:** owner's brief of 24 Dec: keep the Ko-fi path for the free builder, separate from Pro sales, and correct copy that sounded as if there would never be a paid option.
+**Files:** new `lib/support/tip.ts` (shared with the app), `components/support/{SupportLink,FreePagesOnly}.tsx`, `scripts/check-support.ts`; edited `Footer.tsx`, `TipJar.tsx`, `KarakPicker.tsx`, `app/{about,support,thanks}/page.tsx`, `components/home/FAQ.tsx`, `components/resume-checker/{PricingClarity,ResumeCheckerFAQ}.tsx`, `package.json`, `CLAUDE.md`
+**Notes / risks / follow-up:**
+- /pro, /terms, /refunds and /human-cv-review have a footer without a tip link; until now /pro had two links to /support.
+- The checker page's "leave a tip" is gone, and two FAQ answers name MakeMyCV Pro as optional instead of asking for a tip (their FAQ structured data follows the visible text).
+- /support keeps its address, title and description. It says that a tip buys no credits and no pack.
+- Mohamed Shazin's message on the home page was compared with Ko-fi on 24 Dec: word for word, name and link intact; a test pins it.
+- Rollback point: site main `08d001b`, app main `0767b6f`. Release both together.
+**Suggested commit:** feat(support): one quiet tip link in the footer and on About, apart from Pro
+
 ## [2026-12-24 16:37] The AED 99 pack is called Career Marathon
 
 **Goal:** owner's brief of 24 Dec: "Pro" is the product, so the largest pack gets a name of its own. Prices, credits, what credits buy, the sale state, the free promise, titles, descriptions and the rubric unchanged.

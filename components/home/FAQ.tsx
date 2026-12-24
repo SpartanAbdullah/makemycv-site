@@ -17,7 +17,7 @@ import { HUMAN_REVIEW_ON } from "@/lib/features";
 export const homepageFaqs = [
   {
     q: "Is MakeMyCV free?",
-    a: "Yes. The MakeMyCV builder is completely free — no sign-up, no paywall, no watermark on exports. You can build and download a CV in about five minutes. If it helped you, you can leave a voluntary tip on the support page toward hosting and AI costs, but the tool itself stays free.",
+    a: "Yes. The MakeMyCV builder is completely free — no sign-up, no paywall, no watermark on exports. You can build and download a CV in about five minutes. It stays free. MakeMyCV Pro, for tailoring your CV to a job ad, is optional.",
   },
   {
     q: "Is there a paid plan?",

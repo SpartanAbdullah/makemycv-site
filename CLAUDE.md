@@ -53,6 +53,15 @@ movements"). `components/motion/*` is byte-identical with the app's. /pro has
 its own share picture, `public/og/pro.png`: run
 `node scripts/generate-pro-og.mjs` after changing the headline or the example.
 
+## The voluntary tip (Ko-fi), kept apart from Pro (owner, 24 Dec 2026)
+
+"Support the free builder" stands in the footer and on /about, and nowhere else on this site; /support is
+the page about it. `lib/support/tip.ts` is a byte-identical copy of the app's. `FreePagesOnly` leaves it out
+of the footer on /pro, /terms, /refunds and /human-cv-review: add a page that sells something to `PAID_PAGES`.
+Copy may say that the builder is free and stays free, never that there is no paid part: MakeMyCV Pro is
+optional, one-time packs, no subscription. `npm run test:support` holds all of it. The full rule is in the
+app's CLAUDE.md.
+
 ## The feedback and review ask (2026-12-23)
 
 "Did MakeMyCV help?" is one line of text in the footer, on /about and on /pro (`FeedbackLine`),
