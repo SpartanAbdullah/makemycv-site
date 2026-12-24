@@ -119,8 +119,8 @@ export default function SupportPage() {
               </h2>
             </div>
             <p className="max-w-[380px] text-base leading-[1.6] text-muted">
-              Every karak goes straight into keeping the builder online, fast
-              and free.
+              Every karak helps cover hosting and AI, so the free builder stays
+              online and fast.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">

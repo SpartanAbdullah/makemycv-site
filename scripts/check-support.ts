@@ -5,7 +5,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { isPaidPage, KOFI_URL, SUPPORT_LABEL, TIP_PLACES } from "../lib/support/tip";
+import { isPaidPage } from "../lib/support/paidPages";
+import { KOFI_URL, SUPPORT_LABEL, TIP_PLACES } from "../lib/support/tip";
 
 const root = path.join(__dirname, "..");
 const read = (p: string) => fs.readFileSync(path.join(root, p), "utf8").replace(/\r\n/g, "\n");
@@ -23,6 +24,7 @@ const check = (name: string, fn: () => void) => {
 check("the link stands in the footer and on /about, and nowhere else", () => {
   const uses = all.flatMap((f) => [...code(f).matchAll(/<SupportLink\b[^>]*?place="(\w+)"/g)].map((m) => `${f} ${m[1]}`)).sort();
   assert.deepEqual(uses, ["app/about/page.tsx about", "components/Footer.tsx footer"]);
+  assert.deepEqual(all.filter((f) => /from "[^"]*\/SupportLink"/.test(read(f))).sort(), ["app/about/page.tsx", "components/Footer.tsx"], "whatever name it is imported under");
   assert.equal(SUPPORT_LABEL, "Support the free builder");
   assert.equal(KOFI_URL, "https://ko-fi.com/makemycv_ae");
   assert.deepEqual([...TIP_PLACES], ["post_export", "footer", "about"]);
@@ -36,14 +38,17 @@ check("the way to /support is in the footer and on /about; a page that sells has
     const at = footer.indexOf(what);
     assert.ok(footer.lastIndexOf("<FreePagesOnly", at) > footer.lastIndexOf("</FreePagesOnly>", at), what);
   }
-  for (const p of ["/pro", "/terms", "/refunds", "/human-cv-review"]) assert.ok(isPaidPage(p), p);
-  for (const p of ["/", "/about", "/support", "/resume-checker"]) assert.ok(!isPaidPage(p), p);
+  for (const p of ["/pro", "/terms", "/refunds", "/human-cv-review"]) {
+    assert.ok(isPaidPage(p), p);
+    assert.ok(fs.existsSync(path.join(root, "app", p, "page.tsx")), `${p} must be a page of its own`);
+  }
+  for (const p of ["/", "/about", "/support", "/resume-checker", "/credits", "/pro/missing"]) assert.ok(!isPaidPage(p), p);
 });
 
 check("a tip is told apart from Pro, and nothing says there will never be a paid part", () => {
   assert.match(read("app/support/page.tsx"), /a tip buys no credits and no pack/);
   for (const f of ["app/about/page.tsx", "app/support/page.tsx", "components/home/FAQ.tsx", "components/resume-checker/ResumeCheckerFAQ.tsx"]) assert.match(read(f), /MakeMyCV Pro/, f);
-  for (const f of [...all, "content/llms.txt"]) assert.doesNotMatch(code(f), /never a paywall|no paid tier, no premium|Will there be a paid version later|keeps MakeMyCV free for everyone/i, f);
+  for (const f of [...all, "content/llms.txt"]) assert.doesNotMatch(code(f), /never a paywall|no paid tier, no premium|Will there be a paid version later|tips are optional|keeps MakeMyCV free for everyone/i, f);
 });
 
 check("the supporter's message on the home page is as it was typed, with the name and the link", () => {

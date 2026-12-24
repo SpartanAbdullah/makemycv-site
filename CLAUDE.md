@@ -57,7 +57,8 @@ its own share picture, `public/og/pro.png`: run
 
 "Support the free builder" stands in the footer and on /about, and nowhere else on this site; /support is
 the page about it. `lib/support/tip.ts` is a byte-identical copy of the app's. `FreePagesOnly` leaves it out
-of the footer on /pro, /terms, /refunds and /human-cv-review: add a page that sells something to `PAID_PAGES`.
+of the footer on /pro, /terms, /refunds and /human-cv-review: add a page that sells something to `PAID_PAGES`
+(`lib/support/paidPages.ts`, whole addresses only: a prefix breaks the 404 page).
 Copy may say that the builder is free and stays free, never that there is no paid part: MakeMyCV Pro is
 optional, one-time packs, no subscription. `npm run test:support` holds all of it. The full rule is in the
 app's CLAUDE.md.

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { isPaidPage } from "@/lib/support/tip";
+import { isPaidPage } from "@/lib/support/paidPages";
 
 /**
  * Leaves the footer's way to a tip out of the pages that sell something or

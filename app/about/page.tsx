@@ -33,7 +33,7 @@ const values = [
   {
     icon: Heart,
     title: "Builder Free, Always",
-    desc: "The CV builder, templates, downloads and ATS checker are free and stay free. MakeMyCV Pro is optional: one-time packs, no subscription.",
+    desc: `The CV builder, templates, downloads and ATS checker are free and stay free. MakeMyCV Pro${PRO_OPEN ? "" : ", launching soon,"} is optional: one-time packs, no subscription.`,
   },
 ];
 

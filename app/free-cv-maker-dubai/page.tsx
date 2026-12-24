@@ -40,7 +40,7 @@ const cvMakerAiAnswer = {
 const faqItems = [
   {
     q: "Is MakeMyCV really free?",
-    a: "Yes. You can build, edit, and download your CV as a PDF without paying, signing up, or removing a watermark. Tips are optional.",
+    a: "Yes. You can build, edit, and download your CV as a PDF without paying, signing up, or removing a watermark. It stays free.",
   },
   {
     q: "What format should a CV for Dubai follow?",
