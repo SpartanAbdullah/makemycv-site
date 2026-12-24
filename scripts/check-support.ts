@@ -25,15 +25,28 @@ check("the link stands in the footer and on /about, and nowhere else", () => {
   const uses = all.flatMap((f) => [...code(f).matchAll(/<SupportLink\b[^>]*?place="(\w+)"/g)].map((m) => `${f} ${m[1]}`)).sort();
   assert.deepEqual(uses, ["app/about/page.tsx about", "components/Footer.tsx footer"]);
   assert.deepEqual(all.filter((f) => /from "[^"]*\/SupportLink"/.test(read(f))).sort(), ["app/about/page.tsx", "components/Footer.tsx"], "whatever name it is imported under");
+  // Any other way to ask: the address itself, its constants, or the cups of the /support page.
+  const asks = all.filter((f) => /ko-fi\.com|paypal\.me|\b(KOFI_URL|PAYPAL_URL|TipJar|KarakPicker)\b/.test(code(f))).sort();
+  assert.deepEqual(asks, [
+    "app/support/page.tsx",
+    "components/KarakPicker.tsx",
+    "components/TipJar.tsx",
+    "components/home/RatingsProof.tsx",
+    "components/support/SupportLink.tsx",
+    "lib/support/tip.ts",
+  ]);
   assert.equal(SUPPORT_LABEL, "Support the free builder");
   assert.equal(KOFI_URL, "https://ko-fi.com/makemycv_ae");
   assert.deepEqual([...TIP_PLACES], ["post_export", "footer", "about"]);
 });
 
 check("the way to /support is in the footer and on /about; a page that sells has neither", () => {
-  const links = all.filter((f) => /href="\/support"/.test(code(f))).sort();
-  assert.deepEqual(links, ["app/about/page.tsx", "components/Footer.tsx"]);
+  const links = all.filter((f) => /["'`]\/support["'`]/.test(code(f))).sort();
+  // Beside the two links: the sitemap, the page itself, and the list of pages without the exit card.
+  assert.deepEqual(links, ["app/about/page.tsx", "app/sitemap.ts", "app/support/page.tsx", "components/ExitFollowCard.tsx", "components/Footer.tsx"]);
   const footer = code("components/Footer.tsx");
+  assert.equal([...footer.matchAll(/["'`]\/support["'`]/g)].length, 1, "one way there in the footer, not also in a list of pages");
+  assert.match(code("components/support/FreePagesOnly.tsx"), /return isPaidPage\(usePathname\(\)\) \? otherwise : children;/);
   for (const what of ['<SupportLink place="footer"', 'href="/support"']) {
     const at = footer.indexOf(what);
     assert.ok(footer.lastIndexOf("<FreePagesOnly", at) > footer.lastIndexOf("</FreePagesOnly>", at), what);
@@ -48,7 +61,7 @@ check("the way to /support is in the footer and on /about; a page that sells has
 check("a tip is told apart from Pro, and nothing says there will never be a paid part", () => {
   assert.match(read("app/support/page.tsx"), /a tip buys no credits and no pack/);
   for (const f of ["app/about/page.tsx", "app/support/page.tsx", "components/home/FAQ.tsx", "components/resume-checker/ResumeCheckerFAQ.tsx"]) assert.match(read(f), /MakeMyCV Pro/, f);
-  for (const f of [...all, "content/llms.txt"]) assert.doesNotMatch(code(f), /never a paywall|no paid tier, no premium|Will there be a paid version later|tips are optional|keeps MakeMyCV free for everyone/i, f);
+  for (const f of [...all, "content/llms.txt"]) assert.doesNotMatch(code(f), /never a paywall|no paid tier, no premium|MakeMyCV Pro, \$\{|Will there be a paid version later|tips are optional|keeps MakeMyCV free for everyone/i, f);
 });
 
 check("the supporter's message on the home page is as it was typed, with the name and the link", () => {

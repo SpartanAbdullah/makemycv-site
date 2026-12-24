@@ -3,7 +3,7 @@ import { PRO_OPEN } from "@/lib/config/proState";
 export const faqItems = [
   {
     q: "Is this actually free?",
-    a: `Yes — the full ATS check is free and every finding is visible. No email gate, no paid tier on the check, no account needed. The MakeMyCV builder is free too. MakeMyCV Pro, ${PRO_OPEN ? "" : "launching soon, "}tailors your CV to a job ad. It is optional: one-time packs, no subscription.`,
+    a: `Yes — the full ATS check is free and every finding is visible. No email gate, no paid tier on the check, no account needed. The MakeMyCV builder is free too. MakeMyCV Pro${PRO_OPEN ? "" : ", launching soon,"} tailors your CV to a job ad. It is optional: one-time packs, no subscription.`,
   },
   {
     q: "What happens to my CV after I upload it?",

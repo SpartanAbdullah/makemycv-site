@@ -9,7 +9,8 @@ import { useSearchParams } from "next/navigation";
  *   ?subscribed=expired  link too old or already used — ask again
  *   ?unsubscribed=1      off the list
  * Client-side so the page itself stays static. The words about a tip are for
- * people who came from one (`children`), not for the email flows.
+ * people who came from one (`children`), not for the email flows: until the
+ * address is read they keep their place and are not seen.
  */
 const Inner = ({ children }: { children: ReactNode }) => {
   const q = useSearchParams();
@@ -28,7 +29,7 @@ const Inner = ({ children }: { children: ReactNode }) => {
 };
 
 export const ThanksMessage = ({ children }: { children: ReactNode }) => (
-  <Suspense fallback={children}>
+  <Suspense fallback={<div className="invisible">{children}</div>}>
     <Inner>{children}</Inner>
   </Suspense>
 );
