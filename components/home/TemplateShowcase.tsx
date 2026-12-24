@@ -90,8 +90,9 @@ export function TemplateShowcase() {
                   <div className="h-full w-full bg-paper-2" />
                 )}
 
-                {/* Factual badges, top-left on the sheet. */}
-                <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+                {/* Factual badges, on the sheet's foot: the top is where every
+                    layout prints the name or the headshot. */}
+                <div className="absolute bottom-2.5 left-2.5 flex flex-wrap gap-1.5 transition-opacity duration-150 group-hover:md:opacity-0 group-has-[a:focus-visible]:md:opacity-0">
                   {t.tags.includes("Photo") && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                       <Camera size={10} aria-hidden="true" /> Photo
@@ -177,7 +178,7 @@ export function TemplateShowcase() {
                   />
                   <label
                     htmlFor={`photo-${t.slug}-with`}
-                    className="flex min-h-[36px] cursor-pointer select-none items-center rounded-full bg-sheet px-3 text-accent-deep shadow-xs transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-transparent group-has-[.nophoto-radio:checked]:text-muted group-has-[.nophoto-radio:checked]:shadow-none md:min-h-[30px] md:px-2.5"
+                    className="flex min-h-[36px] cursor-pointer select-none items-center whitespace-nowrap rounded-full bg-sheet px-3 text-accent-deep shadow-xs transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-transparent group-has-[.nophoto-radio:checked]:text-muted group-has-[.nophoto-radio:checked]:shadow-none md:min-h-[30px] md:px-2.5"
                   >
                     With photo
                   </label>

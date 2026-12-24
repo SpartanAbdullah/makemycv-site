@@ -301,8 +301,8 @@ export function GratuityCalculator() {
         </label>
 
         {/* Advanced */}
-        <details className="md:col-span-2 rounded-2xl bg-paper-2 p-4 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="cursor-pointer text-sm font-semibold text-ink-2">
+        <details className="md:col-span-2 rounded-2xl bg-paper-2 p-4">
+          <summary className="disclosure cursor-pointer text-sm font-semibold text-ink-2">
             Advanced: unpaid leave, part-time
           </summary>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">

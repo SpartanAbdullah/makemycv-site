@@ -45,7 +45,11 @@ export function ResignationLetterGenerator() {
   const [recipientName, setRecipientName] = useState("");
   const [scenario, setScenario] = useState<ResignationScenario>("standard");
   const [contractDays, setContractDays] = useState("30");
-  const [startDate, setStartDate] = useState(todayIso);
+  // Empty in the server's HTML and filled after mount: the page is built once,
+  // so a date read there is the day of the build, not the reader's today, and
+  // React then threw the page's HTML away (hydration error, until 2026-12-24).
+  const [startDate, setStartDate] = useState("");
+  const [dateRead, setDateRead] = useState(false);
   const [reason, setReason] = useState<ReasonKey>("private");
   const [includeGratitude, setIncludeGratitude] = useState(true);
   const [includeHandover, setIncludeHandover] = useState(true);
@@ -59,10 +63,11 @@ export function ResignationLetterGenerator() {
   const [carried, setCarried] = useState(false);
   useEffect(() => {
     const carry = takeNoticeCarry();
+    setStartDate(carry?.startDate || todayIso());
+    setDateRead(true);
     if (!carry) return;
     setScenario(carry.scenario);
     setContractDays(carry.contractDays);
-    if (carry.startDate) setStartDate(carry.startDate);
     setCarried(true);
   }, []);
 
@@ -292,12 +297,14 @@ export function ResignationLetterGenerator() {
           {result.requiredDays} days
         </strong>{" "}
         (Article {result.articleCited}, Federal Decree-Law No. 33 of 2021)
-        {result.lastDay && (
-          <>
+        {/* Until the date is filled in after mount the words hold their place
+            unseen, so nothing under this strip moves. */}
+        {(result.lastDay || !dateRead) && (
+          <span className={result.lastDay ? undefined : "invisible"}>
             {" "}
             — served in full, your last working day is{" "}
-            <strong className="text-ink">{result.lastDay}</strong>
-          </>
+            <strong className="text-ink">{result.lastDay ?? "[last working day]"}</strong>
+          </span>
         )}
         .
         {result.clamped && (

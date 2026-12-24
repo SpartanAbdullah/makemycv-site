@@ -1,3 +1,4 @@
+import { ScrollX } from "@/components/ui/ScrollX";
 import Link from "next/link";
 import { BuildOrCheckButtons } from "@/components/seo/BuildOrCheck";
 import { ProBand } from "@/components/pro/ProBand";
@@ -190,7 +191,7 @@ export default function UaeJobAdsStudyPage() {
           }}
         />
         <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent max-[359px]:text-[10px] max-[359px]:tracking-[0.04em]">
             <SearchCheck size={13} /> {SITE_NAME} study · December 2026
           </p>
           <h1 className="mt-5 text-balance font-display text-[clamp(34px,4vw,54px)] font-bold leading-[1.08] tracking-tight-2 text-ink">
@@ -247,14 +248,14 @@ export default function UaeJobAdsStudyPage() {
           </div>
 
           <details className="mt-8 rounded-2xl bg-paper-2 p-5 shadow-float">
-            <summary className="cursor-pointer font-semibold text-ink">
+            <summary className="disclosure cursor-pointer font-semibold text-ink">
               Show the full table, by job board
             </summary>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
+            <ScrollX label="Results by job board" className="mt-4">
+              <table className="w-full min-w-[480px] text-left text-sm sm:min-w-[560px] [&_td]:whitespace-nowrap">
                 <thead>
                   <tr className="border-b border-line-strong text-ink">
-                    <th scope="col" className="py-2 pr-4 font-semibold">What the ad does</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold max-sm:w-[40vw]">What the ad does</th>
                     <th scope="col" className="py-2 pr-4 text-right font-semibold">All {T.total}</th>
                     <th scope="col" className="py-2 pr-4 text-right font-semibold">95% range</th>
                     <th scope="col" className="py-2 pr-4 text-right font-semibold">Bayt</th>
@@ -284,7 +285,7 @@ export default function UaeJobAdsStudyPage() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </ScrollX>
           </details>
         </div>
       </section>
@@ -457,7 +458,7 @@ export default function UaeJobAdsStudyPage() {
           <a
             href={CSV_PATH}
             download
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-sheet px-6 py-3 font-semibold text-ink transition hover:border-accent"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-sheet px-6 py-3 font-semibold text-ink transition hover:border-accent max-[359px]:px-4 max-[359px]:text-sm"
             data-event="cta_click"
             data-cta-id="study_download_csv"
             data-cta-location="study_download"

@@ -80,7 +80,10 @@ export default defineConfig({
   },
   collections: { posts, templates },
   mdx: {
-    remarkPlugins: [remarkGfm],
+    // A single tilde means "about" in our posts ("~8 years"); only two strike
+    // text out. With the default, two "about"s in one sentence crossed out the
+    // words between them.
+    remarkPlugins: [[remarkGfm, { singleTilde: false }]],
     // rehypeSlug alone: it adds `id` to each heading so #deep-links keep working.
     // rehypeAutolinkHeadings with behavior:'wrap' was REMOVED — it wrapped every
     // heading's text in a self-referential <a>, and sanitisers that strip

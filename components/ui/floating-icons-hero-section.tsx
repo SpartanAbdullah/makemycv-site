@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /* Ported from a shadcn-shaped source. Adapted for this codebase:
@@ -45,6 +45,8 @@ const Icon = ({
   index: number;
 }) => {
   const ref = React.useRef<HTMLDivElement>(null);
+  // Someone who asked their device for less motion gets still tiles.
+  const still = useReducedMotion();
 
   // Motion values for the icon's position, with spring physics for smooth movement
   const x = useMotionValue(0);
@@ -53,6 +55,7 @@ const Icon = ({
   const springY = useSpring(y, { stiffness: 300, damping: 20 });
 
   React.useEffect(() => {
+    if (still) return;
     const handleMouseMove = () => {
       if (ref.current) {
         const rect = ref.current.getBoundingClientRect();
@@ -81,22 +84,26 @@ const Icon = ({
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [x, y, mouseX, mouseY]);
+  }, [x, y, mouseX, mouseY, still]);
 
   const tile = (
     <motion.div
       className="flex h-16 w-16 items-center justify-center rounded-3xl border border-line bg-white/85 p-3 shadow-xl backdrop-blur-md md:h-20 md:w-20"
-      animate={{
-        y: [0, -8, 0, 8, 0],
-        x: [0, 6, 0, -6, 0],
-        rotate: [0, 5, 0, -5, 0],
-      }}
-      transition={{
-        duration: 5 + ((index * 1.7) % 5),
-        repeat: Infinity,
-        repeatType: "mirror",
-        ease: "easeInOut",
-      }}
+      animate={
+        still
+          ? { y: 0, x: 0, rotate: 0 }
+          : { y: [0, -8, 0, 8, 0], x: [0, 6, 0, -6, 0], rotate: [0, 5, 0, -5, 0] }
+      }
+      transition={
+        still
+          ? { duration: 0 }
+          : {
+              duration: 5 + ((index * 1.7) % 5),
+              repeat: Infinity,
+              repeatType: "mirror",
+              ease: "easeInOut",
+            }
+      }
     >
       <iconData.icon className="h-8 w-8 text-ink md:h-10 md:w-10" />
     </motion.div>
@@ -109,11 +116,9 @@ const Icon = ({
       style={{ x: springX, y: springY }}
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{
-        delay: index * 0.08,
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={
+        still ? { duration: 0 } : { delay: index * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+      }
       className={cn("absolute", iconData.className)}
     >
       {iconData.href ? (

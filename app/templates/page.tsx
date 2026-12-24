@@ -43,7 +43,7 @@ export default function TemplatesPage() {
           <h1 className="mt-4 font-display text-[36px] font-bold leading-[1.1] tracking-tight-2 text-ink md:text-[44px]">
             All {templates.length} CV templates,
             <br />
-            <span className="text-accent">built for the UAE job market.</span>
+            <span className="text-accent">built for the UAE job&nbsp;market.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
             Real captures from the builder — the same templates you download,
@@ -125,7 +125,7 @@ export default function TemplatesPage() {
             </div>
             <div className="grid gap-4">
               <div className="rounded-xl border border-red-200/70 bg-red-50/50 p-6">
-                <p className="mb-3 flex items-center gap-2 font-bold text-red-600">
+                <p className="mb-3 flex items-center gap-2 font-bold text-red-700">
                   <XCircle size={18} className="text-red-500" /> Can trip up ATS
                 </p>
                 <ul className="space-y-1 text-xs text-red-700/90">

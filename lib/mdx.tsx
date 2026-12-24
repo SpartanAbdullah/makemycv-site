@@ -7,6 +7,7 @@ import { HUMAN_REVIEW_ON } from "@/lib/features";
 import { inlineCtaAttrs } from "@/lib/inline-cta";
 import { BuildOrCheck } from "@/components/seo/BuildOrCheck";
 import { ProCard } from "@/components/pro/ProCard";
+import { ScrollX } from "@/components/ui/ScrollX";
 
 function useMDXComponent(code: string) {
   return useMemo(() => {
@@ -65,7 +66,29 @@ export function ProCta() {
   );
 }
 
-const components = { a: TrackedLink, HumanReviewNote, BuildOrCheck, ProCta };
+/** A table in an article scrolls inside its own box on a narrow phone. */
+export function ArticleTable(props: ComponentPropsWithoutRef<"table">) {
+  return (
+    <ScrollX label="Table" className="my-8 [&>table]:my-0">
+      <table {...props} />
+    </ScrollX>
+  );
+}
+
+/** A "- [ ]" line in an article: a drawn box. The line is there to be read, so
+    it must not be a form control with no name that nobody can tick. */
+export function ArticleCheckbox({ checked }: ComponentPropsWithoutRef<"input">) {
+  return <span aria-hidden="true" className="article-check" data-checked={checked || undefined} />;
+}
+
+const components = {
+  a: TrackedLink,
+  table: ArticleTable,
+  input: ArticleCheckbox,
+  HumanReviewNote,
+  BuildOrCheck,
+  ProCta,
+};
 
 export function MDXContent({ code }: { code: string }) {
   const Component = useMDXComponent(code);

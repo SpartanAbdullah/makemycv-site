@@ -1,3 +1,4 @@
+import { ScrollX } from "@/components/ui/ScrollX";
 import { builderCarryUrl } from "@/lib/carry";
 import {
   Camera,
@@ -344,7 +345,7 @@ function CvMakerComparison() {
           All three can produce a CV for a Dubai job. They differ in how much of the
           UAE-specific work is left to you.
         </p>
-        <div className="mt-10 overflow-x-auto rounded-[20px] bg-sheet shadow-float">
+        <ScrollX label="CV makers compared" className="mt-10 rounded-[20px] bg-sheet shadow-float">
           <table className="w-full min-w-[720px] border-collapse text-left text-[15px] leading-snug">
             <thead>
               <tr className="border-b border-line text-ink">
@@ -375,7 +376,7 @@ function CvMakerComparison() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
         <p className="mt-4 text-sm text-muted">
           The template and chatbot columns describe those kinds of tool in general, not one
           product. Many people use a chatbot to draft wording and a builder for the layout

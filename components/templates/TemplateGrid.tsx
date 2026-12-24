@@ -35,7 +35,7 @@ function badgesFor(tags: string[]) {
       ? [{ label: "ATS-Friendly", cls: "bg-accent-soft text-accent-deep" }]
       : classify(tags) === "photo"
         ? [{ label: "Photo-first", cls: "bg-sheet/95 text-ink-2 ring-1 ring-line" }]
-        : [{ label: "Design-led", cls: "bg-ink/75 text-white" }];
+        : [{ label: "Design-led", cls: "bg-ink/85 text-white" }];
   if (tags.includes("New"))
     badges.push({ label: "New", cls: "bg-gold-soft text-gold-deep" });
   return badges;
@@ -82,7 +82,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
             >
               {f.label}
               <span
-                className={`text-[11px] ${active ? "text-accent-deep/70" : "text-muted"}`}
+                className={`text-[11px] ${active ? "text-accent-deep" : "text-muted"}`}
               >
                 {count(f.id)}
               </span>
@@ -94,7 +94,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
         Showing {visibleCount} of {templates.length} templates
       </p>
 
-      <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 min-[380px]:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
         {templates.map((t) => {
           const badges = badgesFor(t.tags);
           const shown = filter === "all" || classify(t.tags) === filter;
@@ -156,24 +156,6 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                     <div className="h-full w-full bg-paper-2" />
                   )}
 
-                  {/* Honest status badges (mirror the builder) — the
-                      classification always shows; New stacks under it. */}
-                  <span className="absolute right-2 top-2 flex flex-col items-end gap-1">
-                    {badges.map((b) => (
-                      <span
-                        key={b.label}
-                        className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.1em] ${b.cls}`}
-                      >
-                        {b.label}
-                      </span>
-                    ))}
-                  </span>
-
-                  {/* Export formats */}
-                  <span className="absolute bottom-2 left-2 rounded bg-ink/75 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-white">
-                    PDF · DOCX
-                  </span>
-
                   {/* Hover / focus CTA — focus reveal scoped to the card
                       link itself so focusing the photo radios below
                       doesn't summon it. */}
@@ -183,6 +165,23 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                     </span>
                   </span>
                 </div>
+                {/* Export formats, and the honest status badges (mirror the
+                    builder): the classification always shows, New beside it.
+                    At the sheet's foot, never its top, where the headshot is;
+                    under the sheet on a phone, where they covered a third of it. */}
+                <span className="mt-2 flex flex-wrap items-center justify-center gap-1 transition-transform duration-150 md:absolute md:inset-x-2 md:bottom-2 md:mt-0 md:justify-start md:group-hover:-translate-y-1">
+                  <span className="rounded bg-ink/75 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
+                    PDF · DOCX
+                  </span>
+                  {badges.map((b) => (
+                    <span
+                      key={b.label}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] ${b.cls}`}
+                    >
+                      {b.label}
+                    </span>
+                  ))}
+                </span>
               </a>
 
               <p className="mx-auto mt-2 max-w-[26ch] text-center text-xs leading-snug text-muted">
@@ -196,7 +195,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                   <legend className="sr-only">
                     {t.name} template photo preview
                   </legend>
-                  <Camera size={11} className="ml-1.5 mr-1 shrink-0" aria-hidden="true" />
+                  <Camera size={11} className="ml-1.5 mr-1 hidden shrink-0 md:block" aria-hidden="true" />
                   <input
                     type="radio"
                     id={`tpl-photo-${t.slug}-with`}
@@ -206,7 +205,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                   />
                   <label
                     htmlFor={`tpl-photo-${t.slug}-with`}
-                    className="flex min-h-[36px] cursor-pointer select-none items-center rounded-full bg-sheet px-3 text-accent-deep shadow-xs transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-transparent group-has-[.nophoto-radio:checked]:text-muted group-has-[.nophoto-radio:checked]:shadow-none md:min-h-[30px] md:px-2.5"
+                    className="flex min-h-[36px] cursor-pointer select-none items-center whitespace-nowrap rounded-full bg-sheet px-1.5 text-accent-deep min-[380px]:px-2.5 shadow-xs transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-transparent group-has-[.nophoto-radio:checked]:text-muted group-has-[.nophoto-radio:checked]:shadow-none md:min-h-[30px] md:px-2.5"
                   >
                     With photo
                   </label>
@@ -218,7 +217,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                   />
                   <label
                     htmlFor={`tpl-photo-${t.slug}-without`}
-                    className="flex min-h-[36px] cursor-pointer select-none items-center rounded-full px-3 transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-sheet group-has-[.nophoto-radio:checked]:text-ink group-has-[.nophoto-radio:checked]:shadow-xs md:min-h-[30px] md:px-2.5"
+                    className="flex min-h-[36px] cursor-pointer select-none items-center whitespace-nowrap rounded-full px-1.5 min-[380px]:px-2.5 transition-all duration-150 group-has-[.nophoto-radio:checked]:bg-sheet group-has-[.nophoto-radio:checked]:text-ink group-has-[.nophoto-radio:checked]:shadow-xs md:min-h-[30px] md:px-2.5"
                   >
                     Without
                   </label>

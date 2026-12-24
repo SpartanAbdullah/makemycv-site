@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getPostBySlug, getAllPosts, getRelatedPosts, formatDate } from '@/lib/blog'
 import { MDXContent } from '@/lib/mdx'
+import { CategoryIcon } from '@/components/blog/CategoryIcon'
 import { AuthorBlock } from '@/components/blog/AuthorBlock'
 import { SharePost } from '@/components/blog/SharePost'
 import { EmailSignup } from '@/components/EmailSignup'
@@ -74,22 +75,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const categoryEmoji: Record<string, string> = {
-  'CV Tips': '\uD83D\uDCC4',
-  'UAE Job Market': '\uD83C\uDDE6\uD83C\uDDEA',
-  'ATS Guide': '\u2705',
-  'Career Advice': '\uD83D\uDCBC',
-  'Interview Tips': '\uD83C\uDFAF',
-  'Industry Guide': '\uD83D\uDCCA',
-}
-
 export default async function PostPage({ params }: Props) {
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
   const relatedPosts = getRelatedPosts(post)
-  const emoji = categoryEmoji[post.category] ?? '\uD83D\uDCCA'
 
   return (
     <>
@@ -168,7 +159,7 @@ export default async function PostPage({ params }: Props) {
 
           {/* Article content */}
           <article className="flex-1 min-w-0">
-            <div className="prose prose-stone prose-lg max-w-none prose-headings:font-bold prose-headings:text-ink prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-code:bg-paper-2 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-blockquote:border-l-accent prose-blockquote:bg-accent-soft prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:rounded-r-xl [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none prose-li:text-ink-2">
+            <div className="prose prose-stone prose-lg max-w-none prose-headings:font-bold prose-headings:text-ink prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-code:bg-paper-2 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-blockquote:border-l-accent prose-blockquote:bg-accent-soft prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:rounded-r-xl [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none prose-li:text-ink-2">
               <MDXContent code={post.body} />
             </div>
 
@@ -205,7 +196,9 @@ export default async function PostPage({ params }: Props) {
 
               {/* CTA card */}
               <div className="rounded-2xl bg-sheet p-6 shadow-float">
-                <div className="text-3xl mb-3">{emoji}</div>
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-deep">
+                  <CategoryIcon category={post.category} />
+                </div>
                 <h3 className="font-display font-semibold text-xl text-ink mb-2">
                   Ready to build your CV?
                 </h3>
@@ -237,8 +230,8 @@ export default async function PostPage({ params }: Props) {
                         href={`/blog/${related.slugPath}`}
                         className="flex gap-3 group"
                       >
-                        <div className="w-12 h-12 rounded-xl bg-paper-2 flex items-center justify-center text-xl flex-shrink-0">
-                          {categoryEmoji[related.category] ?? '\uD83D\uDCBC'}
+                        <div className="w-12 h-12 rounded-xl bg-accent-soft text-accent-deep flex items-center justify-center flex-shrink-0">
+                          <CategoryIcon category={related.category} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-ink group-hover:text-accent transition-colors line-clamp-2 leading-snug">

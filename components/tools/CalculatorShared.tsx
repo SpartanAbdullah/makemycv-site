@@ -17,9 +17,11 @@ import { PRO_TOOL_CARDS } from "@/lib/pro-placement";
 
 export function TrustBadge() {
   return (
-    <p className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-accent/20 bg-accent-soft px-4 py-1.5 text-[13px] font-medium text-accent-deep">
-      <ShieldCheck size={14} className="shrink-0" />
-      No sign-up · No email · No ads · Your inputs aren&apos;t stored
+    <p className="mb-4 inline-flex items-start gap-2 rounded-[18px] border border-accent/20 bg-accent-soft px-4 py-1.5 text-[13px] font-medium text-accent-deep">
+      <ShieldCheck size={14} className="mt-[3px] shrink-0" aria-hidden="true" />
+      <span className="text-pretty">No sign-up · No email · No ads ·{" "}
+        <span className="whitespace-nowrap">Your inputs aren&apos;t stored</span>
+      </span>
     </p>
   );
 }
