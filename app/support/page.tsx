@@ -86,7 +86,7 @@ export default function SupportPage() {
           }}
         />
         <div className="relative mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gold-soft px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] text-gold-deep sm:text-xs">
+          <span className="inline-flex items-center gap-2 rounded-full bg-gold-soft px-3.5 py-1.5 font-mono text-[11px] font-semibold max-[359px]:tracking-[-0.02em] tracking-[0.04em] text-gold-deep sm:text-xs">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-gold"

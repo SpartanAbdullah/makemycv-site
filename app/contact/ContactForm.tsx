@@ -21,7 +21,9 @@ export const ContactForm = () => {
   });
 
   // Typing again after a sent message is the start of another one.
+  // While it is on its way the words stand still, or what was typed then would be cleared unsent.
   const edit = (part: Partial<typeof form>) => {
+    if (formState === "submitting") return;
     setForm({ ...form, ...part });
     if (formState === "success") setFormState("idle");
   };
@@ -117,7 +119,8 @@ export const ContactForm = () => {
         />
       </div>
       <button
-        type="submit"
+        // Sent: no submit button any more, or a press would ask for the emptied fields.
+        type={formState === "success" ? "button" : "submit"}
         aria-disabled={formState === "submitting" || formState === "success"}
         data-state={formState}
         className="btn-primary w-full text-white font-semibold py-4 text-base data-[state=submitting]:cursor-wait data-[state=submitting]:opacity-60"

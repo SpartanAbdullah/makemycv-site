@@ -59,7 +59,8 @@ export const EmailSignup = ({ source, compact = false }: { source: "blog" | "tha
   return (
     <div className={`rounded-2xl border border-line bg-sheet ${compact ? "p-5" : "p-6 md:p-8"} text-left`}>
       {phase === "sent" ? (
-        <p role="status" className="text-base text-ink">
+        // The button that was pressed is gone, so the answer takes the focus and is read out.
+        <p ref={(el) => el?.focus()} tabIndex={-1} className="text-base text-ink outline-none">
           <span className="mr-2 inline-flex items-center font-semibold text-accent-deep">
             Sent
             <SentTick />
