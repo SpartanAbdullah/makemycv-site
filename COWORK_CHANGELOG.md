@@ -6,7 +6,7 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [TIME] The tip link: footer and About only, apart from Pro
+## [2026-12-24 17:43] The tip link: footer and About only, apart from Pro
 
 **Goal:** owner's brief of 24 Dec: keep the Ko-fi path for the free builder, separate from Pro sales, and correct copy that sounded as if there would never be a paid option.
 **Files:** new `lib/support/tip.ts` (shared with the app), `components/support/{SupportLink,FreePagesOnly}.tsx`, `lib/support/paidPages.ts`, `scripts/check-support.ts`; edited `Footer.tsx`, `TipJar.tsx`, `KarakPicker.tsx`, `app/{about,support,thanks,free-cv-maker-dubai}/page.tsx`, `ThanksMessage.tsx`, `components/home/FAQ.tsx`, `components/resume-checker/{PricingClarity,ResumeCheckerFAQ}.tsx`, `package.json`, `CLAUDE.md`
