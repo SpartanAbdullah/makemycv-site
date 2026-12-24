@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SupportLink } from "@/components/support/SupportLink";
 import { Heart, Lock, MapPin } from "lucide-react";
 import { FeedbackLine } from "@/components/feedback/FeedbackLine";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -32,7 +33,7 @@ const values = [
   {
     icon: Heart,
     title: "Builder Free, Always",
-    desc: "The builder is fully free. We accept voluntary tips from people who find it useful \u2014 never a paywall.",
+    desc: `The CV builder, templates, downloads and ATS checker are free and stay free. MakeMyCV Pro${PRO_OPEN ? "" : ", launching soon,"} is optional: one-time packs, no subscription.`,
   },
 ];
 
@@ -176,13 +177,15 @@ export default function AboutPage() {
               card details to build or download a CV.
             </p>
             <p>
-              Voluntary tips from people who found it useful help cover the
-              hosting and AI costs. You can read more on the{" "}
+              Tips are voluntary. They help cover hosting and AI, buy nothing
+              extra, and what is free stays free.{" "}
+              <SupportLink place="about" className="underline underline-offset-2 hover:text-ink" />
+              , or read{" "}
               <Link
                 href="/support"
                 className="underline underline-offset-2 hover:text-ink"
               >
-                support page
+                where tips go
               </Link>
               .
             </p>
@@ -194,8 +197,9 @@ export default function AboutPage() {
                 MakeMyCV Pro
               </Link>{" "}
               is the paid part{PRO_OPEN ? "" : ", and it is launching soon"}: it
-              rewords your CV for one job ad. You pay once for a pack of
-              credits, and nothing renews.
+              rewords your CV for one job ad. It is optional. You pay once for
+              a pack of credits, with no subscription, and a tip is separate
+              from it.
             </p>
           </div>
 

@@ -26,14 +26,15 @@ export default function ThanksPage() {
         <h1 className="font-display text-[clamp(40px,5vw,64px)] font-bold leading-[1.1] tracking-tight-2 text-ink">
           <span className="text-accent">Thank you</span> &#x1F64F;
         </h1>
-        <ThanksMessage />
-        <p className="mt-6 text-lg text-ink-2">
-          Really &mdash; thank you. Your tip keeps MakeMyCV free for everyone.
-        </p>
-        <p className="mt-4 text-base italic text-muted">
-          If you have a moment, sharing the tool with someone job-hunting in
-          the UAE helps just as much as a tip. &mdash; The developer of MakeMyCV
-        </p>
+        <ThanksMessage>
+          <p className="mt-6 text-lg text-ink-2">
+            Really &mdash; thank you. Your tip helps cover hosting and AI for the free builder.
+          </p>
+          <p className="mt-4 text-base italic text-muted">
+            If you have a moment, sharing the tool with someone job-hunting in
+            the UAE helps just as much as a tip. &mdash; The developer of MakeMyCV
+          </p>
+        </ThanksMessage>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="https://app.makemycv.ae"

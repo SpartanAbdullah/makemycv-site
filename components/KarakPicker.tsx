@@ -2,7 +2,8 @@
 
 import { useState, type KeyboardEvent } from "react";
 import { KofiIcon } from "@/components/KofiIcon";
-import { KOFI_URL, PAYPAL_URL, markTipped } from "@/components/TipJar";
+import { PAYPAL_URL, markTipped } from "@/components/TipJar";
+import { KOFI_URL } from "@/lib/support/tip";
 import { track } from "@/lib/analytics";
 
 /* The /support hero CTA (design handoff 2026-10-24, "Buy me a karak" v2).

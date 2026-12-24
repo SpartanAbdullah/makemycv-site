@@ -2,6 +2,7 @@
 
 import { KofiIcon } from "@/components/KofiIcon";
 import { track } from "@/lib/analytics";
+import { KOFI_URL } from "@/lib/support/tip";
 
 interface TipJarProps {
   variant?: "full" | "compact";
@@ -9,14 +10,11 @@ interface TipJarProps {
   onDismiss?: () => void;
 }
 
-const KOFI_USERNAME =
-  process.env.NEXT_PUBLIC_KOFI_USERNAME || "makemycv_ae";
 const PAYPAL_HANDLE =
   process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE || "Abdullah2431";
 
 // Exported so the /support hero picker (components/KarakPicker.tsx) sends
-// people to the same two destinations and records the tip the same way.
-export const KOFI_URL = `https://ko-fi.com/${KOFI_USERNAME}`;
+// people to the same place and records the tip the same way.
 export const PAYPAL_URL = `https://paypal.me/${PAYPAL_HANDLE}`;
 
 export function markTipped() {
