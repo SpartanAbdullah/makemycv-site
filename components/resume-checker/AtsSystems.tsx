@@ -1,3 +1,4 @@
+import { ScrollX } from "@/components/ui/ScrollX";
 import { Check, X } from "lucide-react";
 
 /**
@@ -89,7 +90,7 @@ export function AtsSystems() {
         </div>
 
         {/* Systems table — server-rendered, crawlable text */}
-        <div className="mt-14 overflow-x-auto">
+        <ScrollX label="How UAE employers screen CVs, by system" className="mt-14">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line">
@@ -120,7 +121,7 @@ export function AtsSystems() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
 
         {/* DO / DON'T */}
         <div className="mt-14 grid gap-5 md:grid-cols-2">

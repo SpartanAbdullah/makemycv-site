@@ -115,6 +115,76 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+/* ── Line breaks ────────────────────────────────────────────────────
+   Headings break into even lines and a paragraph does not end on one word.
+   In the base layer, and the style only: a utility class wins, and a line
+   that must not break (whitespace-nowrap, truncate) still does not. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap-style: balance;
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap-style: pretty;
+  }
+}
+
+/* ── Checklist lines in an article ("- [ ]") ───────────────────────── */
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.prose .task-list-item {
+  position: relative;
+  padding-left: 1.85em;
+}
+.article-check {
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 1.05em;
+  height: 1.05em;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 5px;
+  background: var(--color-sheet);
+}
+.article-check[data-checked] {
+  background: var(--color-accent);
+}
+
+/* ── "Show more" lines (a <details> outside the FAQ lists) ─────────── */
+.disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+}
+.disclosure::-webkit-details-marker {
+  display: none;
+}
+.disclosure::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] > .disclosure::after {
+  transform: translateY(2px) rotate(225deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure::after {
+    transition: transform 0.15s ease-out;
+  }
+}
+
 /* ── Scrollbar-less scroller (template shelf) ───────────────────────── */
 .scrollbar-none {
   scrollbar-width: none;

@@ -137,10 +137,11 @@ export async function RatingsProof() {
           </div>
         )}
         {quotes.length > 0 && (
-          <ul className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 flex flex-wrap justify-center gap-5 text-left">
             {quotes.map((q, i) => (
-              <li key={i} className="rounded-2xl border border-line bg-sheet p-6">
-                <p className="text-base leading-relaxed text-ink">&ldquo;{q.quote}&rdquo;</p>
+              <li key={i} className="max-w-xl flex-1 basis-[280px] rounded-2xl border border-line bg-sheet p-6">
+                {/* The opening mark hangs, so the lines share one left edge. */}
+                <p className="text-pretty text-base leading-relaxed text-ink [text-indent:-0.42em]">&ldquo;{q.quote}&rdquo;</p>
                 {(q.name || q.role) && (
                   <p className="mt-4 text-sm text-muted">
                     {q.name}

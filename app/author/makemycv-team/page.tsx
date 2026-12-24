@@ -119,12 +119,12 @@ export default function AuthorPage() {
                   {post.title}
                 </p>
                 <p className="text-sm text-muted mt-1 line-clamp-1">{post.excerpt}</p>
-                <div className="flex items-center gap-3 mt-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 whitespace-nowrap mt-2">
                   <span className="text-xs text-muted">{formatDate(post.date)}</span>
                   <span className="text-xs text-muted">·</span>
                   <span className="text-xs text-muted">{post.readingTime ?? 5} min read</span>
-                  <span className="text-xs text-muted">·</span>
-                  <span className="text-xs font-medium text-accent">{post.category}</span>
+                  <span className="hidden text-xs text-muted sm:inline">·</span>
+                  <span className="basis-full text-xs font-medium text-accent sm:basis-auto">{post.category}</span>
                 </div>
               </div>
             </Link>

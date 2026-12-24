@@ -106,7 +106,7 @@ export function BlogIndexClient({
             }`}
           >
             All
-            <span className="ml-1.5 opacity-60">{posts.length}</span>
+            <span className="ml-1.5 font-normal tabular-nums">{posts.length}</span>
           </button>
           {categories.map((c) => {
             const active = cat === c.name;
@@ -123,7 +123,7 @@ export function BlogIndexClient({
                 }`}
               >
                 {c.name}
-                <span className="ml-1.5 opacity-60">{c.count}</span>
+                <span className="ml-1.5 font-normal tabular-nums">{c.count}</span>
               </button>
             );
           })}
@@ -138,9 +138,11 @@ export function BlogIndexClient({
         </p>
       </div>
 
-      {/* Grid */}
+      {/* Grid. Every card is one column wide: a featured post is marked by its
+          badge and by coming first. With several featured posts a double-width
+          card left the right third of the page empty (2026-12-24). */}
       {shown.length > 0 ? (
-        <div className="mt-8 grid grid-flow-row-dense gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
             <Card key={p.slugPath} p={p} eager={i === 0} hidden={i >= visible} />
           ))}
@@ -186,29 +188,29 @@ export function BlogIndexClient({
 function Card({ p, eager = false, hidden = false }: { p: CardPost; eager?: boolean; hidden?: boolean }) {
   return (
     <article
-      className={[p.featured ? "sm:col-span-2 lg:col-span-2" : "", hidden ? "hidden" : ""].join(" ").trim()}
+      className={hidden ? "hidden" : undefined}
       aria-hidden={hidden || undefined}
     >
       <Link
         href={`/blog/${p.slugPath}`}
         className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-sheet shadow-float transition-all duration-200 hover:-translate-y-0.5 hover:shadow-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
       >
-        <div className="relative">
-          <BlogCover coverImage={p.coverImage} category={p.category} title={p.title} eager={eager} />
-          {p.featured && (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-white shadow-sm-soft">
-              ★ Featured
-            </span>
-          )}
-        </div>
+        <BlogCover coverImage={p.coverImage} category={p.category} title={p.title} eager={eager} />
         <div className="flex flex-1 flex-col p-6">
-          <span className="self-start rounded-full bg-paper-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">
-            {p.category}
-          </span>
+          {/* Both labels sit under the cover: on it, the badge lay over the
+              words that are part of the picture. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-paper-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">
+              {p.category}
+            </span>
+            {p.featured && (
+              <span className="rounded-full bg-accent-soft px-3 py-1 text-[11px] font-semibold text-accent-deep">
+                ★ Featured
+              </span>
+            )}
+          </div>
           <h2
-            className={`mt-3 line-clamp-3 font-semibold leading-[1.25] text-ink transition-colors group-hover:text-accent ${
-              p.featured ? "text-[28px]" : "text-[22px]"
-            }`}
+            className="mt-3 line-clamp-3 text-pretty text-[22px] font-semibold leading-[1.25] text-ink transition-colors group-hover:text-accent"
           >
             {p.title}
           </h2>

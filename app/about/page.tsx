@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Heart, Lock, MapPin } from "lucide-react";
 import { FeedbackLine } from "@/components/feedback/FeedbackLine";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRO_OPEN } from "@/lib/config/proState";
@@ -19,17 +20,17 @@ export const metadata = buildPageMetadata({
 
 const values = [
   {
-    icon: "\uD83C\uDDE6\uD83C\uDDEA",
+    icon: MapPin,
     title: "UAE First",
     desc: "Every template, field, and default is optimized for Gulf hiring standards.",
   },
   {
-    icon: "\uD83D\uDD12",
+    icon: Lock,
     title: "Privacy by Design",
     desc: `Your CV is built and saved in your browser, with no account needed. If you choose to sign in, the applications you save are kept in your account${PRO_OPEN ? ", with your credits and purchases if you buy any" : ", and nothing else"}. AI features and the ATS checker send only the text you submit, and the checker report deletes itself after 24 hours.`,
   },
   {
-    icon: "\uD83D\uDC9A",
+    icon: Heart,
     title: "Builder Free, Always",
     desc: "The builder is fully free. We accept voluntary tips from people who find it useful \u2014 never a paywall.",
   },
@@ -270,8 +271,8 @@ export default function AboutPage() {
                 key={v.title}
                 className="card-lift rounded-2xl p-8 text-center bg-sheet shadow-float"
               >
-                <div className="w-14 h-14 rounded-2xl bg-accent shadow-sm-soft flex items-center justify-center text-2xl mx-auto mb-5">
-                  {v.icon}
+                <div className="w-14 h-14 rounded-2xl bg-accent shadow-sm-soft flex items-center justify-center text-white mx-auto mb-5">
+                  <v.icon size={24} strokeWidth={2} aria-hidden="true" />
                 </div>
                 <h3 className="font-semibold text-2xl leading-[1.25] text-ink mb-3">{v.title}</h3>
                 <p className="text-muted text-sm leading-relaxed">{v.desc}</p>

@@ -66,7 +66,7 @@ export const Navbar = () => {
             mark tile gets the same 3D-glass depth as the CTAs. */}
         <Link
           href="/"
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-2.5 max-[359px]:gap-1.5"
           aria-label="MakeMyCV — home"
         >
           <span className="logo-mark-3d shrink-0">
@@ -141,7 +141,7 @@ export const Navbar = () => {
         </div>
 
         {/* Phone: the pill, then the hamburger */}
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-4 max-[359px]:gap-2 lg:hidden">
         <ProPill surface="nav" current={pathname === "/pro"} member={member} crownAlone="narrow" />
         <button
           type="button"

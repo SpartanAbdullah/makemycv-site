@@ -25,7 +25,7 @@ import { ctaAttrs, freeToolCtaAttrs, type FreeTool } from "@/lib/inline-cta";
  */
 
 const BUTTON =
-  "inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-px hover:shadow-cta-hover hover:brightness-[1.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-px hover:shadow-cta-hover hover:brightness-[1.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 max-[359px]:gap-1.5 max-[359px]:px-3";
 
 export function BuildOrCheckButtons({
   idPrefix,

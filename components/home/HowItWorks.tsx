@@ -15,7 +15,7 @@ export function HowItWorks() {
           Make your CV in the UAE format.
           <br className="hidden md:block" /> Fill in your details, pick a
           template, download.{" "}
-          <span className="text-accent">About five minutes.</span>
+          <span className="text-accent md:whitespace-nowrap">About five minutes.</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
           No account needed. No credit card. No &ldquo;upgrade to continue&rdquo;

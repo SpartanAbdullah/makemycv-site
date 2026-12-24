@@ -6,6 +6,23 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
+## [2026-12-24 16:30] Design polish: blog, templates, Follow, tools and articles
+
+**Goal:** owner's brief of 24 Dec: audit every major surface of both sites on a wide screen, 390px and 320px, and fix confirmed defects only. No redesign; words, prices, titles, meta, the Pro identity, the free promise and the sale state unchanged.
+**Files:** new `components/ui/ScrollX.tsx`, `components/blog/CategoryIcon.tsx`; edited `app/globals.css`, `velite.config.ts`, `lib/mdx.tsx`, `CLAUDE.md`, `app/{about,author/makemycv-team,blog/[slug],free-cv-maker-dubai,templates,uae-job-ads-study}/page.tsx`, `components/blog/BlogIndexClient.tsx`, `components/{Navbar,seo/BuildOrCheck}.tsx`, `components/home/{HowItWorks,RatingsProof,SocialSection,TemplateShowcase}.tsx`, `components/resume-checker/AtsSystems.tsx`, `components/templates/TemplateGrid.tsx`, `components/tools/{CalculatorShared,GratuityCalculator,ResignationLetterGenerator}.tsx`, `components/ui/floating-icons-hero-section.tsx`, `components/pro/pro.module.css` (byte-identical with the app's).
+**Notes / risks / follow-up:**
+- `/blog`: six featured posts, each two columns wide, left the right third of the page empty. Every card is one column; "Featured" sits beside the category.
+- Home: on a phone the floating tiles lay over "Follow MakeMyCV" and its buttons. Four tiles now, above and below the words, and they hold still for somebody who asked for less motion.
+- Template cards: the badges covered the headshot. They stand at the foot of the sheet, and under it on a phone.
+- `/resignation-letter-generator` threw the server's page away on every visit (the date was the day of the build). The date is filled in after the page wakes up.
+- Articles: a checklist line is a drawn box and not an unnamed form control; no backticks around code; a wide table scrolls in its own box and can be reached by keyboard. One tilde ("~8 years") no longer strikes words out: `singleTilde: false`. No article was edited.
+- Emoji used as icons on /about and in articles are line icons: Windows showed the UAE flag as "AE".
+- Headings break into even lines (`text-wrap-style: balance`, in the base layer so a utility class wins).
+- The narrowest phones: room between the wordmark and the PRO pill, "Build my UAE CV — free" on one line. The study's table shows its numbers on a phone and keeps "216 (72%)" together.
+- Left alone on purpose: the blog covers' older colours (32 pictures), `/pro`'s share picture (meta), the ticks and crosses typed in five articles.
+- Rollback point: site main `358a820`, app main `c98797d`. Release both together.
+**Suggested commit:** style: design polish across the site
+
 ## [2026-12-23 18:15] Pro members are known: the PRO pill in the menu shows a crown
 
 **Goal:** owner's brief of 23 Dec: somebody who bought MakeMyCV Pro is recognised on www too, and the pill takes them to their dashboard, or to a top-up when the credits are used.

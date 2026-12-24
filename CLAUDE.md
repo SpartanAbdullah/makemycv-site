@@ -183,4 +183,9 @@ reintroduced next week.
   lets it wrap below (a 334px button pushed the home page sideways until 2026-12-23). Never hide a page that is too
   wide with overflow, and never pass `whitespace-*` to `Button`: it does not win over the base class.
   The app repo's `npm run smoke:pro` with `SMOKE_SITE` reads seven pages at 320, 344 and 360px.
+- **A table that can be wider than a phone goes in `ScrollX`** (`components/ui/ScrollX.tsx`), not in a bare
+  `overflow-x-auto` box: it takes keyboard focus only while it scrolls. Tables in articles get it by themselves (`lib/mdx.tsx`).
+- **A page is built once.** Never read today's date in the first render (`useState(today)`): fill it in an effect, or React
+  throws the server's page away. Interface icons are lucide, never emoji: Windows draws the UAE flag as "AE". Nothing is drawn over the
+  top of a template picture, where the headshot is.
 - `.velite/` and `tsconfig.tsbuildinfo` are generated; never hand-edit.
