@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Camera } from "lucide-react";
+import { useHop } from "@/components/motion/useHop";
 
 /**
  * The /templates grid with client-side filtering. A client component so the
@@ -43,6 +44,7 @@ function badgesFor(tags: string[]) {
 
 export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
   const [filter, setFilter] = useState<FilterId>("all");
+  const [hopClass, hop] = useHop();
 
   const count = (id: FilterId) =>
     id === "all"
@@ -114,7 +116,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                   slugs are the app's template ids, one to one. */}
               <a
                 href={`https://app.makemycv.ae/builder?template=${t.slug}`}
-                className="tpl-cta relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper-2"
+                className={`${hopClass(t.slug)} tpl-cta relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper-2`}
                 data-event="cta_click"
                 data-cta-id="templates_card_use"
                 data-cta-location="template_grid"
@@ -201,6 +203,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                     id={`tpl-photo-${t.slug}-with`}
                     name={`tpl-photo-${t.slug}`}
                     defaultChecked
+                    onChange={() => hop(t.slug)}
                     className="sr-only"
                   />
                   <label
@@ -213,6 +216,7 @@ export function TemplateGrid({ templates }: { templates: TemplateCard[] }) {
                     type="radio"
                     id={`tpl-photo-${t.slug}-without`}
                     name={`tpl-photo-${t.slug}`}
+                    onChange={() => hop(t.slug)}
                     className="nophoto-radio sr-only"
                   />
                   <label

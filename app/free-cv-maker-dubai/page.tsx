@@ -410,7 +410,7 @@ function CvMakerFAQ() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-all duration-150 group-open:rotate-45 group-open:border-accent group-open:text-accent"
+                  className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-muted mi-cross group-open:border-accent group-open:text-accent"
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path

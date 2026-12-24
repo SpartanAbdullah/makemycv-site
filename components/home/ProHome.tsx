@@ -1,16 +1,16 @@
 import { PRO_LAUNCH_START, PRO_LINKS, PRO_OPEN } from "@/lib/config/proState";
 import {
   anchorLead,
-  count,
+  jobPacksIn,
   launchOffer,
   perTailor,
   priceAnchor,
   PRO_CTA,
   PRO_HEADLINE,
-  PRO_LINE,
+  PRO_HOME_TITLE,
   PRO_NAME,
   PRO_NO_PROMISE,
-  PRO_PACKS,
+  PRO_PACKS_SHOWN,
   PRO_POWERED_BY,
   PRO_SOON_LABEL,
   PRO_SUB,
@@ -49,7 +49,7 @@ export function ProHeroCard() {
         {!PRO_OPEN && <span className={s.soon}>{PRO_SOON_LABEL}</span>}
       </p>
       <p className={s.heroCardLine}>
-        {PRO_LINE.first} <span>{PRO_LINE.second}</span>
+        {PRO_HEADLINE.first} <span>{PRO_HEADLINE.second}</span>
       </p>
       <ProLoom asks={PRO_HERO_LOOM.asks} rows={ROWS} asksLabel={`${PRO_HERO_LOOM.label}: ${PRO_HERO_LOOM.adTitle} asks for`} heads={["The ad asks for", "A CV, before and after"]} play="view" compact />
       <div className={s.heroCardMini}>
@@ -62,7 +62,7 @@ export function ProHeroCard() {
             <b key={fact}>{fact}</b>
           ))}
         </p>
-        <ProLink href={PRO_LINKS.pro} surface="home_hero" className={s.heroCardLink}>
+        <ProLink href={PRO_LINKS.pro} surface="home_hero" className={s.heroCardLink} arrow>
           {PRO_CTA.how}
         </ProLink>
       </div>
@@ -85,7 +85,7 @@ export function ProSection({ now }: { now: Date }) {
           {!PRO_OPEN && <span className={s.soon}>{PRO_SOON_LABEL}</span>}
         </p>
         <h2 id="home-pro" className={`${s.h2} ${s.homeTitle}`}>
-          {PRO_HEADLINE.first} <span className={s.gold}>{PRO_HEADLINE.second}</span>
+          {PRO_HOME_TITLE}
         </h2>
         <p className={s.lead}>{PRO_SUB}</p>
         <ProBenefits className={s.homeBenefits} />
@@ -93,10 +93,10 @@ export function ProSection({ now }: { now: Date }) {
           <div>
             <p className={s.status}>{proStatus(PRO_OPEN)} The CV builder, templates, downloads and ATS checker stay free.</p>
             <div className={s.ctas}>
-              <ProLink href={PRO_LINKS.tailor} surface="home_section" className={s.primary}>
+              <ProLink href={PRO_LINKS.tailor} surface="home_section" className={s.primary} arrow>
                 {PRO_CTA.tailor}
               </ProLink>
-              <ProLink href={`${PRO_LINKS.pro}#packs`} surface="home_section" className={s.ghost}>
+              <ProLink href={`${PRO_LINKS.pro}#packs`} surface="home_section" className={`${s.ghost} mi-fill`}>
                 {PRO_CTA.packs}
               </ProLink>
             </div>
@@ -104,18 +104,18 @@ export function ProSection({ now }: { now: Date }) {
           </div>
           <div>
             <ul className={s.homePacks}>
-              {PRO_PACKS.map((p) => (
+              {PRO_PACKS_SHOWN.map((p) => (
                 <li key={p.id} className={p.recommended ? s.homePackHero : undefined}>
                   <span>
                     <strong>
                       {p.name}
                       {p.recommended && <em>Recommended</em>}
                     </strong>
-                    Up to {tailorsIn(p.credits)} fitted CVs, {count(p.credits)} credits
+                    {tailorsIn(p.credits)} fitted CVs or {jobPacksIn(p.credits)} full job packs
                   </span>
                   <b>
                     <strong>AED {p.aed}</strong>
-                    {perTailor(p)} for each
+                    {perTailor(p)} a fitted CV
                   </b>
                 </li>
               ))}

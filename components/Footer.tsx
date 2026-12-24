@@ -124,11 +124,11 @@ export const Footer = () => (
         <div className="flex flex-col gap-2">
           {pageLinks.map((link) =>
             link.href === "/pro" ? (
-              <ProLink key={link.href} href={link.href} surface="footer" className="text-sm font-semibold text-gold-light hover:underline">
+              <ProLink key={link.href} href={link.href} surface="footer" className="text-sm font-semibold text-gold-light">
                 <ProName />
                 <span className="ml-2">
                   <span className="sr-only">: </span>
-                  {link.label.split(": ")[1]}
+                  <span className="mi-pen">{link.label.split(": ")[1]}</span>
                 </span>
               </ProLink>
             ) : (
@@ -233,11 +233,12 @@ export const Footer = () => (
           </span>
           <CookieSettingsLink className="whitespace-nowrap transition-colors duration-150 hover:text-gold-light" />
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-white/55">
-          Made with
-          <Heart size={14} className="fill-red-500 text-red-500" />
-          in
-          <MapPin size={14} className="text-gold-light" />
+        {/* One line of text with word spaces, not a row of boxes: the pin belongs to "UAE". */}
+        <span className="whitespace-nowrap text-xs text-white/55">
+          Made with{" "}
+          <Heart size={13} aria-hidden="true" className="inline-block fill-red-500 align-[-2px] text-red-500" />
+          <span className="sr-only">love</span> in{" "}
+          <MapPin size={13} aria-hidden="true" className="mr-[0.25em] inline-block align-[-2px] text-gold-light" />
           UAE
         </span>
       </div>

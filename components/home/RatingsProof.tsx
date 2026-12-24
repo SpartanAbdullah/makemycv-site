@@ -26,6 +26,20 @@ import { webApplicationSchema } from "@/lib/seo-schema";
 /** The app's public summary. The variable exists so a local build can be pointed at a local app; it is not set anywhere else. */
 const SUMMARY_URL = process.env.RATINGS_SUMMARY_URL || `${APP_URL}/api/ratings/summary`;
 
+/**
+ * One message a supporter left on our public Ko-fi page (the owner's choice,
+ * 24 Dec 2026). The words are theirs, the first sentence as it was typed, with
+ * their public name and a link to where it stands. It is about the free
+ * builder and the tip was theirs to give, so it is said to be a supporter's
+ * and it is never put beside MakeMyCV Pro. If the message is taken down there,
+ * it comes down here.
+ */
+const SUPPORTER = {
+  quote: "Helped me to create an ATS compliant CV.",
+  name: "Mohamed Shazin",
+  source: "https://ko-fi.com/makemycv_ae",
+} as const;
+
 const MIN = 25;
 /** Fewer answers than this and a percentage says more than the data does. */
 const LIKED_MIN = 10;
@@ -136,23 +150,36 @@ export async function RatingsProof() {
             </p>
           </div>
         )}
-        {quotes.length > 0 && (
-          <ul className="mt-10 flex flex-wrap justify-center gap-5 text-left">
-            {quotes.map((q, i) => (
-              <li key={i} className="max-w-xl flex-1 basis-[280px] rounded-2xl border border-line bg-sheet p-6">
-                {/* The opening mark hangs, so the lines share one left edge. */}
-                <p className="text-pretty text-base leading-relaxed text-ink [text-indent:-0.42em]">&ldquo;{q.quote}&rdquo;</p>
-                {(q.name || q.role) && (
-                  <p className="mt-4 text-sm text-muted">
-                    {q.name}
-                    {q.name && q.role ? ", " : ""}
-                    {q.role}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="mt-10 flex flex-wrap justify-center gap-5 text-left">
+          {quotes.map((q, i) => (
+            <li key={i} className="max-w-xl flex-1 basis-[280px] rounded-2xl border border-line bg-sheet p-6">
+              {/* The opening mark hangs, so the lines share one left edge. */}
+              <p className="text-pretty text-base leading-relaxed text-ink [text-indent:-0.42em]">&ldquo;{q.quote}&rdquo;</p>
+              {(q.name || q.role) && (
+                <p className="mt-4 text-sm text-muted">
+                  {q.name}
+                  {q.name && q.role ? ", " : ""}
+                  {q.role}
+                </p>
+              )}
+            </li>
+          ))}
+          <li className="max-w-xl flex-1 basis-[280px] rounded-2xl border border-line bg-sheet p-6" data-supporter>
+            <p className="text-pretty text-base leading-relaxed text-ink [text-indent:-0.42em]">&ldquo;{SUPPORTER.quote}&rdquo;</p>
+            <p className="mt-4 text-sm text-muted">
+              {SUPPORTER.name}, supporter.{" "}
+              <a
+                href={SUPPORTER.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-my-3 inline-block py-3 font-semibold text-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <span className="mi-pen">Read it on Ko-fi</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </li>
+        </ul>
       </div>
     </section>
   );

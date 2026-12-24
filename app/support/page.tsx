@@ -221,7 +221,7 @@ export default function SupportPage() {
                   <span>{item.q}</span>
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 text-xl leading-none text-accent transition-transform group-open:rotate-45"
+                    className="mt-0.5 text-xl leading-none text-accent mi-cross"
                   >
                     +
                   </span>

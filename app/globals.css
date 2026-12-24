@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/motion/motion.css";
 @plugin "@tailwindcss/typography";
 
 /* MakeMyCV Pro (components/pro/pro.module.css) keeps the menu bar's own edges:
