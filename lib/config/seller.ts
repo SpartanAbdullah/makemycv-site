@@ -21,7 +21,7 @@ export const sellerFacts = () => SELLER_FACTS.filter((f) => f.value.trim() !== "
  * launch day when there is one, else the day the wording was finished.
  * Change WRITTEN when the wording changes.
  */
-const WRITTEN = "2026-12-22";
+const WRITTEN = "2026-12-24";
 export function proTermsDate(start: string | undefined = process.env.NEXT_PUBLIC_KARAK_LAUNCH_START): string {
   const day = start && /^\d{4}-\d{2}-\d{2}$/.test(start) && !Number.isNaN(Date.parse(start)) && start > WRITTEN ? start : WRITTEN;
   return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

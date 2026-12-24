@@ -6,14 +6,14 @@ considered done. This is the shared handoff record between Cowork, Claude Code a
 Format:
 
 ```
-## [TIME] The AED 99 pack is called Career Marathon
+## [2026-12-24 16:37] The AED 99 pack is called Career Marathon
 
 **Goal:** owner's brief of 24 Dec: "Pro" is the product, so the largest pack gets a name of its own. Prices, credits, what credits buy, the sale state, the free promise, titles, descriptions and the rubric unchanged.
-**Files:** `lib/pro/content.ts`, `components/pro/pro.module.css` (shared with the app), `app/terms/page.tsx`, `CLAUDE.md`, `scripts/check-pro.ts`
+**Files:** `lib/pro/content.ts`, `components/pro/pro.module.css` (shared with the app), `app/terms/page.tsx`, `lib/config/seller.ts` (the date of the terms), `CLAUDE.md`, `scripts/check-pro.ts`
 **Notes / risks / follow-up:**
 - The new name is on /pro, in the home page's pack list and on /terms (404 while sales are off). The share picture and the questions name no pack.
 - /terms says "coming later" for the bullet-fix session and no more: "not on sale yet" would stand on a page that exists only once packs are on sale.
-- Home at 320px: a pack's price starts where its words start.
+- Home at 360px and narrower: a pack's price starts where its words start.
 - Rollback point: site main `1bb8fd8`, app main `6792171`. Release both together.
 **Suggested commit:** feat(pro): the AED 99 pack is called Career Marathon
 
